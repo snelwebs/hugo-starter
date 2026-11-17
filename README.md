@@ -146,7 +146,7 @@ Next.js website, which refreshes when the owner saves):
 |---|---|
 | **Netlify** | Add new site → import this repository. `netlify.toml` sets the build (`npm run fetch && hugo --minify`, `public/`, Hugo 0.145). Add the environment variables `HUGO_PARAMS_CMS_SITE` = the website's address and, if the website requires one, `SKETCHFRONT_CONTENT_KEY` (mark it secret). Then Site configuration → Build & deploy → **Build hooks** → Add build hook |
 | **Cloudflare Pages** | Workers & Pages → Create → Pages → Connect to Git. Build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `NODE_VERSION=20`, `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY` as a secret, if needed). Then Settings → Builds → **Deploy hooks** → Add |
-| **statichost.eu** (Stockholm; European infrastructure throughout) | New site → connect this repository. `statichost.yml` sets the build (image `hugomods/hugo:node`: Hugo with Node.js; `npm run fetch && hugo --minify`; `public/`). Do not choose the dashboard's Hugo preset: its image has no Node.js for the fetch, and its "Build flags" are arguments to `hugo`. If the dashboard asks, choose Docker with that image and command. Set `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed) in the dashboard's environment variables. The build hook is `https://builder.statichost.eu/<your site name>` (no secret in it by default; statichost.eu's optional token is not supported by Sketchfront yet) |
+| **statichost.eu** (Stockholm; European infrastructure throughout) | New site → connect this repository. `statichost.yml` sets the build (image `hugomods/hugo:node`: Hugo with Node.js; `npm run fetch && hugo --minify`; `public/`). Do not choose the dashboard's Hugo preset: its image has no Node.js for the fetch, and its "Build flags" are arguments to `hugo`. If the dashboard asks, choose Docker with that image and command. Set `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed) in the dashboard's environment variables. The build hook is `https://builder.statichost.eu/<your site name>` (no secret in it by default; with statichost.eu's "Enforce authentication" on, add an API token from statichost.eu → My account on the same card) |
 | **Vercel** | Add New → Project → import this repository; Framework preset Hugo, build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed). Then Settings → Git → **Deploy Hooks** → Create |
 
 Copy the hook URL, then in the Sketchfront admin panel: **Developer Access → Automatic builds** → paste →
@@ -156,7 +156,8 @@ accepted it, with **Build now** and **Remove**.
 
 Only Netlify, Cloudflare Pages, Vercel and statichost.eu build hooks are accepted. Treat a Netlify, Cloudflare or
 Vercel hook URL as a password: anyone with it can start builds (Sketchfront stores it encrypted and never shows it in
-full). A statichost.eu hook is only the site's name.
+full). A statichost.eu hook is only the site's name: anyone who knows it can start builds unless "Enforce
+authentication" is on there, with its API token saved on the card (stored encrypted, sent only to statichost.eu).
 
 ## Limits
 
