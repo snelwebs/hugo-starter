@@ -1,12 +1,12 @@
 # statichost.eu (Stockholm, European infrastructure throughout): reads the live website on every build
-# (npm run fetch), then builds it with a pinned Hugo release (content adapters need Hugo 0.126 or later).
+# (npm run fetch), then builds it with Hugo (content adapters need Hugo 0.126 or later). The image is
+# hugomods/hugo's "node" variant, the one statichost.eu's Hugo guide points to with Node.js added: the
+# plain Hugo image has no Node.js for the fetch. In the dashboard, do not choose the Hugo preset (its
+# "Build flags" are arguments to hugo): use this file, or the Docker option with the same image and command.
 # Set HUGO_PARAMS_CMS_SITE (the website's address) in the statichost.eu dashboard, or `site` in hugo.toml.
 # If the website requires a content key, set SKETCHFRONT_CONTENT_KEY there too (never in this file).
 # Automatic builds: paste https://builder.statichost.eu/<your site name> in the Sketchfront admin panel
 # (Developer Access → Automatic builds).
-image: node:20
-command: >-
-  curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.145.0/hugo_0.145.0_linux-amd64.tar.gz | tar -xz hugo
-  && npm run fetch
-  && ./hugo --minify
+image: hugomods/hugo:node
+command: npm run fetch && hugo --minify
 public: public
