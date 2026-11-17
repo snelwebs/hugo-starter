@@ -13,13 +13,23 @@ The content comes from a **snapshot**: the website's public API answers as JSON 
 
 Both give the same files. The snapshot holds published content only, what visitors see.
 
+### Content key
+
+A website can require a key to read its content API (admin panel → **Settings → General → Developer access**,
+"Require a key to read the content API"). Ask the owner for a **content key** there (one per developer or build;
+it can only read, and the owner can revoke it), and set it as the environment variable
+**`SKETCHFRONT_CONTENT_KEY`** wherever `npm run fetch` runs: your shell, or the host's environment variables. Never
+put it in `hugo.toml` or commit it. `npm run fetch` sends it as `X-Content-Key`; without it, a website that requires
+one answers 401 and the fetch stops with an explanation. The key is not needed by the built site (forms post without
+it) and is not written into `snapshot/` or `public/`.
+
 ## Quick start
 
 ```bash
 # 1. Get the content (one of the two)
 cp -R ~/Downloads/mysite-export/api snapshot
 # or: set site = "mysite.sketchfront.website" in hugo.toml, then
-npm run fetch
+SKETCHFRONT_CONTENT_KEY=sfk_… npm run fetch   # the key only if the website requires one
 
 # 2. Look at it
 hugo server            # http://localhost:1313
@@ -134,10 +144,10 @@ Next.js website, which refreshes when the owner saves):
 
 | Host | Set up |
 |---|---|
-| **Netlify** | Add new site → import this repository. `netlify.toml` sets the build (`npm run fetch && hugo --minify`, `public/`, Hugo 0.145). Add the environment variable `HUGO_PARAMS_CMS_SITE` = the website's address. Then Site configuration → Build & deploy → **Build hooks** → Add build hook |
-| **Cloudflare Pages** | Workers & Pages → Create → Pages → Connect to Git. Build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `NODE_VERSION=20`, `HUGO_PARAMS_CMS_SITE`. Then Settings → Builds → **Deploy hooks** → Add |
-| **statichost.eu** (Stockholm; European infrastructure throughout) | New site → connect this repository. `statichost.yml` sets the build (`node:20`, a pinned Hugo release, `npm run fetch && hugo --minify`, `public/`). Set `HUGO_PARAMS_CMS_SITE` in the dashboard's environment variables. The build hook is `https://builder.statichost.eu/<your site name>` (no secret in it by default; statichost.eu's optional token is not supported by Sketchfront yet) |
-| **Vercel** | Add New → Project → import this repository; Framework preset Hugo, build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `HUGO_PARAMS_CMS_SITE`. Then Settings → Git → **Deploy Hooks** → Create |
+| **Netlify** | Add new site → import this repository. `netlify.toml` sets the build (`npm run fetch && hugo --minify`, `public/`, Hugo 0.145). Add the environment variables `HUGO_PARAMS_CMS_SITE` = the website's address and, if the website requires one, `SKETCHFRONT_CONTENT_KEY` (mark it secret). Then Site configuration → Build & deploy → **Build hooks** → Add build hook |
+| **Cloudflare Pages** | Workers & Pages → Create → Pages → Connect to Git. Build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `NODE_VERSION=20`, `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY` as a secret, if needed). Then Settings → Builds → **Deploy hooks** → Add |
+| **statichost.eu** (Stockholm; European infrastructure throughout) | New site → connect this repository. `statichost.yml` sets the build (`node:20`, a pinned Hugo release, `npm run fetch && hugo --minify`, `public/`). Set `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed) in the dashboard's environment variables. The build hook is `https://builder.statichost.eu/<your site name>` (no secret in it by default; statichost.eu's optional token is not supported by Sketchfront yet) |
+| **Vercel** | Add New → Project → import this repository; Framework preset Hugo, build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed). Then Settings → Git → **Deploy Hooks** → Create |
 
 Copy the hook URL, then in the Sketchfront admin panel: **Settings → General → Automatic builds** → paste →
 **Save and build**. From then on every save starts a build (on a website with Publish: every publish), at most one a

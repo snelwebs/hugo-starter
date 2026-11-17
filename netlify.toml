@@ -1,6 +1,7 @@
 # Netlify: reads the live website on every build (npm run fetch), then builds it.
 # Set HUGO_PARAMS_CMS_SITE (the website's address) under Site configuration → Environment variables,
-# or `site` in hugo.toml. Automatic builds: create a build hook and paste it in the Sketchfront admin panel
+# or `site` in hugo.toml. If the website requires a content key, add SKETCHFRONT_CONTENT_KEY there too
+# (never in this file). Automatic builds: create a build hook and paste it in the Sketchfront admin panel
 # (Settings → General → Automatic builds).
 [build]
   command = "npm run fetch && hugo --minify"

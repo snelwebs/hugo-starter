@@ -1,6 +1,7 @@
 # statichost.eu (Stockholm, European infrastructure throughout): reads the live website on every build
 # (npm run fetch), then builds it with a pinned Hugo release (content adapters need Hugo 0.126 or later).
 # Set HUGO_PARAMS_CMS_SITE (the website's address) in the statichost.eu dashboard, or `site` in hugo.toml.
+# If the website requires a content key, set SKETCHFRONT_CONTENT_KEY there too (never in this file).
 # Automatic builds: paste https://builder.statichost.eu/<your site name> in the Sketchfront admin panel
 # (Settings → General → Automatic builds).
 image: node:20

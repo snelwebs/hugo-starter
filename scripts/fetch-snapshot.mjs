@@ -7,6 +7,10 @@
  *
  * Defaults come from hugo.toml [params.cms] (site, api). The folder is replaced. Published content only, as visitors
  * see it. Files mirror the requests: "<endpoint>?id=<id>" in language <lang> → "<lang>/<endpoint>/<id>.json".
+ *
+ * Content key: a website that requires a key for its content API answers only with one. Set SKETCHFRONT_CONTENT_KEY
+ * (the owner makes keys in the Sketchfront admin panel: Settings → General → Developer access) as an environment
+ * variable on your machine or host. Never put it in hugo.toml or the repository: it is sent as X-Content-Key only.
  */
 import { mkdir, rm, writeFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -22,6 +26,9 @@ const config = await readConfig();
 const site = (args.site || config.site || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
 const api = (args.api || config.api || 'https://websites.sketchfront.io/api/websites/v1').replace(/\/+$/, '');
 const out = path.resolve(ROOT, args.out || 'snapshot');
+const contentKey = (process.env.SKETCHFRONT_CONTENT_KEY || '').trim();
+if (contentKey && !/^sfk_[0-9a-f]{48}$/.test(contentKey)) fail('SKETCHFRONT_CONTENT_KEY is not a content key (it starts with sfk_): copy it again from the admin panel.');
+let refused = false;
 if (!site) fail('No website: set [params.cms] site in hugo.toml or pass --site <address>.');
 
 const files = new Map();
@@ -31,6 +38,11 @@ let requests = 0;
 
 console.log(`Fetching ${site} from ${api}`);
 const settings = await one('settings', null);
+if (!settings && refused) {
+  fail(contentKey
+    ? 'The website refused SKETCHFRONT_CONTENT_KEY (401): it was revoked or belongs to another website. Ask the owner for a new key (admin panel: Settings → General → Developer access).'
+    : "This website's content API needs a key (401). Set SKETCHFRONT_CONTENT_KEY to a content key the owner makes in the admin panel (Settings → General → Developer access).");
+}
 if (!settings) fail(`The website's settings could not be read from ${api} for ${site}.`);
 let languages = (settings.data?.languages ?? [])
   .filter((l) => /^[a-z]{2}$/.test(l?.code ?? ''))
@@ -205,13 +217,19 @@ async function many(list, locale) {
   const result = new Map();
   const queue = [...new Set(list)];
   requests += queue.length;
-  const headers = { Accept: 'application/json', 'X-Auth-API-Website-Id': site, ...(locale ? { 'X-Content-Locale': locale } : {}) };
+  const headers = {
+    Accept: 'application/json',
+    'X-Auth-API-Website-Id': site,
+    ...(locale ? { 'X-Content-Locale': locale } : {}),
+    ...(contentKey ? { 'X-Content-Key': contentKey } : {}),
+  };
   await Promise.all(Array.from({ length: Math.min(PARALLEL, queue.length) }, async () => {
     for (let request = queue.shift(); request !== undefined; request = queue.shift()) {
       try {
         const response = await fetch(`${api}/${request}`, { headers, redirect: 'manual', signal: AbortSignal.timeout(30000) });
         const body = response.ok ? await response.json().catch(() => null) : null;
         if (body && Number(body.status) === 200) result.set(request, body);
+        else if (response.status === 401) refused = true;
         else if (response.status !== 404) console.warn(`  not copied: ${request}${locale ? ` (${locale})` : ''} → ${response.status}`);
       } catch (error) {
         console.warn(`  not copied: ${request} → ${error.message}`);
