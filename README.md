@@ -136,6 +136,7 @@ Next.js website, which refreshes when the owner saves):
 |---|---|
 | **Netlify** | Add new site → import this repository. `netlify.toml` sets the build (`npm run fetch && hugo --minify`, `public/`, Hugo 0.145). Add the environment variable `HUGO_PARAMS_CMS_SITE` = the website's address. Then Site configuration → Build & deploy → **Build hooks** → Add build hook |
 | **Cloudflare Pages** | Workers & Pages → Create → Pages → Connect to Git. Build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `NODE_VERSION=20`, `HUGO_PARAMS_CMS_SITE`. Then Settings → Builds → **Deploy hooks** → Add |
+| **statichost.eu** (Stockholm; European infrastructure throughout) | New site → connect this repository. `statichost.yml` sets the build (`node:20`, a pinned Hugo release, `npm run fetch && hugo --minify`, `public/`). Set `HUGO_PARAMS_CMS_SITE` in the dashboard's environment variables. The build hook is `https://builder.statichost.eu/<your site name>` (no secret in it by default; statichost.eu's optional token is not supported by Sketchfront yet) |
 | **Vercel** | Add New → Project → import this repository; Framework preset Hugo, build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `HUGO_PARAMS_CMS_SITE`. Then Settings → Git → **Deploy Hooks** → Create |
 
 Copy the hook URL, then in the Sketchfront admin panel: **Settings → General → Automatic builds** → paste →
@@ -143,8 +144,9 @@ Copy the hook URL, then in the Sketchfront admin panel: **Settings → General �
 minute; changes within the minute are built when it is over. The card shows the last build and whether the host
 accepted it, with **Build now** and **Remove**.
 
-Only Netlify, Cloudflare Pages and Vercel build hooks are accepted. Treat the hook URL as a password: anyone with it
-can start builds (Sketchfront stores it encrypted and never shows it in full).
+Only Netlify, Cloudflare Pages, Vercel and statichost.eu build hooks are accepted. Treat a Netlify, Cloudflare or
+Vercel hook URL as a password: anyone with it can start builds (Sketchfront stores it encrypted and never shows it in
+full). A statichost.eu hook is only the site's name.
 
 ## Limits
 
