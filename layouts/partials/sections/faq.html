@@ -1,0 +1,11 @@
+{{- /* Questions (items) that open to their answer. */ -}}
+{{- $s := .section -}}
+<div class="container narrow">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  <div class="accordion">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <details><summary>{{ partial "parts/text.html" .title }}</summary>{{ partial "parts/rich.html" (.fullDesc | default .shortDesc) }}</details>
+    {{- end -}}
+  </div>
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

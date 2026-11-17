@@ -1,0 +1,11 @@
+{{- /* A section's heading: eyebrow (subTitle), title, lead (shortDesc). Context: dict "item" "level" "center" */ -}}
+{{- $title := partial "parts/text.html" .item.title -}}
+{{- $sub := partial "parts/text.html" .item.subTitle -}}
+{{- $lead := partial "parts/text.html" .item.shortDesc -}}
+{{- if or $title $sub $lead -}}
+  <header class="section-head{{ if .center }} center{{ end }}">
+    {{- with $sub }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+    {{- with $title }}{{ if eq $.level 1 }}<h1>{{ . }}</h1>{{ else }}<h2>{{ . }}</h2>{{ end }}{{ end -}}
+    {{- with $lead }}<p class="lead">{{ . | plainify }}</p>{{ end -}}
+  </header>
+{{- end -}}

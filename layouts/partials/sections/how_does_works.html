@@ -1,0 +1,11 @@
+{{- /* Steps, numbered. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  <ol class="steps">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <li>{{ with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end }}{{ with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify }}</p>{{ end }}</li>
+    {{- end -}}
+  </ol>
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

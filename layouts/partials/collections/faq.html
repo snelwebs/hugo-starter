@@ -1,0 +1,9 @@
+{{- /* Entries as questions and answers. */ -}}
+<div class="accordion">
+  {{- range .entries -}}
+    <details>
+      <summary>{{ partial "parts/text.html" .title }}</summary>
+      {{- with partial "parts/text.html" .fullDesc }}{{ partial "parts/rich.html" . }}{{ else }}{{ partial "parts/rich.html" .shortDesc }}{{ end -}}
+    </details>
+  {{- end -}}
+</div>

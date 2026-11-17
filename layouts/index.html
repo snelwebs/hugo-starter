@@ -1,0 +1,9 @@
+{{- define "main" -}}
+  {{- $site := partialCached "parts/site.html" "" "" -}}
+  {{- with index $site.routes "/" -}}
+    {{- partial "routes/render.html" (dict "route" . "site" $site "address" "/") -}}
+  {{- else -}}
+    <section class="section"><div class="container"><h1>No content yet</h1>
+    <p>Copy the <code>api/</code> folder of the website download to <code>snapshot/</code>, or run <code>npm run fetch</code>.</p></div></section>
+  {{- end -}}
+{{- end -}}

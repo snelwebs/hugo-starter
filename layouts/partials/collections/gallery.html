@@ -1,0 +1,10 @@
+{{- /* Entries as a photo grid with captions. */ -}}
+<div class="grid gallery">
+  {{- range .entries -}}
+    {{- $address := index $.site.byId (printf "%s-%v" $.kind .id) -}}
+    <a class="gallery-item" href="{{ $address }}">
+      {{- with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+      <span>{{ partial "parts/text.html" .title }}</span>
+    </a>
+  {{- end -}}
+</div>

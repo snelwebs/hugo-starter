@@ -1,0 +1,10 @@
+{{- /*
+  The photo of a section, item, page or entry: featureImage, else mediaUnsplash.regular / raw; "" for none or the
+  old placeholder picture (/placeholder.png), which the website never shows.
+*/ -}}
+{{- $url := "" -}}
+{{- with .featureImage -}}{{- $url = . -}}{{- end -}}
+{{- if not $url -}}{{- with .mediaUnsplash -}}{{- $url = .regular | default .raw | default "" -}}{{- end -}}{{- end -}}
+{{- $url = $url | string | htmlUnescape -}}
+{{- if findRE `/placeholder\.(png|jpe?g|webp)(\?|$)` $url -}}{{- $url = "" -}}{{- end -}}
+{{- return $url -}}

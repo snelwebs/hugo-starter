@@ -1,0 +1,22 @@
+# Sketchfront Hugo starter: builds a Sketchfront website from its content as static files.
+# The content comes from snapshot/ (the "sketchfront-api-snapshot" folder): either the api/ folder of the website
+# download (Profile > Download your websites), copied here, or fetched from the live Websites API with `npm run fetch`.
+baseURL = "https://www.example.com/"
+title = "Website"
+disablePathToLower = true   # keep the website's addresses exactly (slugs)
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params.cms]
+  # The website's Sketchfront address (or custom domain), as its frontend sends it to the API. Used by `npm run fetch`
+  # and by the forms (they post to the Websites API, which stores the messages as before).
+  site = ""
+  api = "https://websites.sketchfront.io/api/websites/v1"
+  snapshot = "snapshot"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[build]
+  [build.buildStats]
+    enable = false

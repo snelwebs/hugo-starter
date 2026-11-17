@@ -1,0 +1,26 @@
+{{- /* An entry of a collection or of a page: photo, title, its facts (custom fields), text, buttons, a way back. */ -}}
+{{- $site := .site -}}
+{{- $e := (partial "parts/read.html" .route.file).data | default dict -}}
+{{- $back := "" -}}
+{{- with .route.collection }}{{ $back = index $site.byId (printf "collection-%v" .) }}{{ end -}}
+{{- with .route.page }}{{ $back = index $site.byId (printf "page-%v" .) }}{{ end -}}
+{{- with $e.catId }}{{ with index $site.byId (printf "category-%v" .) }}{{ $back = . }}{{ end }}{{ end -}}
+<article class="section entry">
+  <div class="container narrow">
+    {{- with $back }}<p><a class="back" href="{{ . }}">← {{ $e.catTitle | default "Back" }}</a></p>{{ end -}}
+    {{- with partial "parts/text.html" $e.subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+    <h1>{{ partial "parts/text.html" $e.title }}</h1>
+    {{- with partial "parts/image.html" $e }}<img class="entry-image" src="{{ . }}" alt="{{ $e.title }}">{{ end -}}
+    {{- $facts := slice -}}
+    {{- range $e.customFields -}}
+      {{- if and .value (ne (printf "%v" .value) "") -}}{{- $facts = $facts | append . -}}{{- end -}}
+    {{- end -}}
+    {{- with $facts -}}
+      <dl class="facts">{{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}</dl>
+    {{- end -}}
+    {{- with partial "parts/text.html" $e.fullDesc -}}{{- partial "parts/rich.html" . -}}
+    {{- else -}}{{- partial "parts/rich.html" $e.shortDesc -}}{{- end -}}
+    {{- partial "parts/texts.html" $e.textGroups -}}
+    {{- partial "parts/buttons.html" (dict "groups" $e.linkGroups "site" $site) -}}
+  </div>
+</article>

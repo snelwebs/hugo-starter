@@ -1,0 +1,14 @@
+{{- /*
+  One section, by its type (subsectionType): partials/sections/<type>.html, else generic.html. The Next.js layout
+  name (layoutName, e.g. FeaturesStyle20) is kept as a class (layout-FeaturesStyle20), for styling a layout of its own.
+  To add a layout: partials/sections/<type>/<LayoutName>.html is used first when it exists.
+*/ -}}
+{{- $s := .section -}}
+{{- $type := $s.subsectionType | default "generic" -}}
+{{- $own := printf "sections/%s/%s.html" $type ($s.layoutName | default "none") -}}
+{{- $byType := printf "sections/%s.html" $type -}}
+<section class="section section-{{ $type }} layout-{{ $s.layoutName | default "default" }}" id="section-{{ $s.id }}">
+  {{- if templates.Exists (printf "partials/%s" $own) -}}{{- partial $own . -}}
+  {{- else if templates.Exists (printf "partials/%s" $byType) -}}{{- partial $byType . -}}
+  {{- else -}}{{- partial "sections/generic.html" . -}}{{- end -}}
+</section>

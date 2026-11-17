@@ -1,0 +1,8 @@
+{{- /* A link of the website in this language: /contact → /nl/contact on the Dutch pages; other links as they are. */ -}}
+{{- $url := .url | default "" | string -}}
+{{- if and (hasPrefix $url "/") (not (hasPrefix $url "//")) .prefix -}}
+  {{- if not (or (eq $url .prefix) (hasPrefix $url (printf "%s/" .prefix))) -}}
+    {{- $url = printf "%s%s" .prefix (cond (eq $url "/") "" $url) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

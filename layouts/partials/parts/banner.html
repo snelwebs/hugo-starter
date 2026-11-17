@@ -1,0 +1,9 @@
+{{- /* The title banner of a page, collection or category without a header section. */ -}}
+{{- $image := partial "parts/image.html" .item -}}
+<section class="banner{{ if $image }} has-image{{ end }}"{{ with $image }} style="--banner-image: url('{{ . | safeURL }}')"{{ end }}>
+  <div class="container">
+    {{- with partial "parts/text.html" .item.subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+    <h1>{{ partial "parts/text.html" .item.title }}</h1>
+    {{- with partial "parts/text.html" .item.shortDesc }}<p class="lead">{{ . | plainify }}</p>{{ end -}}
+  </div>
+</section>

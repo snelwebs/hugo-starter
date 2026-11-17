@@ -1,0 +1,9 @@
+{{- /* Entries as quotes. */ -}}
+<div class="grid quotes">
+  {{- range .entries -}}
+    <figure class="quote">
+      <blockquote>{{ partial "parts/text.html" (.shortDesc | default .fullDesc) | plainify }}</blockquote>
+      <figcaption><strong>{{ partial "parts/text.html" .title }}</strong>{{ with partial "parts/text.html" .subTitle }}<span>{{ . }}</span>{{ end }}</figcaption>
+    </figure>
+  {{- end -}}
+</div>

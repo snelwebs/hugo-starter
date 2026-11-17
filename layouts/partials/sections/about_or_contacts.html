@@ -1,0 +1,12 @@
+{{- /* Text and photo side by side; contact details and buttons; items below. */ -}}
+{{- $s := .section -}}{{- $items := partial "parts/items.html" $s.subMenu -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="container split{{ if not $image }} no-image{{ end }}">
+  <div>
+    {{- partial "parts/heading.html" (dict "item" $s) -}}
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- partial "parts/texts.html" $s.textGroups -}}
+    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+  </div>
+  {{- with $image }}<img class="section-image" src="{{ . }}" alt="" loading="lazy">{{ end -}}
+</div>
+{{- with $items }}<div class="container"><div class="grid cards">{{ range . }}{{ partial "parts/card.html" (dict "item" . "site" $.site) }}{{ end }}</div></div>{{ end -}}

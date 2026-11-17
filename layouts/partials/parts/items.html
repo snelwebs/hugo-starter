@@ -1,0 +1,4 @@
+{{- /* A section's items (subMenu) that are shown (active), as a list. */ -}}
+{{- $items := slice -}}
+{{- range . -}}{{- if or (not .status) (eq .status "active") -}}{{- $items = $items | append . -}}{{- end -}}{{- end -}}
+{{- return $items -}}

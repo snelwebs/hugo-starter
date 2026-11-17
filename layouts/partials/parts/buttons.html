@@ -1,0 +1,14 @@
+{{- /* The section's buttons (linkGroups), in their order. Context: dict "groups" "site" "class" */ -}}
+{{- $links := slice -}}
+{{- range $key, $link := .groups -}}
+  {{- $title := partial "parts/text.html" $link.linkTitle -}}
+  {{- if and $title $link.linkUrl -}}{{- $links = $links | append (dict "title" $title "url" $link.linkUrl "key" $key) -}}{{- end -}}
+{{- end -}}
+{{- if $links -}}
+  <div class="buttons {{ .class }}">
+    {{- range $i, $link := $links -}}
+      {{- $href := partial "parts/href.html" (dict "url" $link.url "prefix" $.site.prefix) -}}
+      <a class="btn {{ if eq $i 0 }}btn-primary{{ else }}btn-secondary{{ end }}" href="{{ $href }}"{{ if hasPrefix $href "http" }} rel="noopener"{{ end }}>{{ $link.title }}</a>
+    {{- end -}}
+  </div>
+{{- end -}}

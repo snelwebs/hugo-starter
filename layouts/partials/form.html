@@ -1,0 +1,43 @@
+{{- /*
+  A published CMS form (settings/form): its fields; js/site.js posts it to the Websites API (forms/submit) with the
+  website's address, so the messages arrive in the admin panel as from the website. Context: dict form site
+*/ -}}
+{{- $f := .form -}}
+{{- $site := .site -}}
+{{- $messages := $f.settings.messages | default dict -}}
+<form class="cms-form" method="post" action="#" novalidate
+  data-api="{{ site.Params.cms.api | default "https://websites.sketchfront.io/api/websites/v1" }}"
+  data-site="{{ site.Params.cms.site | default $site.website }}"
+  data-locale="{{ $f.form.locale | default $site.lang }}"
+  data-uid="{{ $f.form.uid }}" data-revision="{{ $f.form.revision | default 0 }}"
+  data-error="{{ $messages.formError | default "Sorry, your message could not be sent. Please try again later." }}"
+  data-required="{{ $messages.fieldDefaults.required | default "This field is required." }}">
+  <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="__website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="form-grid">
+    {{- range $f.fields -}}
+      {{- $id := printf "f-%s-%s" $f.form.uid .name -}}
+      {{- $required := .validation.required | default false -}}
+      <div class="field{{ if eq .width "half" }} half{{ end }}" data-field="{{ .name }}">
+        {{- if eq .type "consent" -}}
+          <label class="check"><input type="checkbox" id="{{ $id }}" name="{{ .name }}" data-kind="check"{{ if $required }} required{{ end }}> <span>{{ .label }}{{ if $required }} *{{ end }}</span></label>
+        {{- else -}}
+          <label for="{{ $id }}">{{ .label }}{{ if $required }} *{{ end }}</label>
+          {{- if in (slice "textarea" "richtext") .type -}}
+            <textarea id="{{ $id }}" name="{{ .name }}" rows="5"{{ if $required }} required{{ end }}{{ with .validation.maxLength }} maxlength="{{ . }}"{{ end }}{{ with .placeholder }} placeholder="{{ . }}"{{ end }}></textarea>
+          {{- else if eq .type "select" -}}
+            <select id="{{ $id }}" name="{{ .name }}"{{ if $required }} required{{ end }}>
+              <option value="">Choose…</option>
+              {{- range .options }}<option value="{{ .value }}">{{ .label }}</option>{{ end -}}
+            </select>
+          {{- else -}}
+            <input id="{{ $id }}" name="{{ .name }}" type="{{ cond (in (slice "email" "number") .type) .type "text" }}"{{ if $required }} required{{ end }}{{ with .validation.maxLength }} maxlength="{{ . }}"{{ end }}{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ with .defaultValue }} value="{{ . }}"{{ end }}>
+          {{- end -}}
+          {{- with .helpText }}<small class="help">{{ . }}</small>{{ end -}}
+        {{- end -}}
+        <small class="field-error" role="alert"></small>
+      </div>
+    {{- end -}}
+  </div>
+  <p class="form-error" role="alert"></p>
+  <button class="btn btn-primary" type="submit">{{ $f.settings.submitLabel | default "Send" }}</button>
+</form>

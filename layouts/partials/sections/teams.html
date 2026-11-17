@@ -1,0 +1,10 @@
+{{- /* People: portrait, name, role, a line about them. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  <div class="grid people">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <div class="person">{{ with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}<h3>{{ partial "parts/text.html" .title }}</h3>{{ with partial "parts/text.html" .subTitle }}<p class="muted">{{ . }}</p>{{ end }}{{ with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify }}</p>{{ end }}</div>
+    {{- end -}}
+  </div>
+</div>

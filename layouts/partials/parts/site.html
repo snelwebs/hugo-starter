@@ -1,0 +1,29 @@
+{{- /*
+  Everything about the website in one language (cached per language): settings, menu, routes, the address of each
+  page / collection / entry by id, the languages. Call: partialCached "parts/site.html" $lang $lang
+*/ -}}
+{{- $lang := . -}}
+{{- $manifest := partial "parts/read.html" "manifest.json" -}}
+{{- $routes := partial "parts/read.html" "routes.json" -}}
+{{- $default := $manifest.defaultLanguage | default "en" -}}
+{{- $lang = $lang | default $default -}}
+{{- $mine := index $routes $lang | default dict -}}
+{{- $byId := dict -}}
+{{- range $address, $route := $mine -}}
+  {{- $byId = merge $byId (dict (printf "%s-%v" $route.kind $route.id) $address) -}}
+{{- end -}}
+{{- $settings := (partial "parts/read.html" (printf "%s/settings.json" $lang)).data | default dict -}}
+{{- $navigation := (partial "parts/read.html" (printf "%s/navigation.json" $lang)).data | default slice -}}
+{{- return dict
+  "lang" $lang
+  "default" $default
+  "isDefault" (eq $lang $default)
+  "prefix" (cond (eq $lang $default) "" (printf "/%s" $lang))
+  "languages" ($manifest.languages | default slice)
+  "website" $manifest.website
+  "settings" $settings
+  "navigation" $navigation
+  "routes" $mine
+  "allRoutes" $routes
+  "byId" $byId
+-}}

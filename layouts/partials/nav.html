@@ -1,0 +1,57 @@
+{{- /* The menu: the home page and its children shown in the menu, with their sub-pages / categories; languages. */ -}}
+{{- $site := .site -}}
+{{- $s := $site.settings -}}
+{{- $kindOf := dict "page" "page" "sub-page" "page" "collection" "collection" "collection-category" "category" -}}
+{{- /* The top level of navigation.json is flat (the home page and its children side by side); deeper levels are
+     nested in subMenu (a page's sub-pages, a collection's categories). */ -}}
+{{- $items := $site.navigation -}}
+{{- $home := $site.prefix | default "/" -}}
+<header class="site-header">
+  <div class="container nav-bar">
+    <a class="brand" href="{{ $home }}">
+      {{- with $s.siteLogo }}<img src="{{ . }}" alt="{{ $s.siteName }}" height="40">{{ else }}{{ $s.siteName | default $site.website }}{{ end -}}
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {{- range $items -}}
+          {{- if eq .showInNavigation "yes" -}}
+            {{- $address := index $site.byId (printf "%s-%v" (index $kindOf .type | default "page") .id) -}}
+            {{- if $address -}}
+              {{- $children := slice -}}
+              {{- if ne .parentId nil -}}
+                {{- range .subMenu -}}
+                  {{- $a := index $site.byId (printf "%s-%v" (index $kindOf .type | default "page") .id) -}}
+                  {{- if and $a (eq .showInNavigation "yes") -}}{{- $children = $children | append (dict "title" .title "address" $a) -}}{{- end -}}
+                {{- end -}}
+              {{- end -}}
+              <li{{ if $children }} class="has-children"{{ end }}>
+                <a href="{{ $address }}"{{ if eq $address $.current }} aria-current="page"{{ end }}>{{ .title }}</a>
+                {{- with $children -}}
+                  <ul>{{ range . }}<li><a href="{{ .address }}">{{ .title }}</a></li>{{ end }}</ul>
+                {{- end -}}
+              </li>
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      </ul>
+      {{- if gt (len $site.languages) 1 -}}
+        {{- $current := index $site.routes $.current -}}
+        <ul class="languages" aria-label="Language">
+          {{- range $site.languages -}}
+            {{- $target := cond .isDefault "/" (printf "/%s" .code) -}}
+            {{- $other := index $site.allRoutes .code | default dict -}}
+            {{- with $current -}}
+              {{- $want := . -}}
+              {{- range $address, $route := $other -}}
+                {{- if and (eq $route.kind $want.kind) (eq $route.id $want.id) -}}{{- $target = $address -}}{{- end -}}
+              {{- end -}}
+            {{- end -}}
+            <li><a href="{{ $target }}" hreflang="{{ .code }}"{{ if eq .code $site.lang }} aria-current="true"{{ end }}>{{ upper .code }}</a></li>
+          {{- end -}}
+        </ul>
+      {{- end -}}
+    </nav>
+  </div>
+</header>

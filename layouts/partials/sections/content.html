@@ -1,0 +1,11 @@
+{{- /* Text first: the full description, and items each with their own text (side by side). */ -}}
+{{- $s := .section -}}{{- $items := partial "parts/items.html" $s.subMenu -}}
+<div class="container narrow">
+  {{- partial "parts/heading.html" (dict "item" $s) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+</div>
+{{- with $items -}}
+  <div class="container"><div class="grid columns">
+    {{- range . }}<div>{{ with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end }}{{ partial "parts/rich.html" (.fullDesc | default .shortDesc) }}</div>{{ end -}}
+  </div></div>
+{{- end -}}

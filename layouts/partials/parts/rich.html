@@ -1,0 +1,5 @@
+{{- /* Owner-written HTML (descriptions), as the website shows it; plain text becomes a paragraph. */ -}}
+{{- $html := partial "parts/text.html" . -}}
+{{- if $html -}}
+  <div class="prose">{{ if findRE `<[a-z][^>]*>` $html }}{{ $html | safeHTML }}{{ else }}<p>{{ $html }}</p>{{ end }}</div>
+{{- end -}}

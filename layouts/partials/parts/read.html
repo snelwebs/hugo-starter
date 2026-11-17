@@ -1,0 +1,7 @@
+{{- /* A snapshot file's answer ({status, data, …}) as data; an empty dict when the file is missing. */ -}}
+{{- $out := dict -}}
+{{- with . -}}
+  {{- $file := path.Join (site.Params.cms.snapshot | default "snapshot") . -}}
+  {{- if fileExists $file -}}{{- $out = os.ReadFile $file | transform.Unmarshal -}}{{- end -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,13 @@
+{{- /* Entries as a list with their key facts (events, jobs, locations, docs). */ -}}
+<ul class="entry-list">
+  {{- range .entries -}}
+    {{- $address := index $.site.byId (printf "%s-%v" $.kind .id) -}}
+    <li>
+      <a href="{{ $address }}">
+        <h3>{{ partial "parts/text.html" .title }}</h3>
+        {{- with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+        {{- with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify | truncate 220 }}</p>{{ end -}}
+      </a>
+    </li>
+  {{- end -}}
+</ul>

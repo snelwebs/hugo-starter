@@ -1,0 +1,12 @@
+{{- /* An item of a section as a card: photo, eyebrow, title, text, its buttons. Context: dict item site */ -}}
+{{- $i := .item -}}
+<div class="card">
+  {{- with partial "parts/image.html" $i }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+  <div class="card-body">
+    {{- with partial "parts/text.html" $i.subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+    {{- with partial "parts/text.html" $i.title }}<h3>{{ . }}</h3>{{ end -}}
+    {{- with partial "parts/text.html" $i.shortDesc }}<p>{{ . | plainify }}</p>{{ end -}}
+    {{- partial "parts/texts.html" $i.textGroups -}}
+    {{- partial "parts/buttons.html" (dict "groups" $i.linkGroups "site" $.site "class" "small") -}}
+  </div>
+</div>

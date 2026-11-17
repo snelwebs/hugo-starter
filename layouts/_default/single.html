@@ -1,0 +1,4 @@
+{{- define "main" -}}
+  {{- $site := partialCached "parts/site.html" .Params.lang .Params.lang -}}
+  {{- partial "routes/render.html" (dict "route" .Params.route "site" $site "address" .Params.address) -}}
+{{- end -}}

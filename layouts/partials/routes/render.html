@@ -1,0 +1,6 @@
+{{- /* One web address, by the kind of its route: page, collection, category, entry, page-entry. */ -}}
+{{- $kind := .route.kind -}}
+{{- if eq $kind "page" -}}{{- partial "routes/page.html" . -}}
+{{- else if in (slice "collection" "category") $kind -}}{{- partial "routes/collection.html" . -}}
+{{- else if in (slice "entry" "page-entry") $kind -}}{{- partial "routes/entry.html" . -}}
+{{- end -}}

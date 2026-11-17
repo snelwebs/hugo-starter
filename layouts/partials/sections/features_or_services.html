@@ -1,0 +1,8 @@
+{{- /* Features or services: a grid of cards. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+  <div class="grid cards">{{ range partial "parts/items.html" $s.subMenu }}{{ partial "parts/card.html" (dict "item" . "site" $.site) }}{{ end }}</div>
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

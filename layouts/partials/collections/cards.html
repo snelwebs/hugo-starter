@@ -1,0 +1,15 @@
+{{- /* Entries as cards (blog, services, products, default; a page's own entries). Context: dict entries site kind */ -}}
+<div class="grid cards">
+  {{- range .entries -}}
+    {{- $address := index $.site.byId (printf "%s-%v" $.kind .id) -}}
+    {{- $image := partial "parts/image.html" . -}}
+    <a class="card link-card" href="{{ $address }}">
+      {{- with $image }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+      <div class="card-body">
+        {{- with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+        <h3>{{ partial "parts/text.html" .title }}</h3>
+        {{- with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify | truncate 180 }}</p>{{ end -}}
+      </div>
+    </a>
+  {{- end -}}
+</div>

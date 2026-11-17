@@ -1,0 +1,35 @@
+{{- /*
+  One Hugo page per web address of the website (snapshot/routes.json), at that address: /about, /blog/my-post,
+  /nl/over-ons. An address with addresses under it is a section (so /about and /about/team do not collide).
+  The home page of the default language is layouts/index.html. Each page carries its route: kind, id, file, …
+*/ -}}
+{{- $dir := site.Params.cms.snapshot | default "snapshot" -}}
+{{- $file := path.Join $dir "routes.json" -}}
+{{- if not (fileExists $file) -}}
+  {{- warnf "No %s: copy the api/ folder of the website download to %s/, or run npm run fetch." $file $dir -}}
+{{- else -}}
+  {{- $routes := os.ReadFile $file | transform.Unmarshal -}}
+  {{- $parents := dict -}}
+  {{- range $lang, $list := $routes -}}
+    {{- range $address, $route := $list -}}
+      {{- $parts := split (strings.TrimPrefix "/" $address) "/" -}}
+      {{- range $i, $part := after 0 $parts -}}
+        {{- if lt (add $i 1) (len $parts) -}}
+          {{- $parents = merge $parents (dict (printf "/%s" (delimit (first (add $i 1) $parts) "/")) true) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $lang, $list := $routes -}}
+    {{- range $address, $route := $list -}}
+      {{- if ne $address "/" -}}
+        {{- $.AddPage (dict
+          "path" (strings.TrimPrefix "/" $address)
+          "kind" (cond (isset $parents $address) "section" "page")
+          "title" (path.Base $address)
+          "params" (dict "route" $route "lang" $lang "address" $address)
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,9 @@
+{{- /* Text lists (textGroups): label and value rows (contact details, facts). */ -}}
+{{- $rows := slice -}}
+{{- range $key, $row := . -}}
+  {{- $value := partial "parts/text.html" $row.value -}}
+  {{- if $value -}}{{- $rows = $rows | append (dict "title" (partial "parts/text.html" $row.title) "value" $value) -}}{{- end -}}
+{{- end -}}
+{{- with $rows -}}
+  <dl class="facts">{{ range . }}<div>{{ with .title }}<dt>{{ . }}</dt>{{ end }}<dd>{{ .value }}</dd></div>{{ end }}</dl>
+{{- end -}}

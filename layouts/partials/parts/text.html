@@ -1,0 +1,6 @@
+{{- /* A text, or "" when it is sample content the website never shows (as the Next.js frontend's sanitize.ts). */ -}}
+{{- /* Texts may hold HTML entities ("&amp;"): decoded here, escaped once on output. */ -}}
+{{- $text := . | default "" | string | htmlUnescape | strings.TrimSpace -}}
+{{- $placeholders := slice "title" "subtitle" "sub title" "sub item title" "section title" "link title" "section sub title" -}}
+{{- if or (in $placeholders (lower $text)) (findRE `(?i)lorem ipsum dolor sit amet` $text) -}}{{- $text = "" -}}{{- end -}}
+{{- return $text -}}

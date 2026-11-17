@@ -1,0 +1,23 @@
+{{- /* The website's colours and fonts (settings: colorScheme, fontTheme, headingFontTheme) as CSS variables. */ -}}
+{{- $c := .colorScheme | default dict -}}
+{{- $font := .fontTheme | default dict -}}
+{{- $heading := .headingFontTheme | default $font -}}
+{{- $fonts := slice -}}
+{{- range uniq (slice $font.fontWebUrl $heading.fontWebUrl) -}}
+  {{- if and . (hasPrefix . "https://fonts.googleapis.com/") -}}{{- $fonts = $fonts | append . -}}{{- end -}}
+{{- end -}}
+{{- with $fonts }}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{{ end -}}
+{{- range $fonts }}<link rel="stylesheet" href="{{ . }}">{{ end -}}
+<style>
+:root {
+  --primary: {{ $c.primary | default "#0f172a" | safeCSS }};
+  --secondary: {{ $c.secondary | default "#64748b" | safeCSS }};
+  --accent: {{ $c.accent | default "#6366f1" | safeCSS }};
+  --success: {{ $c.success | default "#10b981" | safeCSS }};
+  --error: {{ $c.error | default "#dc2626" | safeCSS }};
+  --neutral: {{ $c.neutralGray | default "#64748b" | safeCSS }};
+  --font-body: {{ $font.family | default "system-ui, sans-serif" | safeCSS }};
+  --font-heading: {{ $heading.family | default $font.family | default "system-ui, sans-serif" | safeCSS }};
+  --size-scale: {{ $font.sizeScale | default "1" | safeCSS }};
+}
+</style>

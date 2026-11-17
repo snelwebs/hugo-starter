@@ -1,0 +1,32 @@
+{{- $route := .Params.route -}}
+{{- $site := partialCached "parts/site.html" (.Params.lang | default "") (.Params.lang | default "") -}}
+{{- if .IsHome -}}{{- $route = index $site.routes "/" -}}{{- end -}}
+{{- $data := (partial "parts/read.html" $route.file).data | default dict -}}
+{{- $s := $site.settings -}}
+<!DOCTYPE html>
+<html lang="{{ $site.lang }}" data-background="{{ $s.colorScheme.baseBackground | default "light" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := partial "parts/text.html" ($data.metaTitle | default $data.title) -}}
+  {{- $siteName := $s.siteName | default $site.website -}}
+  <title>{{ if and $title (ne $title $siteName) }}{{ $title }} | {{ end }}{{ $siteName }}</title>
+  {{- with partial "parts/text.html" ($data.metaDesc | default $data.shortDesc) }}<meta name="description" content="{{ . | plainify | truncate 300 }}">{{ end }}
+  {{- if eq $s.allowIndexing false }}<meta name="robots" content="noindex, nofollow">{{ end }}
+  {{- with $s.siteFavicon }}<link rel="icon" href="{{ . }}">{{ end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- partial "head/theme.html" $s }}
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{- partial "nav.html" (dict "site" $site "current" (cond (eq .Kind "404") "" ($.Params.address | default $site.prefix | default "/"))) }}
+  <main id="main">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{- partial "footer.html" $site }}
+  {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+</body>
+</html>

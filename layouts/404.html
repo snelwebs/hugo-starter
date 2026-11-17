@@ -1,0 +1,9 @@
+{{- define "main" -}}
+  {{- $site := partialCached "parts/site.html" "" "" -}}
+  <section class="section"><div class="container narrow center">
+    <p class="eyebrow">404</p>
+    <h1>This page does not exist</h1>
+    <p class="lead">It may have moved, or the address has a typo.</p>
+    <div class="buttons center"><a class="btn btn-primary" href="/">Go to the home page</a></div>
+  </div></section>
+{{- end -}}

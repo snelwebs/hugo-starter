@@ -1,0 +1,136 @@
+# Sketchfront Hugo starter
+
+Build a Sketchfront website as a static Hugo site: every page, collection and entry of the website, in every
+language, with its sections, menu, footer, colours, fonts and forms. The output (`public/`) goes on any web host.
+
+The content comes from a **snapshot**: the website's public API answers as JSON files (format
+`sketchfront-api-snapshot`, version 1). There are two ways to get one:
+
+| Source | How |
+|---|---|
+| The website download | Admin panel → Profile → Download your websites → download the content ZIP, and copy its `api/` folder here as `snapshot/` |
+| The live website | Set `site` in `hugo.toml` (`[params.cms]`), then `npm run fetch` (Node.js 20+): it writes `snapshot/` from the Websites API |
+
+Both give the same files. The snapshot holds published content only, what visitors see.
+
+## Quick start
+
+```bash
+# 1. Get the content (one of the two)
+cp -R ~/Downloads/mysite-export/api snapshot
+# or: set site = "mysite.sketchfront.website" in hugo.toml, then
+npm run fetch
+
+# 2. Look at it
+hugo server            # http://localhost:1313
+
+# 3. Build it
+npm run build          # → public/
+npm run check          # every address built, no broken internal links
+```
+
+Requirements: Hugo **0.126 or later** (content adapters; extended not needed), and Node.js 20+ for `fetch` and
+`check` only.
+
+## Settings (`hugo.toml`)
+
+| Setting | |
+|---|---|
+| `baseURL` | Where the site will be published (canonical links, sitemap) |
+| `[params.cms] site` | The website's Sketchfront address or custom domain, e.g. `mysite.sketchfront.website`. Used by `npm run fetch` and by the forms |
+| `[params.cms] api` | The Websites API, default `https://websites.sketchfront.io/api/websites/v1` |
+| `[params.cms] snapshot` | The snapshot folder, default `snapshot`. It must be **inside** the project: Hugo reads no files outside it |
+
+Settings can also come from the environment, e.g. `HUGO_PARAMS_CMS_SITE=mysite.sketchfront.website hugo`.
+
+## How it works
+
+```
+snapshot/routes.json ──▶ content/_content.gotmpl ──▶ one Hugo page per web address (/about, /blog/my-post, /nl/…)
+                                                       │ params: route {kind, id, file, sections?, entries?}, lang
+                                                       ▼
+                        layouts/partials/routes/render.html  (by kind)
+                          page        → routes/page.html        sections in order (+ entries / sub-pages by page layout)
+                          collection  → routes/collection.html  banner, categories, entries in the collection's design
+                          category    → routes/collection.html
+                          entry       → routes/entry.html       photo, facts (custom fields), text, buttons
+                          page-entry  → routes/entry.html
+```
+
+- **Addresses** are those of the website (its `routes.json`), so links in the content work unchanged. An address with
+  addresses under it becomes a Hugo section, so `/about` and `/about/team` do not collide. Other languages live under
+  `/<code>`, and the menu's language links lead to the same page in each language.
+- **Data**: `partial "parts/read.html" "<file>"` reads any snapshot file (the API answer: `.data` is the content);
+  `partialCached "parts/site.html" $lang $lang` gives the language's settings, menu, routes and the address of each
+  page, collection and entry by id (`.byId "page-12"`).
+- **Sample content** the website never shows is left out here too: placeholder titles ("Subtitle", "Section Title"…),
+  "Lorem ipsum" texts and the old `/placeholder.png` picture (`parts/text.html`, `parts/image.html`).
+- **Theme**: the website's colour scheme and fonts become CSS variables (`partials/head/theme.html`), used by
+  `assets/css/main.css`. A colour scheme with a dark background gets the dark styles.
+- **Forms** render from their published definition (`<lang>/settings/form/<group>.json`) and post to the Websites API
+  (`assets/js/site.js`, `forms/submit`, with `site` as `X-Auth-API-Website-Id`). Messages arrive in the website's
+  admin panel as before. Set `site` before publishing, otherwise the snapshot's website address is used.
+
+## Sections, page layouts, collections
+
+**Sections** (`layouts/partials/sections/`): one template per section type (`subsectionType`). Each section is wrapped
+in `<section class="section section-<type> layout-<LayoutName>">`.
+
+| Type | Template |
+|---|---|
+| `headers` | Hero: photo behind, main heading, buttons, facts |
+| `about_or_contacts` | Text and photo side by side, contact details, items as cards |
+| `cta` | A coloured band with heading and buttons |
+| `content` | The full text; items each with their own text, side by side |
+| `faq` | Questions that open to their answer |
+| `features_or_services` | A grid of cards |
+| `how_does_works` | Numbered steps |
+| `logo_clouds_stats` | Logos (photo only) or figures (title and label) |
+| `portfolio_or_projects` | Photo grid with captions |
+| `tabs` | Tabs (panels one below the other without JavaScript) |
+| `teams` | People: portrait, name, role |
+| `testimonials_or_reviews` | Quotes |
+| `form` | Text, contact details and the form |
+| anything else | `generic.html`: heading, text, items as cards, buttons |
+
+The Next.js website has several designs per type (`layoutName`, e.g. `FeaturesStyle20`). Here each type has one. To
+give a design its own template, add `layouts/partials/sections/<type>/<LayoutName>.html` (context: `.section`,
+`.site`); it is used instead of the type's template.
+
+**Page layouts** (`templateLayoutName` of a page): pages that list their own entries show them as cards
+(`showPageEntriesOnCards`, `pageEntriesWithModal`) or as a list of their titles before the sections (the side, top,
+tab and dropdown layouts). Pages that list sub-pages (`pageWithSubPages…`) add them as cards. All other layouts
+show the sections.
+
+**Collection designs** (`templateLayoutName` of a collection, e.g. `productsStyle2` → family `products`):
+
+| Family | Template (`layouts/partials/collections/`) |
+|---|---|
+| blog, services, products, (default) | `cards.html` |
+| events, jobs, locations, docs | `list.html` |
+| gallery | `gallery.html` |
+| faq | `faq.html` |
+| people | `people.html` |
+| testimonials | `testimonials.html` |
+
+## The snapshot format
+
+```
+snapshot/manifest.json, routes.json, page-layouts.json, layout-catalog.json
+snapshot/<lang>/settings.json, navigation.json, navigation/{pages,collections}.json
+snapshot/<lang>/page/<id>.json, page/sections/<id>.json, page/section/<id>.json, page/entries/<id>.json, page/entry/<id>.json
+snapshot/<lang>/collections/<id>.json, collections/entries/<id>.json, collections/entry/<id>.json
+snapshot/<lang>/settings/form/<group>.json
+```
+
+Each file is the Websites API's answer as it is (`{status, status_message, data}`). A request `<endpoint>?id=<id>`
+in language `<lang>` is the file `<lang>/<endpoint>/<id>.json`. `routes.json` maps every web address to its files.
+Full reference: `docs/EXPORT_FORMAT.md` in the Sketchfront backend ("API copy").
+
+## Limits
+
+- One design per section type and per collection family (above); the Next.js website has more.
+- Icons named in the content (e.g. `calendar-check`) are not drawn.
+- Photos stay at their addresses (the website's CDN, Pexels, Unsplash).
+- Google Fonts are loaded from Google. Self-host them if your privacy policy requires it.
+- The site is a snapshot: fetch or download again after changes. Forms depend on the Sketchfront website.

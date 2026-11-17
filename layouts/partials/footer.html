@@ -1,0 +1,25 @@
+{{- /* The footer: settings.footer (title, text), contact details, social links, legal pages. */ -}}
+{{- $s := .settings -}}
+{{- $f := $s.footer | default dict -}}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-title">{{ partial "parts/text.html" ($f.title | default $s.siteName) }}</p>
+      {{- partial "parts/rich.html" $f.shortDesc -}}
+    </div>
+    <div>
+      {{- with $s.siteEmail }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end -}}
+      {{- with $s.sitePhone }}<p><a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a></p>{{ end -}}
+      {{- with $s.siteAddress }}<p>{{ . }}</p>{{ end -}}
+      {{- with $s.siteSocialLinks -}}
+        <ul class="social">{{ range $name, $url := . }}{{ if $url }}<li><a href="{{ $url }}" rel="noopener">{{ title $name }}</a></li>{{ end }}{{ end }}</ul>
+      {{- end -}}
+    </div>
+    <div>
+      {{- with $s.legalPages -}}
+        <ul class="legal">{{ range . }}<li><a href="{{ partial "parts/href.html" (dict "url" .path "prefix" $.prefix) }}">{{ .title }}</a></li>{{ end }}</ul>
+      {{- end -}}
+    </div>
+  </div>
+  <div class="container footer-bottom"><p>© {{ now.Year }} {{ $s.siteName | default .website }}</p></div>
+</footer>

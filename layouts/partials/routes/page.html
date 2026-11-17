@@ -1,0 +1,55 @@
+{{- /*
+  A page: its sections in order. Page layouts (templateLayoutName) that list the page's own entries add them: as
+  cards (showPageEntriesOnCards, pageEntriesWithModal), else as a list of their titles before the sections (the
+  side, top, tab and dropdown layouts, in the API's order as the website shows them). Layouts that list sub-pages
+  (pageWithSubPages…) add the sub-pages.
+  Other layouts show the sections only. A page whose first section is not a header gets a title banner.
+*/ -}}
+{{- $site := .site -}}
+{{- $page := (partial "parts/read.html" .route.file).data | default dict -}}
+{{- $sections := partial "parts/items.html" ((partial "parts/read.html" .route.sections).data | default slice) -}}
+{{- $layout := $page.templateLayoutName | default "" -}}
+{{- $isHome := eq .address ($site.prefix | default "/") -}}
+{{- $first := index $sections 0 | default dict -}}
+{{- if and (not $isHome) (ne $first.subsectionType "headers") -}}
+  {{- partial "parts/banner.html" (dict "item" $page "site" $site) -}}
+{{- end -}}
+{{- $entries := slice -}}
+{{- with .route.entries }}{{ $entries = (partial "parts/read.html" .).data.results | default slice }}{{ end -}}
+{{- $asCards := in (slice "showPageEntriesOnCards" "pageEntriesWithModal") $layout -}}
+{{- if and $entries (not $asCards) -}}
+  <section class="section entry-nav-section"><div class="container">
+    <nav class="entry-nav" aria-label="{{ partial "parts/text.html" $page.title }}"><ul>
+      {{- range $entries }}<li><a href="{{ index $site.byId (printf "page-entry-%v" .id) }}">{{ partial "parts/text.html" .title }}</a></li>{{ end -}}
+    </ul></nav>
+  </div></section>
+{{- end -}}
+{{- with partial "parts/text.html" $page.fullDesc -}}
+  <section class="section"><div class="container narrow">{{ partial "parts/rich.html" . }}</div></section>
+{{- end -}}
+{{- range $sections -}}
+  {{- partial "sections/render.html" (dict "section" . "site" $site) -}}
+{{- end -}}
+{{- if and $entries $asCards -}}
+  <section class="section"><div class="container">
+    {{- partial "collections/cards.html" (dict "entries" $entries "site" $site "kind" "page-entry") -}}
+  </div></section>
+{{- end -}}
+{{- if hasPrefix $layout "pageWithSubPages" -}}
+  {{- $children := slice -}}
+  {{- range $address, $route := $site.routes -}}
+    {{- if and (eq $route.kind "page") (hasPrefix $address (printf "%s/" (strings.TrimSuffix "/" $.address))) (not (in (strings.TrimPrefix (printf "%s/" $.address) $address) "/")) -}}
+      {{- $children = $children | append (dict "address" $address "data" (partial "parts/read.html" $route.file).data) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $children -}}
+    <section class="section"><div class="container"><div class="grid cards">
+      {{- range . -}}
+        <a class="card link-card" href="{{ .address }}">
+          {{- with partial "parts/image.html" .data }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+          <div class="card-body"><h3>{{ .data.title }}</h3>{{ with partial "parts/text.html" .data.shortDesc }}<p>{{ . | plainify | truncate 160 }}</p>{{ end }}</div>
+        </a>
+      {{- end -}}
+    </div></div></section>
+  {{- end -}}
+{{- end -}}

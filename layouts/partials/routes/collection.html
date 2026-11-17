@@ -1,0 +1,38 @@
+{{- /*
+  A collection or one of its categories: banner, categories, then its entries in the collection's design family
+  (templateLayoutName blogStyle3 → "blog"): cards (blog, services, products, default), list (events, jobs,
+  locations, docs), gallery, faq, people, testimonials.
+*/ -}}
+{{- $site := .site -}}
+{{- $c := (partial "parts/read.html" .route.file).data | default dict -}}
+{{- $root := $c -}}
+{{- if eq .route.kind "category" -}}
+  {{- with $c.rootModule.id -}}{{- $root = (partial "parts/read.html" (printf "%s/collections/%v.json" $site.lang .)).data | default $c -}}{{- end -}}
+{{- end -}}
+{{- $design := $root.templateLayoutName | default $c.rootModule.templateLayoutName | default "" -}}
+{{- $family := lower (replaceRE `Style\d+$` "" $design) -}}
+{{- $partials := dict "blog" "cards" "services" "cards" "products" "cards" "events" "list" "jobs" "list" "locations" "list" "docs" "list" "gallery" "gallery" "faq" "faq" "people" "people" "testimonials" "testimonials" -}}
+{{- $partial := index $partials $family | default "cards" -}}
+{{- $entries := (partial "parts/read.html" .route.entries).data.results | default slice -}}
+{{- partial "parts/banner.html" (dict "item" $c "site" $site) -}}
+<section class="section collection collection-{{ $family | default "default" }}">
+  <div class="container">
+    {{- partial "parts/rich.html" $c.fullDesc -}}
+    {{- $rootAddress := index $site.byId (printf "collection-%v" $root.id) -}}
+    {{- $categories := $root.subCategories | default slice -}}
+    {{- with $categories -}}
+      <nav class="chips" aria-label="Categories">
+        {{- with $rootAddress }}<a href="{{ . }}"{{ if eq . $.address }} aria-current="page"{{ end }}>All</a>{{ end -}}
+        {{- range . -}}
+          {{- $a := index $site.byId (printf "category-%v" .id) -}}
+          {{- if $a -}}<a href="{{ $a }}"{{ if eq $a $.address }} aria-current="page"{{ end }}>{{ .title }}</a>{{- end -}}
+        {{- end -}}
+      </nav>
+    {{- end -}}
+    {{- if $entries -}}
+      {{- partial (printf "collections/%s.html" $partial) (dict "entries" $entries "site" $site "kind" "entry") -}}
+    {{- else -}}
+      <p class="muted">Nothing here yet.</p>
+    {{- end -}}
+  </div>
+</section>

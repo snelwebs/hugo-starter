@@ -1,0 +1,11 @@
+{{- /* Entries as people: portrait, name, role. */ -}}
+<div class="grid people">
+  {{- range .entries -}}
+    {{- $address := index $.site.byId (printf "%s-%v" $.kind .id) -}}
+    <a class="person" href="{{ $address }}">
+      {{- with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+      <h3>{{ partial "parts/text.html" .title }}</h3>
+      {{- with partial "parts/text.html" .subTitle }}<p class="muted">{{ . }}</p>{{ end -}}
+    </a>
+  {{- end -}}
+</div>
