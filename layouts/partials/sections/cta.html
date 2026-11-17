@@ -1,7 +1,5 @@
-{{- /* A call to action: a coloured band with the heading and buttons. */ -}}
 {{- $s := .section -}}
 <div class="container"><div class="cta-band">
-  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
-  {{- partial "parts/rich.html" $s.fullDesc -}}
-  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+  <div>{{ partial "parts/heading.html" (dict "item" $s) }}{{ partial "parts/rich.html" $s.fullDesc }}</div>
+  <div class="cta-actions"><span class="cta-heart" aria-hidden="true">♡</span>{{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) }}</div>
 </div></div>
