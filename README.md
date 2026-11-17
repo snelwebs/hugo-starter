@@ -127,10 +127,30 @@ Each file is the Websites API's answer as it is (`{status, status_message, data}
 in language `<lang>` is the file `<lang>/<endpoint>/<id>.json`. `routes.json` maps every web address to its files.
 Full reference: `docs/EXPORT_FORMAT.md` in the Sketchfront backend ("API copy").
 
+## Publishing with automatic builds
+
+Host the starter where it builds itself, and let Sketchfront start a build whenever the website changes (like the
+Next.js website, which refreshes when the owner saves):
+
+| Host | Set up |
+|---|---|
+| **Netlify** | Add new site → import this repository. `netlify.toml` sets the build (`npm run fetch && hugo --minify`, `public/`, Hugo 0.145). Add the environment variable `HUGO_PARAMS_CMS_SITE` = the website's address. Then Site configuration → Build & deploy → **Build hooks** → Add build hook |
+| **Cloudflare Pages** | Workers & Pages → Create → Pages → Connect to Git. Build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `NODE_VERSION=20`, `HUGO_PARAMS_CMS_SITE`. Then Settings → Builds → **Deploy hooks** → Add |
+| **Vercel** | Add New → Project → import this repository; Framework preset Hugo, build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `HUGO_PARAMS_CMS_SITE`. Then Settings → Git → **Deploy Hooks** → Create |
+
+Copy the hook URL, then in the Sketchfront admin panel: **Settings → General → Automatic builds** → paste →
+**Save and build**. From then on every save starts a build (on a website with Publish: every publish), at most one a
+minute; changes within the minute are built when it is over. The card shows the last build and whether the host
+accepted it, with **Build now** and **Remove**.
+
+Only Netlify, Cloudflare Pages and Vercel build hooks are accepted. Treat the hook URL as a password: anyone with it
+can start builds (Sketchfront stores it encrypted and never shows it in full).
+
 ## Limits
 
 - One design per section type and per collection family (above); the Next.js website has more.
 - Icons named in the content (e.g. `calendar-check`) are not drawn.
 - Photos stay at their addresses (the website's CDN, Pexels, Unsplash).
 - Google Fonts are loaded from Google. Self-host them if your privacy policy requires it.
-- The site is a snapshot: fetch or download again after changes. Forms depend on the Sketchfront website.
+- The site is as fresh as its last build: with automatic builds a minute or two after a save; otherwise fetch or
+  download again after changes. Forms depend on the Sketchfront website.
