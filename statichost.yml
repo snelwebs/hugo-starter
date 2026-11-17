@@ -3,7 +3,7 @@
 # Set HUGO_PARAMS_CMS_SITE (the website's address) in the statichost.eu dashboard, or `site` in hugo.toml.
 # If the website requires a content key, set SKETCHFRONT_CONTENT_KEY there too (never in this file).
 # Automatic builds: paste https://builder.statichost.eu/<your site name> in the Sketchfront admin panel
-# (Settings → General → Automatic builds).
+# (Developer Access → Automatic builds).
 image: node:20
 command: >-
   curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.145.0/hugo_0.145.0_linux-amd64.tar.gz | tar -xz hugo

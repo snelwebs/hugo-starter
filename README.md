@@ -15,7 +15,7 @@ Both give the same files. The snapshot holds published content only, what visito
 
 ### Content key
 
-A website can require a key to read its content API (admin panel → **Settings → General → Developer access**,
+A website can require a key to read its content API (admin panel → **Developer Access**, under Account in the side bar and the profile menu:
 "Require a key to read the content API"). Ask the owner for a **content key** there (one per developer or build;
 it can only read, and the owner can revoke it), and set it as the environment variable
 **`SKETCHFRONT_CONTENT_KEY`** wherever `npm run fetch` runs: your shell, or the host's environment variables. Never
@@ -149,7 +149,7 @@ Next.js website, which refreshes when the owner saves):
 | **statichost.eu** (Stockholm; European infrastructure throughout) | New site → connect this repository. `statichost.yml` sets the build (`node:20`, a pinned Hugo release, `npm run fetch && hugo --minify`, `public/`). Set `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed) in the dashboard's environment variables. The build hook is `https://builder.statichost.eu/<your site name>` (no secret in it by default; statichost.eu's optional token is not supported by Sketchfront yet) |
 | **Vercel** | Add New → Project → import this repository; Framework preset Hugo, build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed). Then Settings → Git → **Deploy Hooks** → Create |
 
-Copy the hook URL, then in the Sketchfront admin panel: **Settings → General → Automatic builds** → paste →
+Copy the hook URL, then in the Sketchfront admin panel: **Developer Access → Automatic builds** → paste →
 **Save and build**. From then on every save starts a build (on a website with Publish: every publish), at most one a
 minute; changes within the minute are built when it is over. The card shows the last build and whether the host
 accepted it, with **Build now** and **Remove**.

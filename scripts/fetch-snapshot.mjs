@@ -9,7 +9,7 @@
  * see it. Files mirror the requests: "<endpoint>?id=<id>" in language <lang> → "<lang>/<endpoint>/<id>.json".
  *
  * Content key: a website that requires a key for its content API answers only with one. Set SKETCHFRONT_CONTENT_KEY
- * (the owner makes keys in the Sketchfront admin panel: Settings → General → Developer access) as an environment
+ * (the owner makes keys in the Sketchfront admin panel: Developer Access) as an environment
  * variable on your machine or host. Never put it in hugo.toml or the repository: it is sent as X-Content-Key only.
  */
 import { mkdir, rm, writeFile, readFile } from 'node:fs/promises';
@@ -40,8 +40,8 @@ console.log(`Fetching ${site} from ${api}`);
 const settings = await one('settings', null);
 if (!settings && refused) {
   fail(contentKey
-    ? 'The website refused SKETCHFRONT_CONTENT_KEY (401): it was revoked or belongs to another website. Ask the owner for a new key (admin panel: Settings → General → Developer access).'
-    : "This website's content API needs a key (401). Set SKETCHFRONT_CONTENT_KEY to a content key the owner makes in the admin panel (Settings → General → Developer access).");
+    ? 'The website refused SKETCHFRONT_CONTENT_KEY (401): it was revoked or belongs to another website. Ask the owner for a new key (admin panel: Developer Access).'
+    : "This website's content API needs a key (401). Set SKETCHFRONT_CONTENT_KEY to a content key the owner makes in the admin panel (Developer Access).");
 }
 if (!settings) fail(`The website's settings could not be read from ${api} for ${site}.`);
 let languages = (settings.data?.languages ?? [])
