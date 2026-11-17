@@ -7,7 +7,7 @@
 {{- $messages := $f.settings.messages | default dict -}}
 <form class="cms-form" method="post" action="#" novalidate
   data-api="{{ site.Params.cms.api | default "https://websites.sketchfront.io/api/websites/v1" }}"
-  data-site="{{ site.Params.cms.site | default $site.website }}"
+  data-site="{{ site.Params.cms.site | default $site.website | replaceRE `^(?i)https?://` `` | replaceRE `/+$` `` | lower }}"
   data-locale="{{ $f.form.locale | default $site.lang }}"
   data-uid="{{ $f.form.uid }}" data-revision="{{ $f.form.revision | default 0 }}"
   data-error="{{ $messages.formError | default "Sorry, your message could not be sent. Please try again later." }}"

@@ -5,7 +5,8 @@
  *
  *   node scripts/fetch-snapshot.mjs [--site <website address>] [--api <Websites API URL>] [--out snapshot]
  *
- * Defaults come from hugo.toml [params.cms] (site, api). The folder is replaced. Published content only, as visitors
+ * Settings: --site / --api, else the environment variables HUGO_PARAMS_CMS_SITE / HUGO_PARAMS_CMS_API (what Hugo
+ * reads too; set them on the host), else hugo.toml [params.cms] (site, api). The folder is replaced. Published content only, as visitors
  * see it. Files mirror the requests: "<endpoint>?id=<id>" in language <lang> → "<lang>/<endpoint>/<id>.json".
  *
  * Content key: a website that requires a key for its content API answers only with one. Set SKETCHFRONT_CONTENT_KEY
@@ -23,13 +24,15 @@ const SECRET_KEYS = /api.?keys?|secret|token|password|security|email.?settings|r
 
 const args = parseArgs(process.argv.slice(2));
 const config = await readConfig();
-const site = (args.site || config.site || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
-const api = (args.api || config.api || 'https://websites.sketchfront.io/api/websites/v1').replace(/\/+$/, '');
+// The same environment variables Hugo reads (HUGO_PARAMS_CMS_SITE, HUGO_PARAMS_CMS_API), as set on a host.
+const env = (name) => (process.env[name] || '').trim();
+const site = (args.site || env('HUGO_PARAMS_CMS_SITE') || config.site || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
+const api = (args.api || env('HUGO_PARAMS_CMS_API') || config.api || 'https://websites.sketchfront.io/api/websites/v1').replace(/\/+$/, '');
 const out = path.resolve(ROOT, args.out || 'snapshot');
 const contentKey = (process.env.SKETCHFRONT_CONTENT_KEY || '').trim();
 if (contentKey && !/^sfk_[0-9a-f]{48}$/.test(contentKey)) fail('SKETCHFRONT_CONTENT_KEY is not a content key (it starts with sfk_): copy it again from the admin panel.');
 let refused = false;
-if (!site) fail('No website: set [params.cms] site in hugo.toml or pass --site <address>.');
+if (!site) fail('No website: set the environment variable HUGO_PARAMS_CMS_SITE (on a host), or site under [params.cms] in hugo.toml, or pass --site <address>.');
 
 const files = new Map();
 const routes = {};
