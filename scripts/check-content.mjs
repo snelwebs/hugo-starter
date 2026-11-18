@@ -70,7 +70,8 @@ for (const [lang, list] of Object.entries(routes)) {
   for (const [address, route] of Object.entries(list)) {
     const file = pageFile(address);
     if (!existsSync(file)) { problems.push(`${address}: no page built`); continue; }
-    const html = await readFile(file, 'utf8');
+    // Minified HTML (hugo --minify) drops attribute quotes: put them back inside tags, so one set of patterns reads both.
+    const html = (await readFile(file, 'utf8')).replace(/<[^>]+>/g, (tag) => tag.replace(/(\s[\w:-]+)=([^\s"'=<>`]+)/g, '$1="$2"'));
     const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html;
     const text = norm(main);
     pagesChecked++;

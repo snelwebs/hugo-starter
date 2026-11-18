@@ -153,14 +153,14 @@ Next.js website, which refreshes when the owner saves):
 | **Netlify** | Add new site → import this repository. `netlify.toml` sets the build (`npm run fetch && hugo --minify`, `public/`, Hugo 0.145). Add the environment variables `HUGO_PARAMS_CMS_SITE` = the website's address and, if the website requires one, `SKETCHFRONT_CONTENT_KEY` (mark it secret). Then Site configuration → Build & deploy → **Build hooks** → Add build hook |
 | **Cloudflare Pages** | Workers & Pages → Create → Pages → Connect to Git. Build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `NODE_VERSION=20`, `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY` as a secret, if needed). Then Settings → Builds → **Deploy hooks** → Add |
 | **statichost.eu** (Stockholm; European infrastructure throughout) | New site → connect this repository. `statichost.yml` sets the build (image `hugomods/hugo:node`: Hugo with Node.js; `npm run fetch && hugo --minify`; `public/`). Do not choose the dashboard's Hugo preset: its image has no Node.js for the fetch, and its "Build flags" are arguments to `hugo`. If the dashboard asks, choose Docker with that image and command. Set `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed) in the dashboard's environment variables. The build hook is `https://builder.statichost.eu/<your site name>` (no secret in it by default; with statichost.eu's "Enforce authentication" on, add an API token from statichost.eu → My account in the hook's form) |
-| **Vercel** | Add New → Project → import this repository; Framework preset Hugo, build command `npm run fetch && hugo --minify`, output `public`, environment variables `HUGO_VERSION=0.145.0`, `HUGO_PARAMS_CMS_SITE` (and `SKETCHFRONT_CONTENT_KEY`, if needed). Then Settings → Git → **Deploy Hooks** → Create |
+| **Vercel** | Add New → Project → import this repository. Framework preset **Other** (the Hugo preset's own Hugo install can fail), build command `curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.145.0/hugo_0.145.0_linux-amd64.tar.gz | tar -xz hugo && npm run fetch && ./hugo --minify`, output `public`, environment variables `HUGO_PARAMS_CMS_SITE`, `HUGO_BASEURL` (the project's address) and `SKETCHFRONT_CONTENT_KEY` if needed. Then Settings → Git → **Deploy Hooks** → Create |
 
 Copy the hook URL, then in the Sketchfront admin panel: **Developer Access → Automatic builds** → **+ Add build hook**
 → a name and the URL → **Save and build**. From then on every save starts a build (on a website with Publish: every
 publish), at most one round a minute; changes within the minute are built when it is over. Each row shows its last
 build and whether the host accepted it, with **Build now**, **Edit** and **Remove**.
 
-A website can have up to **5 build hooks**: the starter on several hosts (statichost.eu and Netlify, say), or other
+A website can have up to **10 build hooks**: the starter on several hosts (statichost.eu and Netlify, say), or other
 starters built from the same content. Every one is built after a change; one host failing does not stop the others.
 
 Only Netlify, Cloudflare Pages, Vercel and statichost.eu build hooks are accepted. Treat a Netlify, Cloudflare or
@@ -178,7 +178,7 @@ checklist: **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**. Instructions fo
 
 ## Where it runs
 
-Tested end to end with automatic builds: statichost.eu. Vercel, Netlify and Cloudflare Pages follow their usual setup (above).
+Tested end to end with automatic builds: statichost.eu and Vercel. Netlify and Cloudflare Pages follow their usual setup (above).
 
 ## Limits
 
