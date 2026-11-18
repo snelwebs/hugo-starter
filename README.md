@@ -176,9 +176,14 @@ items (testimonials, FAQ, team…) is left out. `npm run check:content` compares
 fails when content is missing. Design rules, the contract format, page and collection layouts, packages and a
 checklist: **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**. Instructions for AI agents: [AGENTS.md](AGENTS.md).
 
+## Where it runs
+
+Tested end to end with automatic builds: statichost.eu. Vercel, Netlify and Cloudflare Pages follow their usual setup (above).
+
 ## Limits
 
-- One design per section type and per collection family (above); the Next.js website has more.
+- A few designs per section type (21 variants, every Sketchfront design mapped to one) and one per collection family;
+  the Sketchfront-hosted website has 156.
 - Icons named in the content (e.g. `calendar-check`) are not drawn.
 - Photos stay at their addresses (the website's CDN, Pexels, Unsplash).
 - Google Fonts are loaded from Google. Self-host them if your privacy policy requires it.
