@@ -2,74 +2,389 @@
   "$comment": "Template contracts: what each section template shows (docs/TEMPLATE_GUIDE.md). Keys are partial paths under layouts/partials/. Field words as Sketchfront's own layout contracts. section: title, subtitle, description (shortDesc), details (fullDesc), image, links (linkGroups), facts (textGroups), items (subMenu), form. items: the item fields shown; \"a|b\" shows a, or b when a is empty. requiresAny: hide the whole section when none of these has content. What a template does not show is rendered below it by parts/extras.html (subtitle, description, details, facts, links, items), so nothing goes missing. npm run check:content checks it.",
   "sections": {
     "sections/headers.html": {
-      "section": ["title", "subtitle", "description", "image", "links", "facts"],
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "image",
+        "links",
+        "facts"
+      ],
       "items": [],
       "requiresAny": []
     },
     "sections/about_or_contacts.html": {
-      "section": ["title", "subtitle", "description", "details", "image", "links", "facts", "items"],
-      "items": ["title", "subtitle", "description", "image", "links", "facts"],
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "links",
+        "facts",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description",
+        "image",
+        "links",
+        "facts"
+      ],
       "requiresAny": []
     },
     "sections/content.html": {
-      "section": ["title", "subtitle", "description", "details", "items"],
-      "items": ["title", "details|description"],
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "items"
+      ],
+      "items": [
+        "title",
+        "details|description"
+      ],
       "requiresAny": []
     },
     "sections/cta.html": {
-      "section": ["title", "subtitle", "description", "details", "links"],
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "links"
+      ],
       "items": [],
       "requiresAny": []
     },
     "sections/faq.html": {
-      "section": ["title", "subtitle", "description", "links", "items"],
-      "items": ["title", "subtitle", "details|description"],
-      "requiresAny": ["items"]
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "links",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "details|description"
+      ],
+      "requiresAny": [
+        "items"
+      ]
     },
     "sections/features_or_services.html": {
-      "section": ["title", "subtitle", "description", "details", "links", "items"],
-      "items": ["title", "subtitle", "description", "image", "links", "facts"],
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "links",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description",
+        "image",
+        "links",
+        "facts"
+      ],
       "requiresAny": []
     },
     "sections/form.html": {
-      "section": ["title", "subtitle", "description", "details", "facts", "form"],
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "facts",
+        "form"
+      ],
       "items": [],
       "requiresAny": []
     },
     "sections/how_does_works.html": {
-      "section": ["title", "subtitle", "description", "links", "items"],
-      "items": ["title", "subtitle", "description"],
-      "requiresAny": ["items"]
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "links",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description"
+      ],
+      "requiresAny": [
+        "items"
+      ]
     },
     "sections/logo_clouds_stats.html": {
-      "section": ["title", "subtitle", "description", "facts", "items"],
-      "items": ["title", "image", "subtitle|description"],
-      "requiresAny": ["items", "facts"]
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "facts",
+        "items"
+      ],
+      "items": [
+        "title",
+        "image",
+        "subtitle|description"
+      ],
+      "requiresAny": [
+        "items",
+        "facts"
+      ]
     },
     "sections/portfolio_or_projects.html": {
-      "section": ["title", "subtitle", "description", "items"],
-      "items": ["title", "subtitle", "description|details", "image"],
-      "requiresAny": ["items"]
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image"
+      ],
+      "requiresAny": [
+        "items"
+      ]
     },
     "sections/tabs.html": {
-      "section": ["title", "subtitle", "description", "items"],
-      "items": ["title", "details|description", "image"],
-      "requiresAny": ["items"]
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items"
+      ],
+      "items": [
+        "title",
+        "details|description",
+        "image"
+      ],
+      "requiresAny": [
+        "items"
+      ]
     },
     "sections/teams.html": {
-      "section": ["title", "subtitle", "description", "items"],
-      "items": ["title", "subtitle", "description", "image"],
-      "requiresAny": ["items"]
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description",
+        "image"
+      ],
+      "requiresAny": [
+        "items"
+      ]
     },
     "sections/testimonials_or_reviews.html": {
-      "section": ["title", "subtitle", "description", "items"],
-      "items": ["title", "subtitle", "description|details"],
-      "requiresAny": ["items"]
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details"
+      ],
+      "requiresAny": [
+        "items"
+      ]
     },
     "sections/generic.html": {
-      "section": ["title", "subtitle", "description", "details", "image", "items", "facts", "links"],
-      "items": ["title", "subtitle", "description", "image", "links", "facts"],
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "items",
+        "facts",
+        "links"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description",
+        "image",
+        "links",
+        "facts"
+      ],
       "requiresAny": []
+    }
+  },
+  "pages": {
+    "$comment": "Page-layout contracts (docs/TEMPLATE_GUIDE.md, section 4), by the page's templateLayoutName. Every page shows: a title banner unless its first section is a header (never on the home page), its own text (fullDesc), all sections in order. entries: how the page's own entries are shown when it has some (cards | list; never left out); subPages: whether its sub-pages are shown as cards (cards | none); sectionNav: the layout also lists the page's sections (not drawn by the starter yet). A layout not listed uses \"default\". npm run check:content checks the entries and, where subPages is cards, the sub-pages.",
+    "default": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "defaultPageLayout": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "defaultPageContentLayout": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "pageSectionsOnly": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "pageSectionsWithLeftNav": {
+      "entries": "list",
+      "subPages": "none",
+      "sectionNav": true
+    },
+    "pageSectionsWithRightNav": {
+      "entries": "list",
+      "subPages": "none",
+      "sectionNav": true
+    },
+    "showPageEntriesOnCards": {
+      "entries": "cards",
+      "subPages": "none"
+    },
+    "pageEntriesWithModal": {
+      "entries": "cards",
+      "subPages": "none"
+    },
+    "pageEntriesOnTopStyle1": {
+      "entries": "cards",
+      "subPages": "none"
+    },
+    "pageEntriesOnTopStyle2": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "showPageEntriesOnTopTabs": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "pageEntriesOnLeft": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "showPageEntriesOnRight": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "pageEntriesWithDropdownNav": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "editorialFeatureStack": {
+      "entries": "cards",
+      "subPages": "none"
+    },
+    "compareAndDecide": {
+      "entries": "cards",
+      "subPages": "none"
+    },
+    "resourceFinder": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "impactFirstCaseStudy": {
+      "entries": "list",
+      "subPages": "none"
+    },
+    "chapterTimeline": {
+      "entries": "list",
+      "subPages": "none",
+      "sectionNav": true
+    },
+    "chooseYourPathHub": {
+      "entries": "list",
+      "subPages": "cards"
+    },
+    "pageWithSubPagesOnLeftSide": {
+      "entries": "list",
+      "subPages": "cards"
+    },
+    "pageWithSubPagesOnRightSide": {
+      "entries": "list",
+      "subPages": "cards"
+    },
+    "pageWithSubPagesAccordionSidebar": {
+      "entries": "list",
+      "subPages": "cards"
+    },
+    "pageWithSubPagesOnTopDropdownMenu": {
+      "entries": "list",
+      "subPages": "cards"
+    },
+    "pageWithSubPagesOnTopBarNavigation": {
+      "entries": "list",
+      "subPages": "cards"
+    }
+  },
+  "collections": {
+    "$comment": "Collection-design contracts by family (templateLayoutName without StyleN; docs/TEMPLATE_GUIDE.md, section 5): the template that lists the entries, and whether the list links to each entry (opens) or shows it whole in place. Every family shows the collection's title, text, categories and every entry. A family not listed uses \"default\".",
+    "default": {
+      "template": "cards",
+      "opens": "page"
+    },
+    "blog": {
+      "template": "cards",
+      "opens": "page"
+    },
+    "services": {
+      "template": "cards",
+      "opens": "page"
+    },
+    "products": {
+      "template": "cards",
+      "opens": "page"
+    },
+    "events": {
+      "template": "list",
+      "opens": "page"
+    },
+    "jobs": {
+      "template": "list",
+      "opens": "page"
+    },
+    "locations": {
+      "template": "list",
+      "opens": "page"
+    },
+    "docs": {
+      "template": "list",
+      "opens": "page"
+    },
+    "gallery": {
+      "template": "gallery",
+      "opens": "page"
+    },
+    "people": {
+      "template": "people",
+      "opens": "page"
+    },
+    "faq": {
+      "template": "faq",
+      "opens": "inline"
+    },
+    "testimonials": {
+      "template": "testimonials",
+      "opens": "inline"
     }
   }
 }

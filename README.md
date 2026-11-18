@@ -109,10 +109,10 @@ give a design its own template, add `layouts/partials/sections/<type>/<LayoutNam
 `.site`); it is used instead of the type's template. Give it a contract in `data/templates/starter.json` (or your
 own `data/templates/<name>.json`) under its partial path: the fields it shows (see [the template guide](docs/TEMPLATE_GUIDE.md)).
 
-**Page layouts** (`templateLayoutName` of a page): pages that list their own entries show them as cards
-(`showPageEntriesOnCards`, `pageEntriesWithModal`) or as a list of their titles before the sections (the side, top,
-tab and dropdown layouts). Pages that list sub-pages (`pageWithSubPages…`) add them as cards. All other layouts
-show the sections.
+**Page layouts** (`templateLayoutName` of a page): their contracts in `data/templates/starter.json` (`pages`) say how a
+page's own entries are shown (cards after the sections, or a list of their titles before them) and whether its
+sub-pages are shown as cards. A layout not listed uses `default`. `npm run contract -- <LayoutName>` shows Sketchfront's
+own design of a section or collection before you design yours.
 
 **Collection designs** (`templateLayoutName` of a collection, e.g. `productsStyle2` → family `products`):
 

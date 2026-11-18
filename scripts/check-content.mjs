@@ -9,8 +9,10 @@
  *               (<template data-hidden-section="<id>" data-reason="…">, a contract's requiresAny); in each shown
  *               section, every field with content (and a list section, e.g. testimonials, not shown empty): title, subtitle, description, details, buttons (their titles),
  *               facts (their values), and each item's title, subtitle, description or details, buttons and facts;
- *               the page's own entries (their titles)
- *   collection  its title and every entry's title (category: the same)
+ *               the page's own entries (their titles); its sub-pages where its page-layout contract shows them
+ *               (data-page-contract marker)
+ *   collection  its title and every entry: its title, and a link to it unless the design shows entries whole in place
+ *               (data-opens="inline": FAQ, testimonials); category: the same. Page entries and sub-pages: linked too
  *   entry       title, subtitle, text (fullDesc, else shortDesc), every custom field's value, facts, buttons
  * Photos are reported as notes (a design may show them as a background). Sample content the website never shows
  * (placeholder titles, Lorem ipsum, /placeholder.png) is not expected.
@@ -71,6 +73,12 @@ for (const [lang, list] of Object.entries(routes)) {
     const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html;
     const text = norm(main);
     pagesChecked++;
+    /** A link to another address of the site in this page (with or without the trailing slash). */
+    const linksTo = (target) => main.includes(`href="${target}"`) || main.includes(`href="${target.replace(/\/$/, '')}/"`);
+    const byId = Object.fromEntries(Object.entries(list).map(([a, r]) => [`${r.kind}-${r.id}`, a]));
+    const expectLink = (where, label, target, title) => {
+      if (target && !linksTo(target)) problems.push(`${address} ${where}: ${label} not linked ("${textOf(title).slice(0, 60)}" → ${target})`);
+    };
     const expect = (where, label, value, haystack = text) => {
       const t = textOf(value);
       if (t && !haystack.includes(probe(t))) problems.push(`${address} ${where}: ${label} missing ("${t.slice(0, 60)}")`);
@@ -119,12 +127,32 @@ for (const [lang, list] of Object.entries(routes)) {
         }
       }
       if (route.entries) {
-        for (const entry of (await dataOf(route.entries, {})).results ?? []) expect('page entries', 'entry title', entry.title);
+        for (const entry of (await dataOf(route.entries, {})).results ?? []) {
+          expect('page entries', 'entry title', entry.title);
+          expectLink('page entries', 'entry', byId[`page-entry-${entry.id}`], entry.title);
+        }
+      }
+      // The page layout's contract (data-page-contract marker): its sub-pages, when it shows them.
+      const contract = main.match(/data-page-contract="([^"]*)"[^>]*data-sub-pages="([^"]*)"/);
+      if (contract?.[2] === 'cards') {
+        const base = `${address.replace(/\/$/, '')}/`;
+        for (const [child, r] of Object.entries(list)) {
+          if (r.kind === 'page' && child.startsWith(base) && !child.slice(base.length).includes('/')) {
+            const title = (await dataOf(r.file, {})).title;
+            expect(`sub-pages (${contract[1]})`, 'sub-page title', title);
+            expectLink(`sub-pages (${contract[1]})`, 'sub-page', child, title);
+          }
+        }
       }
     } else if (route.kind === 'collection' || route.kind === 'category') {
       const collection = await dataOf(route.file, {});
       expect(route.kind, 'title', collection.title);
-      for (const entry of (await dataOf(route.entries, {})).results ?? []) expect(route.kind, 'entry title', entry.title);
+      // Families that show each entry whole in place (FAQ, testimonials) need no links (data-opens="inline").
+      const inline = /data-opens="inline"/.test(main);
+      for (const entry of (await dataOf(route.entries, {})).results ?? []) {
+        expect(route.kind, 'entry title', entry.title);
+        if (!inline) expectLink(route.kind, 'entry', byId[`entry-${entry.id}`], entry.title);
+      }
     } else if (route.kind === 'entry' || route.kind === 'page-entry') {
       const entry = await dataOf(route.file, {});
       expect('entry', 'title', entry.title);

@@ -53,7 +53,7 @@ let languages = (settings.data?.languages ?? [])
 const defaultLanguage = languages.find((l) => l.isDefault)?.code ?? languages[0]?.code ?? 'en';
 if (!languages.length) languages = [{ code: defaultLanguage, name: null, nativeName: null, isDefault: true }];
 
-for (const endpoint of ['page-layouts', 'layout-catalog']) {
+for (const endpoint of ['page-layouts', 'layout-catalog', 'layout-contracts']) {
   const answer = await one(endpoint, null);
   if (answer) store(`${endpoint}.json`, answer);
 }

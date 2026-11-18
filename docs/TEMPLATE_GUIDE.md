@@ -8,7 +8,9 @@ starter; where they differ, both are named.
 |---|---|---|
 | Section templates | `layouts/partials/sections/<type>.html` | `components/sections/<Name>.tsx`, registered in `components/sections/index.tsx` |
 | A design for one layout | `layouts/partials/sections/<type>/<LayoutName>.html` | `BY_LAYOUT` in `components/sections/index.tsx` |
-| Contracts | `data/templates/starter.json` (packages: `data/templates/<package>.json`) | `components/sections/contracts.json` |
+| Section contracts | `data/templates/starter.json` `sections` (packages: `data/templates/<package>.json`) | `components/sections/contracts.json` |
+| Page and collection contracts | `data/templates/starter.json` `pages`, `collections` | `components/routes/contracts.json` |
+| Sketchfront's own designs | `snapshot/layout-contracts.json` (`npm run fetch`), `npm run contract -- <LayoutName>` | the same |
 | Extras | `layouts/partials/parts/extras.html` | `components/sections/Extras.tsx` |
 | Page / collection / entry | `layouts/partials/routes/` | `components/routes/` |
 | Collection designs | `layouts/partials/collections/` | `components/collections/index.tsx` |
@@ -104,14 +106,40 @@ it.
 | `form` | Heading, details, facts (contact details) | | never (the form comes from `formGroup`) |
 | anything else | the generic template: everything | cards | never |
 
+### Sketchfront's own designs
+
 Sketchfront's own website has many designs per type, each with a measured contract of what it needs and shows
-(required and optional fields, how many items fill its rows, text lengths). When you design for one `layoutName`,
-match what that design is for: a design made for 3 items should still work with 1 and with 9.
+(required and optional fields, how many items fill its rows, buttons, facts, text lengths, notes). They come with the
+content: `npm run fetch` saves them as `snapshot/layout-contracts.json` (Websites API `layout-contracts`). Before you
+design for one `layoutName`, look it up:
+
+```bash
+npm run contract -- FeaturesStyle20                 # the design's contract, where the snapshot uses it, this starter's template
+npm run contract -- --type testimonials_or_reviews  # every design of a type
+```
+
+Match what that design is for (its required fields, the counts that fill its rows), and still handle every count: a
+design made for 3 items must work with 1 and with 9.
 
 ## 4. Page layouts
 
-A page is drawn by its route template (Hugo `routes/page.html`, Next.js `PageRoute.tsx`) by the page's
-`templateLayoutName`. Every page layout keeps this contract:
+A page is drawn by its route template (Hugo `routes/page.html`, Next.js `PageRoute.tsx`). Its **page-layout
+contract** (by the page's `templateLayoutName`; `default` for one not listed) is data:
+
+```json
+"pageWithSubPagesOnLeftSide": { "entries": "list", "subPages": "cards" },
+"showPageEntriesOnCards":     { "entries": "cards", "subPages": "none" },
+"chapterTimeline":            { "entries": "list", "subPages": "none", "sectionNav": true }
+```
+
+| Key | |
+|---|---|
+| `entries` | How the page's own entries are shown when it has some: `cards` (after the sections) or `list` (their titles, before the sections). Never left out |
+| `subPages` | `cards`: the page's sub-pages as cards; `none` |
+| `sectionNav` | The layout also lists the page's sections (a table of contents); the starters do not draw it yet |
+
+The page marks its contract (`<template data-page-contract …>`), so `check:content` checks that every entry and, with
+`subPages: cards`, every sub-page is there and linked. Every page layout keeps these parts:
 
 | Part | Rule |
 |---|---|
@@ -127,7 +155,11 @@ out.
 
 ## 5. Collection layouts
 
-A collection is shown by its design **family** (`templateLayoutName` without `StyleN`: `blogStyle3` → `blog`):
+A collection is shown by its design **family** (`templateLayoutName` without `StyleN`: `blogStyle3` → `blog`). The
+family's contract is data: its list design (`template`) and whether entries open on their own page or are shown whole
+in place (`opens`: `page` | `inline`), e.g. `"faq": { "template": "faq", "opens": "inline" }`. Sketchfront's own
+collection designs (`npm run contract -- blogStyle3`) add the entry kinds they suit, the photo shape, the fields they
+show, featured field roles and how many entries they read best with.
 
 | Family | Designed for | The list shows |
 |---|---|---|
@@ -189,10 +221,11 @@ Website settings that are content (name, contact details, menu, forms, languages
 npm run build                # Hugo: hugo --minify; Next.js: next build
 npm run check                # every address built, no broken links (Next.js: no secrets in out/)
 npm run check:content        # nothing the owner wrote is missing; empty list sections left out
+npm run contract -- <name>   # before designing: Sketchfront's design, where it is used, this starter's template
 ```
 
 `check:content` compares every built page with the snapshot: each section's fields, each item's fields, each entry's
-fields and custom fields, every entry in lists. Photos are reported as notes (a design may use a photo as a
+fields and custom fields, every entry in lists and every sub-page where the page layout shows them (by their links). Photos are reported as notes (a design may use a photo as a
 background). Test with **several websites**: one with every field filled, one sparse (sections without photos, items
 or buttons), one with collections and categories, one with two languages.
 

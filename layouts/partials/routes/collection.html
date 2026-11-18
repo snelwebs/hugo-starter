@@ -11,11 +11,13 @@
 {{- end -}}
 {{- $design := $root.templateLayoutName | default $c.rootModule.templateLayoutName | default "" -}}
 {{- $family := lower (replaceRE `Style\d+$` "" $design) -}}
-{{- $partials := dict "blog" "cards" "services" "cards" "products" "cards" "events" "list" "jobs" "list" "locations" "list" "docs" "list" "gallery" "gallery" "faq" "faq" "people" "people" "testimonials" "testimonials" -}}
-{{- $partial := index $partials $family | default "cards" -}}
+{{- $families := dict -}}
+{{- range site.Data.templates -}}{{- $families = merge $families (.collections | default dict) -}}{{- end -}}
+{{- $familyContract := index $families $family | default (index $families "default") | default (dict "template" "cards" "opens" "page") -}}
+{{- $partial := $familyContract.template -}}
 {{- $entries := (partial "parts/read.html" .route.entries).data.results | default slice -}}
 {{- partial "parts/banner.html" (dict "item" $c "site" $site) -}}
-<section class="section collection collection-{{ $family | default "default" }}">
+<section class="section collection collection-{{ $family | default "default" }}" data-opens="{{ $familyContract.opens | default "page" }}">
   <div class="container">
     {{- partial "parts/rich.html" $c.fullDesc -}}
     {{- $rootAddress := index $site.byId (printf "collection-%v" $root.id) -}}

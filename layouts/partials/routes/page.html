@@ -1,14 +1,17 @@
 {{- /*
-  A page: its sections in order. Page layouts (templateLayoutName) that list the page's own entries add them: as
-  cards (showPageEntriesOnCards, pageEntriesWithModal), else as a list of their titles before the sections (the
-  side, top, tab and dropdown layouts, in the API's order as the website shows them). Layouts that list sub-pages
-  (pageWithSubPages…) add the sub-pages.
+  A page: its sections in order. The page layout's contract (templateLayoutName in data/templates/*.json "pages",
+  else "default") says how the page's own entries are shown (cards after the sections, or a list of their titles
+  before them; never left out) and whether its sub-pages are shown as cards.
   Other layouts show the sections only. A page whose first section is not a header gets a title banner.
 */ -}}
 {{- $site := .site -}}
 {{- $page := (partial "parts/read.html" .route.file).data | default dict -}}
 {{- $sections := partial "parts/items.html" ((partial "parts/read.html" .route.sections).data | default slice) -}}
 {{- $layout := $page.templateLayoutName | default "" -}}
+{{- /* The page layout's contract (data/templates/*.json "pages"): entries as cards or a list, sub-pages or not. */ -}}
+{{- $pages := dict -}}
+{{- range site.Data.templates -}}{{- $pages = merge $pages (.pages | default dict) -}}{{- end -}}
+{{- $contract := index $pages $layout | default (index $pages "default") | default (dict "entries" "list" "subPages" "none") -}}
 {{- $isHome := eq .address ($site.prefix | default "/") -}}
 {{- $first := index $sections 0 | default dict -}}
 {{- if and (not $isHome) (ne $first.subsectionType "headers") -}}
@@ -16,7 +19,8 @@
 {{- end -}}
 {{- $entries := slice -}}
 {{- with .route.entries }}{{ $entries = (partial "parts/read.html" .).data.results | default slice }}{{ end -}}
-{{- $asCards := in (slice "showPageEntriesOnCards" "pageEntriesWithModal") $layout -}}
+{{- $asCards := eq $contract.entries "cards" -}}
+<template data-page-contract="{{ $layout | default "default" }}" data-entries="{{ $contract.entries }}" data-sub-pages="{{ $contract.subPages }}"></template>
 {{- if and $entries (not $asCards) -}}
   <section class="section entry-nav-section"><div class="container">
     <nav class="entry-nav" aria-label="{{ partial "parts/text.html" $page.title }}"><ul>
@@ -35,7 +39,7 @@
     {{- partial "collections/cards.html" (dict "entries" $entries "site" $site "kind" "page-entry") -}}
   </div></section>
 {{- end -}}
-{{- if hasPrefix $layout "pageWithSubPages" -}}
+{{- if eq $contract.subPages "cards" -}}
   {{- $children := slice -}}
   {{- range $address, $route := $site.routes -}}
     {{- if and (eq $route.kind "page") (hasPrefix $address (printf "%s/" (strings.TrimSuffix "/" $.address))) (not (in (strings.TrimPrefix (printf "%s/" $.address) $address) "/")) -}}
