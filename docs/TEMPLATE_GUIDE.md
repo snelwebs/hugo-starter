@@ -65,7 +65,7 @@ Not content: `placeholder.png` photos, the placeholder titles "Title", "Subtitle
 ### Design variants
 
 Sketchfront has many designs per type (156 in all); a starter has a few **variants** per type and maps every design to
-the closest one (149 mapped; tabs and footers use the type's template). The map, the same in both starters (Hugo
+the closest one (all 156 mapped). The map, the same in both starters (Hugo
 `data/templates/variants.json`, Next.js `components/sections/variants.json`): `"ctastyle4": "cta/card"`, lower-case
 layout names; `default` = the type's own template. Hugo: `layouts/partials/sections/variants/<type>/<variant>.html`;
 Next.js: `components/sections/variants/` registered in `BY_VARIANT`. Each has its contract (Next.js under the key
@@ -85,9 +85,12 @@ Next.js: `components/sections/variants/` registered in `BY_VARIANT`. Each has it
 | `portfolio_or_projects` | `rows` (photo and text side by side, alternating) |
 | `content` | `aside` (the heading beside the text), `note` (a tinted box, items as points) |
 | `form` | `centered` (the form under the heading), `photo` (text, contact details and photo beside the form) |
+| footers | `centered` (FooterStyle2: centred text, pages, social links), `bar` (FooterStyle3, 6: one bar, no footer text), `contact` (FooterStyle4: a dark band, the subtitle as headline, contact details); the columns are the default (FooterStyle1, 5) |
 
 The map was made from the designs' contracts (items per row, item photos, a section photo) and checked against
 Sketchfront's rendering. To change one design's look, change its line, or write a template for that one layout (1.).
+The footer is not a section: its layout is the website's footer setting (`settings.footer.layoutName`). Hugo: `layouts/partials/footer.html` reads the map (`sections/variants/footers/<variant>.html`; your own: `partials/footers/<LayoutName>.html`); every footer design gets the same footer data (title, subtitle, text, pages, contact details, social links, legal pages).
+
 `npm run contract -- <LayoutName>` shows the variant a design maps to.
 
 The layout name stays a class (`layout-FeaturesStyle20`) for styling only.

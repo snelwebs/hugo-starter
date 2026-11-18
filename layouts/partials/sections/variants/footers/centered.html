@@ -1,0 +1,14 @@
+{{- /* Footer, centred (FooterStyle2): name or logo, the footer text, the menu's pages, social links; legal pages and copyright below. */ -}}
+{{- $d := .footer -}}
+<footer class="site-footer v-footer-centered">
+  <div class="container">
+    <a class="brand" href="{{ $d.home }}">{{ with $d.logo }}<img src="{{ . }}" alt="{{ $d.name }}" height="40">{{ else }}{{ $d.title }}{{ end }}</a>
+    {{- with $d.text }}<div class="v-footer-text">{{ partial "parts/rich.html" . }}</div>{{ end -}}
+    {{- with $d.pages }}<ul class="v-footer-inline">{{ range . }}<li><a href="{{ .address }}">{{ .title }}</a></li>{{ end }}</ul>{{ end -}}
+    {{- with $d.social }}<ul class="social">{{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .name }}</a></li>{{ end }}</ul>{{ end -}}
+    <div class="footer-bottom">
+      {{- with $d.legal }}<ul class="v-footer-inline">{{ range . }}<li><a href="{{ .address }}">{{ .title }}</a></li>{{ end }}</ul>{{ end -}}
+      <p>{{ $d.copyright }}</p>
+    </div>
+  </div>
+</footer>

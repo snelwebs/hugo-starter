@@ -350,3 +350,25 @@ p { margin: 0 0 1em; }
   .v-section-nav a { white-space: nowrap; border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.85rem; }
   .v-with-nav-main .container { padding-left: var(--gutter); padding-right: var(--gutter); }
 }
+/* Footer designs (variants.json footerstyleN → footers/<variant>; the columns are the default). */
+.site-footer .v-footer-inline { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.site-footer .brand { font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.v-footer-centered { text-align: center; }
+.v-footer-centered .container > * + * { margin-top: 1.25rem; }
+.v-footer-centered .v-footer-text { max-width: 36rem; margin-left: auto; margin-right: auto; color: var(--muted); }
+.v-footer-centered .v-footer-inline, .v-footer-centered .social { justify-content: center; }
+.v-footer-centered .footer-bottom { display: grid; gap: 0.75rem; justify-items: center; font-size: 0.9rem; }
+.v-footer-bar { padding: 1.75rem 0 1rem; }
+.v-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.v-footer-bar .footer-bottom { margin-top: 1.25rem; font-size: 0.9rem; }
+.v-footer-bar .footer-bottom p { margin: 0; }
+.site-footer.v-footer-contact { background: color-mix(in oklab, var(--primary) 32%, #000); color: #fff; border-top: 0; }
+.site-footer.v-footer-contact a { color: #fff; }
+.v-footer-contact .footer-grid, .v-footer-contact .footer-bottom { border-color: color-mix(in srgb, #fff 18%, transparent); }
+.v-footer-contact .footer-grid { padding-top: 2rem; grid-template-columns: repeat(3, 1fr); }
+.v-footer-contact .footer-bottom { color: color-mix(in srgb, #fff 70%, transparent); }
+.v-footer-contact-top { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; align-items: end; padding-bottom: 2.5rem; border-bottom: 1px solid color-mix(in srgb, #fff 18%, transparent); }
+.v-footer-headline { font-family: var(--font-heading); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.6rem); line-height: 1.15; margin: 0 0 0.75rem; color: inherit; }
+.v-footer-contact .v-footer-text { color: color-mix(in srgb, #fff 78%, transparent); max-width: 32rem; }
+.v-footer-contact-list { font-size: 1.1rem; }
+@media (max-width: 760px) { .v-footer-contact-top, .v-footer-contact .footer-grid { grid-template-columns: 1fr; } }

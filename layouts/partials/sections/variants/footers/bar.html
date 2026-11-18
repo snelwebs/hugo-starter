@@ -1,0 +1,17 @@
+{{- /* Footer, a bar without the footer text (FooterStyle3, FooterStyle6): name or logo and the menu's pages; copyright, legal pages and social links. */ -}}
+{{- $d := .footer -}}
+<footer class="site-footer v-footer-bar">
+  <div class="container">
+    {{- if $d.pages -}}
+    <div class="v-footer-row">
+      <a class="brand" href="{{ $d.home }}">{{ with $d.logo }}<img src="{{ . }}" alt="{{ $d.name }}" height="36">{{ else }}{{ $d.title }}{{ end }}</a>
+      <ul class="v-footer-inline">{{ range $d.pages }}<li><a href="{{ .address }}">{{ .title }}</a></li>{{ end }}</ul>
+    </div>
+    {{- end -}}
+    <div class="v-footer-row footer-bottom">
+      <p>{{ $d.copyright }}</p>
+      {{- with $d.legal }}<ul class="v-footer-inline">{{ range . }}<li><a href="{{ .address }}">{{ .title }}</a></li>{{ end }}</ul>{{ end -}}
+      {{- with $d.social }}<ul class="social">{{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .name }}</a></li>{{ end }}</ul>{{ end -}}
+    </div>
+  </div>
+</footer>

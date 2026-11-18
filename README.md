@@ -107,7 +107,7 @@ in `<section class="section section-<type> layout-<LayoutName>">`.
 The Next.js website has several designs per type (`layoutName`, e.g. `FeaturesStyle20`). Here every type but tabs
 has **design variants** (call to action: card, split; about: story; team: cards; steps: timeline, split; features:
 rows, icons; testimonials: featured, list; header: split, centred, cards; FAQ: columns, split; logos & stats: band;
-projects: rows; content: aside, note; form: centred, photo), and every design is mapped to its closest variant in `data/templates/variants.json` (see the template
+projects: rows; content: aside, note; form: centred, photo; footer: centred, bar, contact), and every design is mapped to its closest variant in `data/templates/variants.json` (see the template
 guide). To
 give a design its own template, add `layouts/partials/sections/<type>/<LayoutName>.html` (context: `.section`,
 `.site`); it is used instead of the type's template. Give it a contract in `data/templates/starter.json` (or your
@@ -183,7 +183,7 @@ Tested end to end with automatic builds: statichost.eu, Vercel (framework preset
 
 ## Limits
 
-- A few designs per section type (21 variants, every Sketchfront design mapped to one) and one per collection family;
+- A few designs per section type (24 variants, footers included, every Sketchfront design mapped to one) and one per collection family;
   the Sketchfront-hosted website has 156.
 - Icons named in the content (e.g. `calendar-check`) are not drawn.
 - Photos stay at their addresses (the website's CDN, Pexels, Unsplash).

@@ -1,0 +1,25 @@
+{{- /* Footer, contact band (FooterStyle4): on the dark brand colour, the subtitle as the headline (else the footer's title), the footer text and the contact details; then pages, legal pages, social links. */ -}}
+{{- $d := .footer -}}
+<footer class="site-footer v-footer-contact">
+  <div class="container">
+    <div class="v-footer-contact-top">
+      <div>
+        <h2 class="v-footer-headline">{{ $d.subtitle | default $d.title }}</h2>
+        {{- with $d.text }}<div class="v-footer-text">{{ partial "parts/rich.html" . }}</div>{{ end -}}
+      </div>
+      {{- if or $d.email $d.phone $d.address -}}
+      <ul class="v-footer-contact-list">
+        {{- with $d.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end -}}
+        {{- with $d.phone }}<li><a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a></li>{{ end -}}
+        {{- with $d.address }}<li>{{ . }}</li>{{ end -}}
+      </ul>
+      {{- end -}}
+    </div>
+    <div class="footer-grid">
+      <div>{{ with $d.pages }}<ul>{{ range . }}<li><a href="{{ .address }}">{{ .title }}</a></li>{{ end }}</ul>{{ end }}</div>
+      <div>{{ with $d.legal }}<ul class="legal">{{ range . }}<li><a href="{{ .address }}">{{ .title }}</a></li>{{ end }}</ul>{{ end }}</div>
+      <div>{{ with $d.social }}<ul>{{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .name }}</a></li>{{ end }}</ul>{{ end }}</div>
+    </div>
+    <div class="footer-bottom"><p>{{ $d.copyright }}</p></div>
+  </div>
+</footer>

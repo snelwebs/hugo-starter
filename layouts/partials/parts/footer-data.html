@@ -1,0 +1,42 @@
+{{- /*
+  What every footer design shows, in one place (call: partial "parts/footer-data.html" $site): the footer's title,
+  subtitle and text (settings.footer), the site's name and logo, the pages of the menu's top level, the contact
+  details, the social links (http(s) only), the legal pages, and the copyright line. Returns a dict.
+*/ -}}
+{{- $site := . -}}
+{{- $s := $site.settings -}}
+{{- $f := $s.footer | default dict -}}
+{{- $kindOf := dict "page" "page" "sub-page" "page" "collection" "collection" "collection-category" "category" -}}
+{{- $pages := slice -}}
+{{- range $site.navigation -}}
+  {{- $item := . -}}
+  {{- if eq .showInNavigation "yes" -}}
+    {{- with index $site.byId (printf "%s-%v" (index $kindOf .type | default "page") .id) -}}
+      {{- $pages = $pages | append (dict "title" $item.title "address" .) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $social := slice -}}
+{{- range $name, $url := $s.siteSocialLinks | default dict -}}
+  {{- if and $url (findRE `^(?i)https?://` (string $url)) -}}{{- $social = $social | append (dict "name" (title $name) "url" $url) -}}{{- end -}}
+{{- end -}}
+{{- $legal := slice -}}
+{{- range $s.legalPages | default slice -}}
+  {{- $legal = $legal | append (dict "title" .title "address" (partial "parts/href.html" (dict "url" .path "prefix" $site.prefix))) -}}
+{{- end -}}
+{{- $name := $s.siteName | default $site.website -}}
+{{- return dict
+  "title" (partial "parts/text.html" ($f.title | default $name))
+  "subtitle" (partial "parts/text.html" $f.subTitle)
+  "text" $f.shortDesc
+  "name" $name
+  "logo" $s.siteLogo
+  "home" ($site.prefix | default "/")
+  "pages" $pages
+  "email" $s.siteEmail
+  "phone" $s.sitePhone
+  "address" $s.siteAddress
+  "social" $social
+  "legal" $legal
+  "copyright" (printf "© %d %s" now.Year $name)
+-}}

@@ -1,5 +1,5 @@
 {
-  "$comment": "Sketchfront's section layouts (layoutName, compared in lower case) \u2192 this starter's design variant: sections/variants/<type>/<variant>.html, or \"default\" for the type's own template. Generated from the layouts' contracts (Websites API layout-contracts: items per row, item photos, section photo) and checked against Sketchfront's own rendering; change a line to use another variant. A template for one layout (sections/<type>/<LayoutName>.html) wins over this map. docs/TEMPLATE_GUIDE.md, section 3.",
+  "$comment": "Sketchfront's section layouts (layoutName, compared in lower case) → this starter's design variant: sections/variants/<type>/<variant>.html, or \"default\" for the type's own template. Generated from the layouts' contracts (Websites API layout-contracts: items per row, item photos, section photo) and checked against Sketchfront's own rendering; change a line to use another variant. Footers: settings.footer.layoutName → footers/<variant>. A template for one layout (sections/<type>/<LayoutName>.html) wins over this map. docs/TEMPLATE_GUIDE.md, section 3.",
   "variants": {
     "aboutstyle1": "about_or_contacts/story",
     "aboutstyle10": "default",
@@ -86,6 +86,12 @@
     "featuresstyle7": "default",
     "featuresstyle8": "features_or_services/icons",
     "featuresstyle9": "default",
+    "footerstyle1": "default",
+    "footerstyle2": "footers/centered",
+    "footerstyle3": "footers/bar",
+    "footerstyle4": "footers/contact",
+    "footerstyle5": "default",
+    "footerstyle6": "footers/bar",
     "formstyle1": "form/centered",
     "formstyle2": "form/photo",
     "formstyle3": "form/centered",
@@ -134,6 +140,7 @@
     "logocloudsstyle4": "logo_clouds_stats/band",
     "logocloudsstyle5": "default",
     "portfoliostyle1": "portfolio_or_projects/rows",
+    "tabsstyle1": "default",
     "teamsstyle1": "teams/cards",
     "testimonialsstyle1": "default",
     "testimonialsstyle10": "testimonials_or_reviews/list",

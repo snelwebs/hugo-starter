@@ -1,25 +1,37 @@
-{{- /* The footer: settings.footer (title, text), contact details, social links, legal pages. */ -}}
-{{- $s := .settings -}}
-{{- $f := $s.footer | default dict -}}
+{{- /*
+  The footer. Its design follows the website's footer layout (settings.footer.layoutName): your own template for
+  that layout (partials/footers/<LayoutName>.html), else its design variant in data/templates/variants.json
+  (sections/variants/footers/<variant>.html), else these columns. Every design reads parts/footer-data.html.
+*/ -}}
+{{- $site := . -}}
+{{- $layout := (($site.settings.footer | default dict).layoutName | default "") -}}
+{{- $variants := dict -}}
+{{- range site.Data.templates -}}{{- $variants = merge $variants (.variants | default dict) -}}{{- end -}}
+{{- $variant := index $variants (lower $layout) | default "default" -}}
+{{- $own := printf "footers/%s.html" $layout -}}
+{{- $variantTemplate := printf "sections/variants/%s.html" $variant -}}
+{{- $d := partial "parts/footer-data.html" $site -}}
+{{- if and $layout (templates.Exists (printf "partials/%s" $own)) -}}
+  {{- partial $own (dict "site" $site "footer" $d) -}}
+{{- else if and (ne $variant "default") (templates.Exists (printf "partials/%s" $variantTemplate)) -}}
+  {{- partial $variantTemplate (dict "site" $site "footer" $d) -}}
+{{- else -}}
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <p class="footer-title">{{ partial "parts/text.html" ($f.title | default $s.siteName) }}</p>
-      {{- partial "parts/rich.html" $f.shortDesc -}}
+      <p class="footer-title">{{ $d.title }}</p>
+      {{- partial "parts/rich.html" $d.text -}}
     </div>
     <div>
-      {{- with $s.siteEmail }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end -}}
-      {{- with $s.sitePhone }}<p><a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a></p>{{ end -}}
-      {{- with $s.siteAddress }}<p>{{ . }}</p>{{ end -}}
-      {{- with $s.siteSocialLinks -}}
-        <ul class="social">{{ range $name, $url := . }}{{ if $url }}<li><a href="{{ $url }}" rel="noopener">{{ title $name }}</a></li>{{ end }}{{ end }}</ul>
-      {{- end -}}
+      {{- with $d.email }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end -}}
+      {{- with $d.phone }}<p><a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a></p>{{ end -}}
+      {{- with $d.address }}<p>{{ . }}</p>{{ end -}}
+      {{- with $d.social }}<ul class="social">{{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .name }}</a></li>{{ end }}</ul>{{ end -}}
     </div>
     <div>
-      {{- with $s.legalPages -}}
-        <ul class="legal">{{ range . }}<li><a href="{{ partial "parts/href.html" (dict "url" .path "prefix" $.prefix) }}">{{ .title }}</a></li>{{ end }}</ul>
-      {{- end -}}
+      {{- with $d.legal }}<ul class="legal">{{ range . }}<li><a href="{{ .address }}">{{ .title }}</a></li>{{ end }}</ul>{{ end -}}
     </div>
   </div>
-  <div class="container footer-bottom"><p>© {{ now.Year }} {{ $s.siteName | default .website }}</p></div>
+  <div class="container footer-bottom"><p>{{ $d.copyright }}</p></div>
 </footer>
+{{- end -}}
