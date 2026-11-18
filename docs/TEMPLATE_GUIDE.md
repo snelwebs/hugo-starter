@@ -57,8 +57,27 @@ Not content: `placeholder.png` photos, the placeholder titles "Title", "Subtitle
 
 1. A design of its own for the section's `layoutName` (one of the website's designs, e.g. `FeaturesStyle20`).
 2. Hugo only: a template package's choice (`partials/design/section-template.html` returns a partial path, or "").
-3. The template for the section's `subsectionType`.
-4. The generic template.
+3. Hugo only: the layout's **design variant** (below).
+4. The template for the section's `subsectionType`.
+5. The generic template.
+
+### Design variants (Hugo)
+
+Sketchfront has many designs per type (156 in all); a starter has a few **variants** per type and maps every design to
+the closest one: `data/templates/variants.json` (`"ctastyle4": "cta/card"`, lower-case layout names; `default` = the
+type's own template). Variants are `layouts/partials/sections/variants/<type>/<variant>.html`, each with its contract.
+
+| Type | Variants (besides the type's own template) |
+|---|---|
+| `cta` | `card` (a centred card, photo below), `split` (text beside the photo) |
+| `about_or_contacts` | `story` (text, facts as labelled pairs, items as a list, photo beside) |
+| `teams` | `cards` (photo, name, role, bio, buttons) |
+| `how_does_works` | `timeline` (one step per row, number badge), `split` (photo beside the steps) |
+| `features_or_services` | `rows` (one per row, a coloured panel beside the text), `icons` (open columns, number badge) |
+
+The map was made from the designs' contracts (items per row, item photos, a section photo) and checked against
+Sketchfront's rendering. To change one design's look, change its line, or write a template for that one layout (1.).
+`npm run contract -- <LayoutName>` shows the variant a design maps to.
 
 The layout name stays a class (`layout-FeaturesStyle20`) for styling only.
 

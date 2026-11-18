@@ -37,8 +37,9 @@ package. Read `docs/TEMPLATE_GUIDE.md` before you start; it is the rulebook. `RE
 2. List the fields the section type carries (guide, section 3) and look up Sketchfront's own design you are designing
    for: `npm run contract -- <LayoutName>` (its contract, where the snapshot uses it, this starter's template).
    Then decide where each field goes.
-3. Write the template (`layouts/partials/sections/<type>/<LayoutName>.html` for one design, `<type>.html` for all)
-   and its contract.
+3. Write the template (`layouts/partials/sections/<type>/<LayoutName>.html` for one design, a variant in
+   `layouts/partials/sections/variants/<type>/<variant>.html` for a family of designs, mapped in
+   `data/templates/variants.json`, or `<type>.html` for all) and its contract.
 4. Build and check:
 
    ```bash

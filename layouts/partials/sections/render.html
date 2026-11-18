@@ -2,8 +2,9 @@
   One section. The template, first found:
     1. sections/<type>/<LayoutName>.html   a design of its own for one of the website's layouts (layoutName)
     2. a template package's choice          partials/design/section-template.html returns a partial path, or ""
-    3. sections/<type>.html                 the starter's template for the type (subsectionType)
-    4. sections/generic.html
+    3. the layout's design variant          data/templates/variants.json: layoutName → sections/variants/<variant>.html
+    4. sections/<type>.html                 the starter's template for the type (subsectionType)
+    5. sections/generic.html
   Its contract (data/templates/*.json, by partial path) says what it shows. The section is left out when the
   contract requires content it does not have (requiresAny), as Sketchfront's own website does; then a <template>
   marker records why, for npm run check:content. Otherwise the template is followed by parts/extras.html: the content
@@ -15,8 +16,13 @@
 {{- $own := printf "sections/%s/%s.html" $type ($s.layoutName | default "none") -}}
 {{- $package := "" -}}
 {{- if templates.Exists "partials/design/section-template.html" -}}{{- $package = partial "design/section-template.html" . -}}{{- end -}}
+{{- $variants := dict -}}
+{{- range site.Data.templates -}}{{- $variants = merge $variants (.variants | default dict) -}}{{- end -}}
+{{- $variant := index $variants (lower ($s.layoutName | default "")) | default "default" -}}
+{{- $variantTemplate := printf "sections/variants/%s.html" $variant -}}
 {{- if templates.Exists (printf "partials/%s" $own) -}}{{- $template = $own -}}
 {{- else if $package -}}{{- $template = $package -}}
+{{- else if and (ne $variant "default") (templates.Exists (printf "partials/%s" $variantTemplate)) -}}{{- $template = $variantTemplate -}}
 {{- else if templates.Exists (printf "partials/sections/%s.html" $type) -}}{{- $template = printf "sections/%s.html" $type -}}
 {{- end -}}
 {{- $contracts := dict -}}

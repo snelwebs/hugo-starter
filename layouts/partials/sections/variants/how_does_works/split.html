@@ -1,0 +1,11 @@
+{{- /* Steps beside the section's photo: heading and photo on one side, the steps one per row on the other. */ -}}
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="container v-split{{ if not $image }} v-split-solo{{ end }} v-top">
+  <div>
+    {{- partial "parts/heading.html" (dict "item" $s) -}}
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- with $image }}<div class="v-photo-frame"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end -}}
+    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+  </div>
+  {{- partial "sections/variants/how_does_works/steps.html" (dict "section" $s "site" .site) -}}
+</div>

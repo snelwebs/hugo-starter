@@ -104,7 +104,10 @@ in `<section class="section section-<type> layout-<LayoutName>">`.
 | `form` | Text, contact details and the form |
 | anything else | `generic.html`: heading, text, items as cards, buttons |
 
-The Next.js website has several designs per type (`layoutName`, e.g. `FeaturesStyle20`). Here each type has one. To
+The Next.js website has several designs per type (`layoutName`, e.g. `FeaturesStyle20`). Here the most used types
+have **design variants** (call to action: card, split; about: story; team: cards; steps: timeline, split; features:
+rows, icons), and every design is mapped to its closest variant in `data/templates/variants.json` (see the template
+guide). To
 give a design its own template, add `layouts/partials/sections/<type>/<LayoutName>.html` (context: `.section`,
 `.site`); it is used instead of the type's template. Give it a contract in `data/templates/starter.json` (or your
 own `data/templates/<name>.json`) under its partial path: the fields it shows (see [the template guide](docs/TEMPLATE_GUIDE.md)).

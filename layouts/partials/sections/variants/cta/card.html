@@ -1,0 +1,8 @@
+{{- /* Call to action, a centred card: eyebrow, heading, lead, text, buttons, the photo below when there is one. */ -}}
+{{- $s := .section -}}
+<div class="container"><div class="v-cta-card">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+  {{- with partial "parts/image.html" $s }}<img class="v-cta-photo" src="{{ . }}" alt="" loading="lazy">{{ end -}}
+</div></div>

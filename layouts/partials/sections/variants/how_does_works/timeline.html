@@ -1,0 +1,8 @@
+{{- /* Steps one per row: a number badge, eyebrow, title, text, the step's buttons. */ -}}
+{{- $s := .section -}}
+<div class="container narrow">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+  {{- partial "sections/variants/how_does_works/steps.html" (dict "section" $s "site" .site) -}}
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

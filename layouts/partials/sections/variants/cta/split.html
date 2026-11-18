@@ -1,0 +1,10 @@
+{{- /* Call to action, split: the heading, text and buttons beside the photo (centred without one). */ -}}
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="container v-split{{ if not $image }} v-split-solo{{ end }}">
+  <div>
+    {{- partial "parts/heading.html" (dict "item" $s) -}}
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+  </div>
+  {{- with $image }}<div class="v-photo-frame"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end -}}
+</div>

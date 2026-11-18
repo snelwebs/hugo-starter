@@ -1,0 +1,23 @@
+{{- /* Features one per row: a wide card with a coloured panel (the photo, or the number) and the text beside it. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+  <div class="v-rows">
+    {{- range $i, $item := partial "parts/items.html" $s.subMenu -}}
+      {{- $image := partial "parts/image.html" . -}}
+      <article class="v-row">
+        <div class="v-row-panel">{{ with $image }}<img src="{{ . }}" alt="" loading="lazy">{{ else }}<span class="v-badge" aria-hidden="true">{{ add $i 1 }}</span>{{ end }}</div>
+        <div class="v-row-body">
+          {{- with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+          <h3>{{ partial "parts/text.html" .title }}</h3>
+          {{- with partial "parts/text.html" (.shortDesc | default .fullDesc) }}<p>{{ . | plainify }}</p>{{ end -}}
+          {{- partial "parts/texts.html" .textGroups -}}
+          {{- partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") -}}
+        </div>
+      </article>
+    {{- end -}}
+  </div>
+  {{- partial "parts/texts.html" $s.textGroups -}}
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

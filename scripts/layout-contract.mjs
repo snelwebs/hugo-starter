@@ -94,7 +94,16 @@ for (const dir of [path.join(ROOT, 'data/templates'), ...(existsSync(path.join(R
 }
 const next = await read(path.join(ROOT, 'components/sections/contracts.json'));
 if (next) own.push(...Object.entries(next).filter(([k]) => k[0] !== '$'));
-const mine = own.filter(([key]) => key === name || key.endsWith(`/${name}.html`) || (type && (key === type || key.endsWith(`/${type}.html`))));
+// The design variant the layout is mapped to (Hugo: data/templates/variants.json).
+const variants = {};
+for (const dir of [path.join(ROOT, 'data/templates')]) {
+  if (!existsSync(dir)) continue;
+  for (const f of await readdir(dir)) if (f.endsWith('.json')) Object.assign(variants, (await read(path.join(dir, f)))?.variants ?? {});
+}
+const variant = name ? variants[name.toLowerCase()] : undefined;
+if (variant) console.log(`  mapped to the design variant "${variant}"${variant === 'default' ? ' (the type\'s own template)' : ` (sections/variants/${variant}.html)`}`);
+const mine = own.filter(([key]) => key === name || key.endsWith(`/${name}.html`) || (variant && key === `sections/variants/${variant}.html`)
+  || (type && (key === type || key.endsWith(`/${type}.html`) || key.startsWith(`sections/variants/${type}/`))));
 for (const [key, c] of mine) console.log(`  ${key}: shows ${words(c.section)}; items ${words(c.items)}; left out without ${words(c.requiresAny)}`);
 if (!mine.length) {
   console.log(`  no template for ${name ?? type} of its own: the section type's template renders it (and the extras show what it leaves out).`);

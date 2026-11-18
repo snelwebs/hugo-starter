@@ -1,0 +1,15 @@
+{{- /* The steps, one per row (used by timeline.html and split.html): number, eyebrow, title, text, photo, buttons. */ -}}
+<ol class="v-steps">
+  {{- range $i, $item := partial "parts/items.html" .section.subMenu -}}
+    <li>
+      <span class="v-badge" aria-hidden="true">{{ add $i 1 }}</span>
+      <div>
+        {{- with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+        <h3>{{ partial "parts/text.html" .title }}</h3>
+        {{- with partial "parts/text.html" (.shortDesc | default .fullDesc) }}<p>{{ . | plainify }}</p>{{ end -}}
+        {{- with partial "parts/image.html" . }}<img class="v-step-photo" src="{{ . }}" alt="" loading="lazy">{{ end -}}
+        {{- partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") -}}
+      </div>
+    </li>
+  {{- end -}}
+</ol>

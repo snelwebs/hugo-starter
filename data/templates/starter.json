@@ -228,6 +228,150 @@
         "facts"
       ],
       "requiresAny": []
+    },
+    "sections/variants/cta/card.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "links",
+        "image"
+      ],
+      "items": [],
+      "requiresAny": []
+    },
+    "sections/variants/cta/split.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "links",
+        "image"
+      ],
+      "items": [],
+      "requiresAny": []
+    },
+    "sections/variants/about_or_contacts/story.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "facts",
+        "items",
+        "links"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "links"
+      ],
+      "requiresAny": []
+    },
+    "sections/variants/teams/cards.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items",
+        "links"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image",
+        "facts",
+        "links"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "sections/variants/how_does_works/timeline.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "items",
+        "links"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image",
+        "links"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "sections/variants/how_does_works/split.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "items",
+        "links"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image",
+        "links"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "sections/variants/features_or_services/rows.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "items",
+        "facts",
+        "links"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image",
+        "facts",
+        "links"
+      ],
+      "requiresAny": []
+    },
+    "sections/variants/features_or_services/icons.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "items",
+        "facts",
+        "links"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image",
+        "facts",
+        "links"
+      ],
+      "requiresAny": []
     }
   },
   "pages": {

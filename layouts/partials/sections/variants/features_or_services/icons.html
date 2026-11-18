@@ -1,0 +1,21 @@
+{{- /* Features in open columns: a number badge, title, eyebrow, a line; no cards. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+  <div class="grid v-icons">
+    {{- range $i, $item := partial "parts/items.html" $s.subMenu -}}
+      <div class="v-icon-item">
+        <span class="v-badge" aria-hidden="true">{{ add $i 1 }}</span>
+        <h3>{{ partial "parts/text.html" .title }}</h3>
+        {{- with partial "parts/text.html" .subTitle }}<p class="v-role">{{ . }}</p>{{ end -}}
+        {{- with partial "parts/text.html" (.shortDesc | default .fullDesc) }}<p>{{ . | plainify }}</p>{{ end -}}
+        {{- with partial "parts/image.html" . }}<img class="v-icon-photo" src="{{ . }}" alt="" loading="lazy">{{ end -}}
+        {{- partial "parts/texts.html" .textGroups -}}
+        {{- partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small center") -}}
+      </div>
+    {{- end -}}
+  </div>
+  {{- partial "parts/texts.html" $s.textGroups -}}
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

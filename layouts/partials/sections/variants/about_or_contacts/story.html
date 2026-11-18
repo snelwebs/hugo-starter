@@ -1,0 +1,30 @@
+{{- /* About, a story: heading, text and facts as labelled pairs, items as a list; the photo beside. */ -}}
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}{{- $items := partial "parts/items.html" $s.subMenu -}}
+<div class="container v-split{{ if not $image }} v-split-solo{{ end }} v-top">
+  <div>
+    {{- partial "parts/heading.html" (dict "item" $s) -}}
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- $pairs := slice -}}
+    {{- range partial "parts/rows.html" $s.textGroups -}}
+      {{- $value := partial "parts/text.html" .value -}}
+      {{- if $value -}}{{- $pairs = $pairs | append (dict "label" (partial "parts/text.html" .title) "value" $value) -}}{{- end -}}
+    {{- end -}}
+    {{- with $pairs -}}
+      <dl class="v-pairs">{{ range . }}<div>{{ with .label }}<dt>{{ . }}</dt>{{ end }}<dd>{{ .value }}</dd></div>{{ end }}</dl>
+    {{- end -}}
+    {{- with $items -}}
+      <ul class="v-list">
+        {{- range . -}}
+          <li>
+            {{- with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+            <h3>{{ partial "parts/text.html" .title }}</h3>
+            {{- with partial "parts/text.html" (.shortDesc | default .fullDesc) }}<p>{{ . | plainify }}</p>{{ end -}}
+            {{- partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") -}}
+          </li>
+        {{- end -}}
+      </ul>
+    {{- end -}}
+    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+  </div>
+  {{- with $image }}<div class="v-photo-frame"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end -}}
+</div>
