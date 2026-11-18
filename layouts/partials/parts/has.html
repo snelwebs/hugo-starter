@@ -1,0 +1,23 @@
+{{- /*
+  Whether a section or item has content for a field word (template contracts, docs/TEMPLATE_GUIDE.md): title, subtitle,
+  description (shortDesc), details (fullDesc), image, links (linkGroups), facts (textGroups), items (subMenu), form.
+  Sample content the website never shows (placeholder titles, Lorem ipsum, /placeholder.png) does not count.
+  Context: dict "item" "field"
+*/ -}}
+{{- $i := .item | default dict -}}
+{{- $f := .field -}}
+{{- $has := false -}}
+{{- if eq $f "title" -}}{{- $has = ne (partial "parts/text.html" $i.title) "" -}}
+{{- else if eq $f "subtitle" -}}{{- $has = ne (partial "parts/text.html" $i.subTitle) "" -}}
+{{- else if eq $f "description" -}}{{- $has = ne (partial "parts/text.html" ($i.shortDesc | default "" | plainify)) "" -}}
+{{- else if eq $f "details" -}}{{- $has = ne (partial "parts/text.html" ($i.fullDesc | default "" | plainify)) "" -}}
+{{- else if eq $f "image" -}}{{- $has = ne (partial "parts/image.html" $i) "" -}}
+{{- else if eq $f "icon" -}}{{- $has = ne (partial "parts/text.html" $i.icon) "" -}}
+{{- else if eq $f "items" -}}{{- $has = gt (len (partial "parts/items.html" $i.subMenu)) 0 -}}
+{{- else if eq $f "form" -}}{{- $has = ne (string ($i.formGroup | default "")) "" -}}
+{{- else if eq $f "links" -}}
+  {{- range $i.linkGroups -}}{{- if and (partial "parts/text.html" .linkTitle) .linkUrl -}}{{- $has = true -}}{{- end -}}{{- end -}}
+{{- else if eq $f "facts" -}}
+  {{- range $i.textGroups -}}{{- if partial "parts/text.html" .value -}}{{- $has = true -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return $has -}}

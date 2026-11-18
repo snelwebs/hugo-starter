@@ -1,12 +1,17 @@
-{{- /* Logos (items with a photo and no text) or figures (items with a title, e.g. "500+", and a label). */ -}}
+{{- /* Logos (items with a photo and no title), figures (items with a title, e.g. "500+", and a label), and the
+     section's own figures in its text lists (facts: title and value). */ -}}
 {{- $s := .section -}}
 <div class="container">
   {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
   <div class="stats">
+    {{- range partial "parts/rows.html" $s.textGroups -}}
+      {{- $value := partial "parts/text.html" .value -}}
+      {{- if $value -}}<div class="stat"><strong>{{ $value }}</strong>{{ with partial "parts/text.html" .title }}<span>{{ . }}</span>{{ end }}</div>{{- end -}}
+    {{- end -}}
     {{- range partial "parts/items.html" $s.subMenu -}}
       {{- $image := partial "parts/image.html" . -}}{{- $title := partial "parts/text.html" .title -}}
       {{- if and $image (not $title) -}}<img class="logo" src="{{ $image }}" alt="" loading="lazy">
-      {{- else -}}<div class="stat"><strong>{{ $title }}</strong>{{ with partial "parts/text.html" (.subTitle | default .shortDesc) }}<span>{{ . | plainify }}</span>{{ end }}</div>{{- end -}}
+      {{- else -}}<div class="stat">{{ with $image }}<img class="logo" src="{{ . }}" alt="" loading="lazy">{{ end }}<strong>{{ $title }}</strong>{{ with partial "parts/text.html" (.subTitle | default .shortDesc) }}<span>{{ . | plainify }}</span>{{ end }}</div>{{- end -}}
     {{- end -}}
   </div>
 </div>

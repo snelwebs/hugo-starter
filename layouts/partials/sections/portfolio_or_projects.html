@@ -4,7 +4,7 @@
   {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
   <div class="grid gallery">
     {{- range partial "parts/items.html" $s.subMenu -}}
-      <figure class="gallery-item">{{ with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}<figcaption>{{ partial "parts/text.html" .title }}</figcaption></figure>
+      <figure class="gallery-item">{{ with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}<figcaption>{{ with partial "parts/text.html" .subTitle }}<span class="eyebrow">{{ . }}</span>{{ end }}<strong>{{ partial "parts/text.html" .title }}</strong>{{ with partial "parts/text.html" (.shortDesc | default .fullDesc) }}<span class="caption-text">{{ . | plainify }}</span>{{ end }}</figcaption></figure>
     {{- end -}}
   </div>
 </div>

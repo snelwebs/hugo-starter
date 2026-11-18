@@ -37,6 +37,7 @@ hugo server            # http://localhost:1313
 # 3. Build it
 npm run build          # → public/
 npm run check          # every address built, no broken internal links
+npm run check:content  # nothing the owner wrote is missing from the built pages
 ```
 
 Requirements: Hugo **0.126 or later** (content adapters; extended not needed), and Node.js 20+ for `fetch` and
@@ -105,7 +106,8 @@ in `<section class="section section-<type> layout-<LayoutName>">`.
 
 The Next.js website has several designs per type (`layoutName`, e.g. `FeaturesStyle20`). Here each type has one. To
 give a design its own template, add `layouts/partials/sections/<type>/<LayoutName>.html` (context: `.section`,
-`.site`); it is used instead of the type's template.
+`.site`); it is used instead of the type's template. Give it a contract in `data/templates/starter.json` (or your
+own `data/templates/<name>.json`) under its partial path: the fields it shows (see [the template guide](docs/TEMPLATE_GUIDE.md)).
 
 **Page layouts** (`templateLayoutName` of a page): pages that list their own entries show them as cards
 (`showPageEntriesOnCards`, `pageEntriesWithModal`) or as a list of their titles before the sections (the side, top,
@@ -161,6 +163,14 @@ Only Netlify, Cloudflare Pages, Vercel and statichost.eu build hooks are accepte
 Vercel hook URL as a password: anyone with it can start builds (Sketchfront stores it encrypted and never shows it in
 full). A statichost.eu hook is only the site's name: anyone who knows it can start builds unless "Enforce
 authentication" is on there, with its API token saved with the hook (stored encrypted, sent only to statichost.eu).
+
+## Templates: contracts and checks
+
+Every section template has a **contract** (`data/templates/starter.json`): the fields it shows. What a template does
+not show is rendered below it (`parts/extras.html`), so nothing the owner wrote goes missing; a list section without
+items (testimonials, FAQ, team…) is left out. `npm run check:content` compares every built page with the snapshot and
+fails when content is missing. Design rules, the contract format, page and collection layouts, packages and a
+checklist: **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**. Instructions for AI agents: [AGENTS.md](AGENTS.md).
 
 ## Limits
 

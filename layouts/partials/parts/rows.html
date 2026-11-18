@@ -1,0 +1,12 @@
+{{- /*
+  The rows of text lists (textGroups) or buttons (linkGroups) as a list in the owner's order: by "position" (written
+  by npm run fetch), else by key (snapshots made before positions).
+*/ -}}
+{{- $rows := slice -}}
+{{- $positioned := true -}}
+{{- range $key, $row := . -}}
+  {{- if not (isset $row "position") -}}{{- $positioned = false -}}{{- end -}}
+  {{- $rows = $rows | append $row -}}
+{{- end -}}
+{{- if and $positioned $rows -}}{{- $rows = sort $rows "position" -}}{{- end -}}
+{{- return $rows -}}

@@ -1,14 +1,39 @@
 {{- /*
-  One section, by its type (subsectionType): partials/sections/<type>.html, else generic.html. The Next.js layout
-  name (layoutName, e.g. FeaturesStyle20) is kept as a class (layout-FeaturesStyle20), for styling a layout of its own.
-  To add a layout: partials/sections/<type>/<LayoutName>.html is used first when it exists.
+  One section. The template, first found:
+    1. sections/<type>/<LayoutName>.html   a design of its own for one of the website's layouts (layoutName)
+    2. a template package's choice          partials/design/section-template.html returns a partial path, or ""
+    3. sections/<type>.html                 the starter's template for the type (subsectionType)
+    4. sections/generic.html
+  Its contract (data/templates/*.json, by partial path) says what it shows. The section is left out when the
+  contract requires content it does not have (requiresAny), as Sketchfront's own website does; then a <template>
+  marker records why, for npm run check:content. Otherwise the template is followed by parts/extras.html: the content
+  the template does not show. The layout name stays a class (layout-<LayoutName>) for styling.
 */ -}}
 {{- $s := .section -}}
 {{- $type := $s.subsectionType | default "generic" -}}
+{{- $template := "sections/generic.html" -}}
 {{- $own := printf "sections/%s/%s.html" $type ($s.layoutName | default "none") -}}
-{{- $byType := printf "sections/%s.html" $type -}}
-<section class="section section-{{ $type }} layout-{{ $s.layoutName | default "default" }}" id="section-{{ $s.id }}">
-  {{- if templates.Exists (printf "partials/%s" $own) -}}{{- partial $own . -}}
-  {{- else if templates.Exists (printf "partials/%s" $byType) -}}{{- partial $byType . -}}
-  {{- else -}}{{- partial "sections/generic.html" . -}}{{- end -}}
+{{- $package := "" -}}
+{{- if templates.Exists "partials/design/section-template.html" -}}{{- $package = partial "design/section-template.html" . -}}{{- end -}}
+{{- if templates.Exists (printf "partials/%s" $own) -}}{{- $template = $own -}}
+{{- else if $package -}}{{- $template = $package -}}
+{{- else if templates.Exists (printf "partials/sections/%s.html" $type) -}}{{- $template = printf "sections/%s.html" $type -}}
+{{- end -}}
+{{- $contracts := dict -}}
+{{- range site.Data.templates -}}{{- $contracts = merge $contracts (.sections | default dict) -}}{{- end -}}
+{{- $contract := index $contracts $template -}}
+{{- if not $contract -}}{{- warnf "No contract for %s in data/templates/*.json: add one (docs/TEMPLATE_GUIDE.md)." $template -}}{{- end -}}
+{{- $contract = $contract | default dict -}}
+{{- $show := true -}}
+{{- with $contract.requiresAny -}}
+  {{- $show = false -}}
+  {{- range . -}}{{- if partial "parts/has.html" (dict "item" $s "field" .) -}}{{- $show = true -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- if $show -}}
+<section class="section section-{{ $type }} layout-{{ $s.layoutName | default "default" }}" id="section-{{ $s.id }}" data-template="{{ $template }}">
+  {{- partial $template . -}}
+  {{- partial "parts/extras.html" (dict "section" $s "site" .site "shows" ($contract.section | default (slice "title" "subtitle" "description" "details" "image" "links" "facts" "items" "form"))) -}}
 </section>
+{{- else -}}
+<template data-hidden-section="{{ $s.id }}" data-template="{{ $template }}" data-reason="needs {{ delimit $contract.requiresAny " or " }}"></template>
+{{- end -}}

@@ -4,7 +4,7 @@
   {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
   <div class="accordion">
     {{- range partial "parts/items.html" $s.subMenu -}}
-      <details><summary>{{ partial "parts/text.html" .title }}</summary>{{ partial "parts/rich.html" (.fullDesc | default .shortDesc) }}</details>
+      <details><summary>{{ partial "parts/text.html" .title }}</summary>{{ with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end }}{{ partial "parts/rich.html" (.fullDesc | default .shortDesc) }}</details>
     {{- end -}}
   </div>
   {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}

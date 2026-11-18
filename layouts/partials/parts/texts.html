@@ -1,6 +1,6 @@
 {{- /* Text lists (textGroups): label and value rows (contact details, facts). */ -}}
 {{- $rows := slice -}}
-{{- range $key, $row := . -}}
+{{- range $row := partial "parts/rows.html" . -}}
   {{- $value := partial "parts/text.html" $row.value -}}
   {{- if $value -}}{{- $rows = $rows | append (dict "title" (partial "parts/text.html" $row.title) "value" $value) -}}{{- end -}}
 {{- end -}}

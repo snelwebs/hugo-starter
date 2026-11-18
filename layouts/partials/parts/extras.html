@@ -1,0 +1,20 @@
+{{- /*
+  The section's content its template does not show (its contract in data/templates/*.json), below the template, in the
+  theme's style: subtitle, description, details, facts, links, items. So nothing the owner wrote goes missing,
+  whatever template a design uses. Photos are not repeated here. Context: dict "section" "site" "shows"
+*/ -}}
+{{- $s := .section -}}
+{{- $missing := slice -}}
+{{- range slice "subtitle" "description" "details" "facts" "items" "links" -}}
+  {{- if and (not (in $.shows .)) (partial "parts/has.html" (dict "item" $s "field" .)) -}}{{- $missing = $missing | append . -}}{{- end -}}
+{{- end -}}
+{{- with $missing -}}
+  <div class="container section-extras">
+    {{- if in . "subtitle" }}<p class="eyebrow">{{ partial "parts/text.html" $s.subTitle }}</p>{{ end -}}
+    {{- if in . "description" }}<p class="lead">{{ partial "parts/text.html" $s.shortDesc | plainify }}</p>{{ end -}}
+    {{- if in . "details" }}{{ partial "parts/rich.html" $s.fullDesc }}{{ end -}}
+    {{- if in . "facts" }}{{ partial "parts/texts.html" $s.textGroups }}{{ end -}}
+    {{- if in . "items" }}<div class="grid cards">{{ range partial "parts/items.html" $s.subMenu }}{{ partial "parts/card.html" (dict "item" . "site" $.site) }}{{ end }}</div>{{ end -}}
+    {{- if in . "links" }}{{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" $.site) }}{{ end -}}
+  </div>
+{{- end -}}

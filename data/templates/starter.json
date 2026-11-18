@@ -1,0 +1,75 @@
+{
+  "$comment": "Template contracts: what each section template shows (docs/TEMPLATE_GUIDE.md). Keys are partial paths under layouts/partials/. Field words as Sketchfront's own layout contracts. section: title, subtitle, description (shortDesc), details (fullDesc), image, links (linkGroups), facts (textGroups), items (subMenu), form. items: the item fields shown; \"a|b\" shows a, or b when a is empty. requiresAny: hide the whole section when none of these has content. What a template does not show is rendered below it by parts/extras.html (subtitle, description, details, facts, links, items), so nothing goes missing. npm run check:content checks it.",
+  "sections": {
+    "sections/headers.html": {
+      "section": ["title", "subtitle", "description", "image", "links", "facts"],
+      "items": [],
+      "requiresAny": []
+    },
+    "sections/about_or_contacts.html": {
+      "section": ["title", "subtitle", "description", "details", "image", "links", "facts", "items"],
+      "items": ["title", "subtitle", "description", "image", "links", "facts"],
+      "requiresAny": []
+    },
+    "sections/content.html": {
+      "section": ["title", "subtitle", "description", "details", "items"],
+      "items": ["title", "details|description"],
+      "requiresAny": []
+    },
+    "sections/cta.html": {
+      "section": ["title", "subtitle", "description", "details", "links"],
+      "items": [],
+      "requiresAny": []
+    },
+    "sections/faq.html": {
+      "section": ["title", "subtitle", "description", "links", "items"],
+      "items": ["title", "subtitle", "details|description"],
+      "requiresAny": ["items"]
+    },
+    "sections/features_or_services.html": {
+      "section": ["title", "subtitle", "description", "details", "links", "items"],
+      "items": ["title", "subtitle", "description", "image", "links", "facts"],
+      "requiresAny": []
+    },
+    "sections/form.html": {
+      "section": ["title", "subtitle", "description", "details", "facts", "form"],
+      "items": [],
+      "requiresAny": []
+    },
+    "sections/how_does_works.html": {
+      "section": ["title", "subtitle", "description", "links", "items"],
+      "items": ["title", "subtitle", "description"],
+      "requiresAny": ["items"]
+    },
+    "sections/logo_clouds_stats.html": {
+      "section": ["title", "subtitle", "description", "facts", "items"],
+      "items": ["title", "image", "subtitle|description"],
+      "requiresAny": ["items", "facts"]
+    },
+    "sections/portfolio_or_projects.html": {
+      "section": ["title", "subtitle", "description", "items"],
+      "items": ["title", "subtitle", "description|details", "image"],
+      "requiresAny": ["items"]
+    },
+    "sections/tabs.html": {
+      "section": ["title", "subtitle", "description", "items"],
+      "items": ["title", "details|description", "image"],
+      "requiresAny": ["items"]
+    },
+    "sections/teams.html": {
+      "section": ["title", "subtitle", "description", "items"],
+      "items": ["title", "subtitle", "description", "image"],
+      "requiresAny": ["items"]
+    },
+    "sections/testimonials_or_reviews.html": {
+      "section": ["title", "subtitle", "description", "items"],
+      "items": ["title", "subtitle", "description|details"],
+      "requiresAny": ["items"]
+    },
+    "sections/generic.html": {
+      "section": ["title", "subtitle", "description", "details", "image", "items", "facts", "links"],
+      "items": ["title", "subtitle", "description", "image", "links", "facts"],
+      "requiresAny": []
+    }
+  }
+}

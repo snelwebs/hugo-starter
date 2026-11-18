@@ -246,7 +246,26 @@ async function many(list, locale) {
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
 function store(file, answer) {
-  files.set(file, json(answer));
+  files.set(file, json(withPositions(answer)));
+}
+
+/**
+ * Text lists (textGroups) and buttons (linkGroups) are objects keyed "<group>.<row>", in the owner's order. Some
+ * template languages (Hugo) sort object keys, so each row also gets its place: "position": 0, 1, 2…
+ */
+function withPositions(value) {
+  if (Array.isArray(value)) return value.map(withPositions);
+  if (!value || typeof value !== 'object') return value;
+  const out = {};
+  for (const [key, item] of Object.entries(value)) {
+    if ((key === 'textGroups' || key === 'linkGroups') && item && typeof item === 'object' && !Array.isArray(item)) {
+      out[key] = Object.fromEntries(Object.entries(item).map(([row, data], position) =>
+        [row, data && typeof data === 'object' ? { ...withPositions(data), position } : data]));
+    } else {
+      out[key] = withPositions(item);
+    }
+  }
+  return out;
 }
 
 function withoutSecrets(value) {

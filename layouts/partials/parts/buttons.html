@@ -1,6 +1,6 @@
 {{- /* The section's buttons (linkGroups), in their order. Context: dict "groups" "site" "class" */ -}}
 {{- $links := slice -}}
-{{- range $key, $link := .groups -}}
+{{- range $key, $link := partial "parts/rows.html" .groups -}}
   {{- $title := partial "parts/text.html" $link.linkTitle -}}
   {{- if and $title $link.linkUrl -}}{{- $links = $links | append (dict "title" $title "url" $link.linkUrl "key" $key) -}}{{- end -}}
 {{- end -}}

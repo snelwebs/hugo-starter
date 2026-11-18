@@ -6,7 +6,8 @@
     "fetch": "node scripts/fetch-snapshot.mjs",
     "dev": "hugo server",
     "build": "hugo --minify",
-    "check": "node scripts/check-site.mjs"
+    "check": "node scripts/check-site.mjs",
+    "check:content": "node scripts/check-content.mjs"
   },
   "engines": { "node": ">=20" }
 }
