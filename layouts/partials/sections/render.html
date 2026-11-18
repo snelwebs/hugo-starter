@@ -11,30 +11,9 @@
   the template does not show. The layout name stays a class (layout-<LayoutName>) for styling.
 */ -}}
 {{- $s := .section -}}
-{{- $type := $s.subsectionType | default "generic" -}}
-{{- $template := "sections/generic.html" -}}
-{{- $own := printf "sections/%s/%s.html" $type ($s.layoutName | default "none") -}}
-{{- $package := "" -}}
-{{- if templates.Exists "partials/design/section-template.html" -}}{{- $package = partial "design/section-template.html" . -}}{{- end -}}
-{{- $variants := dict -}}
-{{- range site.Data.templates -}}{{- $variants = merge $variants (.variants | default dict) -}}{{- end -}}
-{{- $variant := index $variants (lower ($s.layoutName | default "")) | default "default" -}}
-{{- $variantTemplate := printf "sections/variants/%s.html" $variant -}}
-{{- if templates.Exists (printf "partials/%s" $own) -}}{{- $template = $own -}}
-{{- else if $package -}}{{- $template = $package -}}
-{{- else if and (ne $variant "default") (templates.Exists (printf "partials/%s" $variantTemplate)) -}}{{- $template = $variantTemplate -}}
-{{- else if templates.Exists (printf "partials/sections/%s.html" $type) -}}{{- $template = printf "sections/%s.html" $type -}}
-{{- end -}}
-{{- $contracts := dict -}}
-{{- range site.Data.templates -}}{{- $contracts = merge $contracts (.sections | default dict) -}}{{- end -}}
-{{- $contract := index $contracts $template -}}
-{{- if not $contract -}}{{- warnf "No contract for %s in data/templates/*.json: add one (docs/TEMPLATE_GUIDE.md)." $template -}}{{- end -}}
-{{- $contract = $contract | default dict -}}
-{{- $show := true -}}
-{{- with $contract.requiresAny -}}
-  {{- $show = false -}}
-  {{- range . -}}{{- if partial "parts/has.html" (dict "item" $s "field" .) -}}{{- $show = true -}}{{- end -}}{{- end -}}
-{{- end -}}
+{{- $chosen := partial "sections/choose.html" . -}}
+{{- $template := $chosen.template -}}{{- $contract := $chosen.contract -}}{{- $show := $chosen.show -}}{{- $type := $chosen.type -}}
+{{- if $chosen.missing -}}{{- warnf "No contract for %s in data/templates/*.json: add one (docs/TEMPLATE_GUIDE.md)." $template -}}{{- end -}}
 {{- if $show -}}
 <section class="section section-{{ $type }} layout-{{ $s.layoutName | default "default" }}" id="section-{{ $s.id }}" data-template="{{ $template }}">
   {{- partial $template . -}}

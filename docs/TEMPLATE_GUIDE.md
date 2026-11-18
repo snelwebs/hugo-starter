@@ -159,17 +159,17 @@ contract** (by the page's `templateLayoutName`; `default` for one not listed) is
 ```json
 "pageWithSubPagesOnLeftSide": { "entries": "list", "subPages": "cards" },
 "showPageEntriesOnCards":     { "entries": "cards", "subPages": "none" },
-"chapterTimeline":            { "entries": "list", "subPages": "none", "sectionNav": true }
+"chapterTimeline":            { "entries": "list", "subPages": "none", "sectionNav": "chapters" }
 ```
 
 | Key | |
 |---|---|
 | `entries` | How the page's own entries are shown when it has some: `cards` (after the sections) or `list` (their titles, before the sections). Never left out |
 | `subPages` | `cards`: the page's sub-pages as cards; `none` |
-| `sectionNav` | The layout also lists the page's sections (a table of contents); the starters do not draw it yet |
+| `sectionNav` | The layout also lists the page's sections: `left` or `right` (a list beside the sections, kept in view), `chapters` (numbered, on the left). It lists every shown section with a title, linking to it; on phones a row of links above the sections |
 
 The page marks its contract (`<template data-page-contract …>`), so `check:content` checks that every entry and, with
-`subPages: cards`, every sub-page is there and linked. Every page layout keeps these parts:
+`subPages: cards`, every sub-page is there and linked; with `sectionNav`, every listed section is linked. Every page layout keeps these parts:
 
 | Part | Rule |
 |---|---|

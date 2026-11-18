@@ -20,7 +20,7 @@
 {{- $entries := slice -}}
 {{- with .route.entries }}{{ $entries = (partial "parts/read.html" .).data.results | default slice }}{{ end -}}
 {{- $asCards := eq $contract.entries "cards" -}}
-<template data-page-contract="{{ $layout | default "default" }}" data-entries="{{ $contract.entries }}" data-sub-pages="{{ $contract.subPages }}"></template>
+<template data-page-contract="{{ $layout | default "default" }}" data-entries="{{ $contract.entries }}" data-sub-pages="{{ $contract.subPages }}" data-section-nav="{{ $contract.sectionNav | default "none" }}"></template>
 {{- if and $entries (not $asCards) -}}
   <section class="section entry-nav-section"><div class="container">
     <nav class="entry-nav" aria-label="{{ partial "parts/text.html" $page.title }}"><ul>
@@ -31,8 +31,27 @@
 {{- with partial "parts/text.html" $page.fullDesc -}}
   <section class="section"><div class="container narrow">{{ partial "parts/rich.html" . }}</div></section>
 {{- end -}}
+{{- /* Section navigation (the contract's sectionNav: left, right, chapters): every shown section with a title. */ -}}
+{{- $navItems := slice -}}
+{{- if $contract.sectionNav -}}
+  {{- range $sections -}}
+    {{- $title := partial "parts/text.html" .title -}}
+    {{- if and $title (partial "sections/choose.html" (dict "section" . "site" $site)).show -}}{{- $navItems = $navItems | append (dict "id" .id "title" $title) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $navItems) 1 -}}
+<div class="v-with-nav v-with-nav-{{ $contract.sectionNav }}">
+  <aside class="v-section-nav"><nav aria-label="{{ partial "parts/text.html" $page.title | default $site.settings.siteName }}">
+    <ol>{{ range $i, $n := $navItems }}<li><a href="#section-{{ $n.id }}">{{ if eq $contract.sectionNav "chapters" }}<span class="v-chapter" aria-hidden="true">{{ add $i 1 }}</span>{{ end }}<span>{{ $n.title }}</span></a></li>{{ end }}</ol>
+  </nav></aside>
+  <div class="v-with-nav-main">
+    {{- range $sections -}}{{- partial "sections/render.html" (dict "section" . "site" $site) -}}{{- end -}}
+  </div>
+</div>
+{{- else -}}
 {{- range $sections -}}
   {{- partial "sections/render.html" (dict "section" . "site" $site) -}}
+{{- end -}}
 {{- end -}}
 {{- if and $entries $asCards -}}
   <section class="section"><div class="container">

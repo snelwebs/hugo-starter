@@ -588,7 +588,7 @@
     }
   },
   "pages": {
-    "$comment": "Page-layout contracts (docs/TEMPLATE_GUIDE.md, section 4), by the page's templateLayoutName. Every page shows: a title banner unless its first section is a header (never on the home page), its own text (fullDesc), all sections in order. entries: how the page's own entries are shown when it has some (cards | list; never left out); subPages: whether its sub-pages are shown as cards (cards | none); sectionNav: the layout also lists the page's sections (not drawn by the starter yet). A layout not listed uses \"default\". npm run check:content checks the entries and, where subPages is cards, the sub-pages.",
+    "$comment": "Page-layout contracts (docs/TEMPLATE_GUIDE.md, section 4), by the page's templateLayoutName. Every page shows: a title banner unless its first section is a header (never on the home page), its own text (fullDesc), all sections in order. entries: how the page's own entries are shown when it has some (cards | list; never left out); subPages: whether its sub-pages are shown as cards (cards | none); sectionNav: the layout also lists the page's shown sections with a title, linking to each (left | right: beside the sections; chapters: numbered, on the left). A layout not listed uses \"default\". npm run check:content checks the entries and, where subPages is cards, the sub-pages.",
     "default": {
       "entries": "list",
       "subPages": "none"
@@ -608,12 +608,12 @@
     "pageSectionsWithLeftNav": {
       "entries": "list",
       "subPages": "none",
-      "sectionNav": true
+      "sectionNav": "left"
     },
     "pageSectionsWithRightNav": {
       "entries": "list",
       "subPages": "none",
-      "sectionNav": true
+      "sectionNav": "right"
     },
     "showPageEntriesOnCards": {
       "entries": "cards",
@@ -666,7 +666,7 @@
     "chapterTimeline": {
       "entries": "list",
       "subPages": "none",
-      "sectionNav": true
+      "sectionNav": "chapters"
     },
     "chooseYourPathHub": {
       "entries": "list",

@@ -1,0 +1,29 @@
+{{- /*
+  Which template draws a section, its contract, and whether the section is shown (shared by render.html and the
+  section navigation of routes/page.html). Returns dict: template, contract, show, type. Order in render.html.
+*/ -}}
+{{- $s := .section -}}
+{{- $type := $s.subsectionType | default "generic" -}}
+{{- $template := "sections/generic.html" -}}
+{{- $own := printf "sections/%s/%s.html" $type ($s.layoutName | default "none") -}}
+{{- $package := "" -}}
+{{- if templates.Exists "partials/design/section-template.html" -}}{{- $package = partial "design/section-template.html" . -}}{{- end -}}
+{{- $variants := dict -}}
+{{- range site.Data.templates -}}{{- $variants = merge $variants (.variants | default dict) -}}{{- end -}}
+{{- $variant := index $variants (lower ($s.layoutName | default "")) | default "default" -}}
+{{- $variantTemplate := printf "sections/variants/%s.html" $variant -}}
+{{- if templates.Exists (printf "partials/%s" $own) -}}{{- $template = $own -}}
+{{- else if $package -}}{{- $template = $package -}}
+{{- else if and (ne $variant "default") (templates.Exists (printf "partials/%s" $variantTemplate)) -}}{{- $template = $variantTemplate -}}
+{{- else if templates.Exists (printf "partials/sections/%s.html" $type) -}}{{- $template = printf "sections/%s.html" $type -}}
+{{- end -}}
+{{- $contracts := dict -}}
+{{- range site.Data.templates -}}{{- $contracts = merge $contracts (.sections | default dict) -}}{{- end -}}
+{{- $contract := index $contracts $template -}}
+{{- $contract = $contract | default dict -}}
+{{- $show := true -}}
+{{- with $contract.requiresAny -}}
+  {{- $show = false -}}
+  {{- range . -}}{{- if partial "parts/has.html" (dict "item" $s "field" .) -}}{{- $show = true -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return dict "template" $template "contract" $contract "show" $show "type" $type "missing" (not (index $contracts $template)) -}}

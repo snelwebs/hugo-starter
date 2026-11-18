@@ -10,7 +10,8 @@
  *               section, every field with content (and a list section, e.g. testimonials, not shown empty): title, subtitle, description, details, buttons (their titles),
  *               facts (their values), and each item's title, subtitle, description or details, buttons and facts;
  *               the page's own entries (their titles); its sub-pages where its page-layout contract shows them
- *               (data-page-contract marker)
+ *               (data-page-contract marker); with a section navigation (data-section-nav), every shown section with a
+ *               title linked (#section-<id>)
  *   collection  its title and every entry: its title, and a link to it unless the design shows entries whole in place
  *               (data-opens="inline": FAQ, testimonials); category: the same. Page entries and sub-pages: linked too
  *   entry       title, subtitle, text (fullDesc, else shortDesc), every custom field's value, facts, buttons
@@ -130,6 +131,14 @@ for (const [lang, list] of Object.entries(routes)) {
         for (const entry of (await dataOf(route.entries, {})).results ?? []) {
           expect('page entries', 'entry title', entry.title);
           expectLink('page entries', 'entry', byId[`page-entry-${entry.id}`], entry.title);
+        }
+      }
+      // The page layout's section navigation (data-section-nav): every shown section with a title, linked.
+      const nav = main.match(/data-section-nav="([^"]*)"/)?.[1];
+      if (nav && nav !== 'none') {
+        const linked = shown(await dataOf(route.sections, [])).filter((sec) => textOf(sec.title) && main.includes(`id="section-${sec.id}"`));
+        if (linked.length > 1) {
+          for (const sec of linked) if (!main.includes(`href="#section-${sec.id}"`)) problems.push(`${address} section navigation (${nav}): section ${sec.id} not linked ("${textOf(sec.title).slice(0, 50)}")`);
         }
       }
       // The page layout's contract (data-page-contract marker): its sub-pages, when it shows them.
