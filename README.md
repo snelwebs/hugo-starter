@@ -180,3 +180,13 @@ checklist: **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**. Instructions fo
 - Google Fonts are loaded from Google. Self-host them if your privacy policy requires it.
 - The site is as fresh as its last build: with automatic builds a minute or two after a save; otherwise fetch or
   download again after changes. Forms depend on the Sketchfront website.
+
+## Local template packages
+
+The included **Healthcare and Wellness** package is selected with `theme = "healthcare-wellness"`
+in `hugo.toml`. Its `calm` theme pack, `sage` scheme, and `soft` / `light` / `dark` color styles are
+configured under `[params.design]`. API content and operational settings remain the source of truth;
+package selection is local. Set `theme = []` to use the original starter presentation.
+
+See [the package guide](themes/healthcare-wellness/README.md) for options, content behavior,
+installation, fallback rules, and validation. Run `npm run check:template` to check the package integration.

@@ -3,6 +3,7 @@
 # download (Profile > Download your websites), copied here, or fetched from the live Websites API with `npm run fetch`.
 baseURL = "https://www.example.com/"
 title = "Website"
+theme = "healthcare-wellness"
 disablePathToLower = true   # keep the website's addresses exactly (slugs)
 disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = true
@@ -20,3 +21,11 @@ enableRobotsTXT = true
 [build]
   [build.buildStats]
     enable = false
+
+# Presentation is selected locally, independently of API theme/layout settings.
+[params.design]
+  themePack = "calm"
+  colorStyle = "light"       # soft, light, or dark
+  colorScheme = "sage"     # sage or API colors when useApiColors = true
+  useApiColors = false
+  useApiFonts = false

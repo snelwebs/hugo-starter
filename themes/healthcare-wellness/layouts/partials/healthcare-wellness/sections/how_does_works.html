@@ -1,0 +1,17 @@
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="container hw-visit">
+  <div>{{ partial "parts/heading.html" (dict "item" $s) }}{{ partial "parts/rich.html" $s.fullDesc }}
+    {{ with $image }}<img class="hw-visit-photo" src="{{ . }}" alt="" loading="lazy">{{ end }}
+    {{ partial "parts/texts.html" $s.textGroups }}
+    {{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) }}
+  </div>
+  {{ with partial "parts/items.html" $s.subMenu }}<ol class="hw-timeline">
+    {{ range . }}<li><div>
+      {{ with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end }}
+      {{ with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      {{ partial "parts/rich.html" (.shortDesc | default .fullDesc) }}
+      {{ partial "parts/texts.html" .textGroups }}
+      {{ partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") }}
+    </div></li>{{ end }}
+  </ol>{{ end }}
+</div>

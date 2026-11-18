@@ -1,0 +1,6 @@
+{{- /* Package layouts win over CMS layout names. Unsupported types use the starter. */ -}}
+{{- $type := .section.subsectionType | default "generic" -}}
+{{- $candidate := printf "healthcare-wellness/sections/%s.html" $type -}}
+{{- $template := "" -}}
+{{- if templates.Exists (printf "partials/%s" $candidate) -}}{{- $template = $candidate -}}{{- end -}}
+{{- return $template -}}

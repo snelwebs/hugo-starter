@@ -1,0 +1,12 @@
+{{- $s := .section -}}
+<div class="container hw-reviews">
+  <div>{{ partial "parts/heading.html" (dict "item" $s) }}{{ partial "parts/rich.html" $s.fullDesc }}{{ partial "parts/texts.html" $s.textGroups }}{{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) }}</div>
+  <div class="hw-review-list">
+    {{ range partial "parts/items.html" $s.subMenu }}
+      <figure class="quote">
+        <blockquote>{{ partial "parts/text.html" (.shortDesc | default .fullDesc) | plainify }}</blockquote>
+        <figcaption>{{ with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}<div>{{ with partial "parts/text.html" .title }}<strong>{{ . }}</strong>{{ end }}{{ with partial "parts/text.html" .subTitle }}<span>{{ . }}</span>{{ end }}</div></figcaption>
+      </figure>
+    {{ end }}
+  </div>
+</div>

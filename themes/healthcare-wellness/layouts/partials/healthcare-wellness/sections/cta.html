@@ -1,0 +1,6 @@
+{{- $s := .section -}}
+<div class="container"><div class="cta-band hw-cta">
+  <div>{{ partial "parts/heading.html" (dict "item" $s) }}{{ partial "parts/rich.html" $s.fullDesc }}{{ partial "parts/texts.html" $s.textGroups }}</div>
+  {{ with partial "parts/image.html" $s }}<img class="section-image" src="{{ . }}" alt="" loading="lazy">{{ end }}
+  {{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) }}
+</div></div>

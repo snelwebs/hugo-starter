@@ -1,0 +1,30 @@
+{
+  "$comment": "Contracts of the Healthcare and Wellness package's section templates (the starter's docs/TEMPLATE_GUIDE.md): the fields each shows. What a template does not show is rendered below it by the starter's parts/extras.html; requiresAny leaves a list section without content out.",
+  "sections": {
+    "healthcare-wellness/sections/headers.html": {
+      "section": ["title", "subtitle", "description", "details", "image", "links", "facts"],
+      "items": [],
+      "requiresAny": []
+    },
+    "healthcare-wellness/sections/features_or_services.html": {
+      "section": ["title", "subtitle", "description", "details", "image", "items", "facts", "links"],
+      "items": ["title", "subtitle", "description|details", "image", "facts", "links"],
+      "requiresAny": []
+    },
+    "healthcare-wellness/sections/how_does_works.html": {
+      "section": ["title", "subtitle", "description", "details", "image", "facts", "links", "items"],
+      "items": ["title", "subtitle", "description|details", "facts", "links"],
+      "requiresAny": ["items"]
+    },
+    "healthcare-wellness/sections/cta.html": {
+      "section": ["title", "subtitle", "description", "details", "facts", "image", "links"],
+      "items": [],
+      "requiresAny": []
+    },
+    "healthcare-wellness/sections/testimonials_or_reviews.html": {
+      "section": ["title", "subtitle", "description", "details", "facts", "links", "items"],
+      "items": ["title", "subtitle", "description|details", "image"],
+      "requiresAny": ["items"]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="container">
+  <div class="hw-section-intro">{{ partial "parts/heading.html" (dict "item" $s) }}</div>
+  {{ partial "parts/rich.html" $s.fullDesc }}
+  <div class="hw-services{{ if $image }} hw-with-image{{ end }}">
+    {{ with $image }}<figure class="hw-service-photo"><img src="{{ . }}" alt="" loading="lazy"></figure>{{ end }}
+    {{ range $i, $item := partial "parts/items.html" $s.subMenu }}
+      <article class="hw-service">
+        <span class="hw-number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        {{ with partial "parts/image.html" . }}<img class="section-image" src="{{ . }}" alt="" loading="lazy">{{ end }}
+        {{ with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end }}
+        {{ with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end }}
+        {{ partial "parts/rich.html" (.shortDesc | default .fullDesc) }}
+        {{ partial "parts/texts.html" .textGroups }}
+        {{ partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") }}
+      </article>
+    {{ end }}
+  </div>
+  {{ partial "parts/texts.html" $s.textGroups }}
+  {{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) }}
+</div>

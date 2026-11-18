@@ -1,0 +1,12 @@
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="hw-hero"><div class="container">
+  <div class="hw-hero-grid{{ if not $image }} hw-no-image{{ end }}">
+    <div class="hw-hero-copy">
+      {{ partial "parts/heading.html" (dict "item" $s "level" 1) }}
+      {{ partial "parts/rich.html" $s.fullDesc }}
+      {{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) }}
+    </div>
+    {{ with $image }}<div class="hw-hero-media"><img src="{{ . }}" alt="" fetchpriority="high"><span class="hw-orbit" aria-hidden="true"></span></div>{{ end }}
+  </div>
+  {{ partial "parts/texts.html" $s.textGroups }}
+</div></div>

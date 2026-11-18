@@ -1,0 +1,4 @@
+name = "Healthcare and Wellness"
+description = "Content-driven Healthcare and Wellness presentation package for the Sketchfront Hugo starter."
+tags = ["healthcare", "wellness", "responsive"]
+min_version = "0.145.0"
