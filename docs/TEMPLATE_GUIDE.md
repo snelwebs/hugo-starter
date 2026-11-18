@@ -9,6 +9,7 @@ starter; where they differ, both are named.
 | Section templates | `layouts/partials/sections/<type>.html` | `components/sections/<Name>.tsx`, registered in `components/sections/index.tsx` |
 | A design for one layout | `layouts/partials/sections/<type>/<LayoutName>.html` | `BY_LAYOUT` in `components/sections/index.tsx` |
 | Section contracts | `data/templates/starter.json` `sections` (packages: `data/templates/<package>.json`) | `components/sections/contracts.json` |
+| Design variants | `layouts/partials/sections/variants/`, map `data/templates/variants.json` | `components/sections/variants/` (`BY_VARIANT`), map `components/sections/variants.json` |
 | Page and collection contracts | `data/templates/starter.json` `pages`, `collections` | `components/routes/contracts.json` |
 | Sketchfront's own designs | `snapshot/layout-contracts.json` (`npm run fetch`), `npm run contract -- <LayoutName>` | the same |
 | Extras | `layouts/partials/parts/extras.html` | `components/sections/Extras.tsx` |
@@ -57,15 +58,18 @@ Not content: `placeholder.png` photos, the placeholder titles "Title", "Subtitle
 
 1. A design of its own for the section's `layoutName` (one of the website's designs, e.g. `FeaturesStyle20`).
 2. Hugo only: a template package's choice (`partials/design/section-template.html` returns a partial path, or "").
-3. Hugo only: the layout's **design variant** (below).
+3. The layout's **design variant** (below).
 4. The template for the section's `subsectionType`.
 5. The generic template.
 
-### Design variants (Hugo)
+### Design variants
 
 Sketchfront has many designs per type (156 in all); a starter has a few **variants** per type and maps every design to
-the closest one (149 mapped; tabs and footers use the type's template): `data/templates/variants.json` (`"ctastyle4": "cta/card"`, lower-case layout names; `default` = the
-type's own template). Variants are `layouts/partials/sections/variants/<type>/<variant>.html`, each with its contract.
+the closest one (149 mapped; tabs and footers use the type's template). The map, the same in both starters (Hugo
+`data/templates/variants.json`, Next.js `components/sections/variants.json`): `"ctastyle4": "cta/card"`, lower-case
+layout names; `default` = the type's own template. Hugo: `layouts/partials/sections/variants/<type>/<variant>.html`;
+Next.js: `components/sections/variants/` registered in `BY_VARIANT`. Each has its contract (Next.js under the key
+`<type>/<variant>`).
 
 | Type | Variants (besides the type's own template) |
 |---|---|
