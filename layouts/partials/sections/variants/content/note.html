@@ -1,0 +1,10 @@
+{{- /* Important information in a tinted box: heading, text, the items as short points, buttons. */ -}}
+{{- $s := .section -}}
+<div class="container narrow"><div class="v-note">
+  {{- partial "parts/heading.html" (dict "item" $s) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+  {{- with partial "parts/items.html" $s.subMenu -}}
+    <ul class="v-points">{{ range . }}<li>{{ with partial "parts/text.html" .title }}<strong>{{ . }}</strong>{{ end }}{{ with partial "parts/text.html" (.shortDesc | default .fullDesc) }} {{ . | plainify }}{{ end }}</li>{{ end }}</ul>
+  {{- end -}}
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+</div></div>

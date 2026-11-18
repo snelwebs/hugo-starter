@@ -1,0 +1,13 @@
+{{- /* Hero, split: the main heading, text and buttons beside the photo (centred without one); facts below. */ -}}
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="v-hero-soft">
+  <div class="container v-split{{ if not $image }} v-split-solo v-center{{ end }}">
+    <div>
+      {{- partial "parts/heading.html" (dict "item" $s "level" 1) -}}
+      {{- partial "parts/rich.html" $s.fullDesc -}}
+      {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+      {{- partial "parts/texts.html" $s.textGroups -}}
+    </div>
+    {{- with $image }}<div class="v-photo-frame"><img src="{{ . }}" alt="" fetchpriority="high"></div>{{ end -}}
+  </div>
+</div>

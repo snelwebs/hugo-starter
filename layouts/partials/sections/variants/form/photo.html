@@ -1,0 +1,13 @@
+{{- /* Heading, text, contact details and the photo on one side, the form on the other. */ -}}
+{{- $s := .section -}}
+{{- $form := dict -}}
+{{- with $s.formGroup -}}{{- $form = (partial "parts/read.html" (printf "%s/settings/form/%s.json" $.site.lang (replaceRE `[^A-Za-z0-9._-]+` "-" .))).data | default dict -}}{{- end -}}
+<div class="container v-split v-top">
+  <div>
+    {{- partial "parts/heading.html" (dict "item" $s) -}}
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- partial "parts/texts.html" $s.textGroups -}}
+    {{- with partial "parts/image.html" $s }}<div class="v-photo-frame"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end -}}
+  </div>
+  <div>{{ if $form.fields }}{{ partial "form.html" (dict "form" $form "site" .site) }}{{ end }}</div>
+</div>

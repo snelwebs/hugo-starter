@@ -64,7 +64,7 @@ Not content: `placeholder.png` photos, the placeholder titles "Title", "Subtitle
 ### Design variants (Hugo)
 
 Sketchfront has many designs per type (156 in all); a starter has a few **variants** per type and maps every design to
-the closest one: `data/templates/variants.json` (`"ctastyle4": "cta/card"`, lower-case layout names; `default` = the
+the closest one (149 mapped; tabs and footers use the type's template): `data/templates/variants.json` (`"ctastyle4": "cta/card"`, lower-case layout names; `default` = the
 type's own template). Variants are `layouts/partials/sections/variants/<type>/<variant>.html`, each with its contract.
 
 | Type | Variants (besides the type's own template) |
@@ -74,6 +74,13 @@ type's own template). Variants are `layouts/partials/sections/variants/<type>/<v
 | `teams` | `cards` (photo, name, role, bio, buttons) |
 | `how_does_works` | `timeline` (one step per row, number badge), `split` (photo beside the steps) |
 | `features_or_services` | `rows` (one per row, a coloured panel beside the text), `icons` (open columns, number badge) |
+| `testimonials_or_reviews` | `featured` (the first quote large, the others beside it), `list` (one per row) |
+| `headers` | `split` (text beside the photo), `centered` (a large centred heading, no photo), `cards` (the hero, then the items as cards) |
+| `faq` | `columns` (questions with their answers in a grid), `split` (the heading beside the questions) |
+| `logo_clouds_stats` | `band` (the figures in a coloured band, logos below) |
+| `portfolio_or_projects` | `rows` (photo and text side by side, alternating) |
+| `content` | `aside` (the heading beside the text), `note` (a tinted box, items as points) |
+| `form` | `centered` (the form under the heading), `photo` (text, contact details and photo beside the form) |
 
 The map was made from the designs' contracts (items per row, item photos, a section photo) and checked against
 Sketchfront's rendering. To change one design's look, change its line, or write a template for that one layout (1.).

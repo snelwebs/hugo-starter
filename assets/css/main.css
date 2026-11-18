@@ -276,3 +276,57 @@ p { margin: 0 0 1em; }
 .v-icon-item h3 { margin-bottom: 0.3em; }
 .v-icon-item p { color: var(--muted); }
 .v-icon-photo { border-radius: var(--radius); margin: 0.75rem auto 0; max-height: 10rem; object-fit: cover; }
+
+/* ─── Design variants, batch 2 ─── */
+.v-center { text-align: center; }
+.v-center .buttons { justify-content: center; }
+.v-quote-by { display: flex; align-items: center; gap: 0.8rem; }
+.v-quote-by img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; flex: none; }
+.v-quote-by span { display: block; color: var(--muted); font-size: 0.9rem; }
+
+/* testimonials_or_reviews/featured and list */
+.v-featured { display: grid; gap: 1.5rem; grid-template-columns: 1.3fr 1fr; align-items: start; }
+.v-featured > .v-quote-big { grid-row: span 3; }
+.v-featured-solo { grid-template-columns: 1fr; max-width: 46rem; margin: 0 auto; }
+.v-quote-big { background: color-mix(in srgb, var(--primary) 8%, var(--bg)); border-color: color-mix(in srgb, var(--primary) 25%, var(--border)); padding: clamp(1.75rem, 1rem + 3vw, 3rem); }
+.v-quote-big blockquote { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); font-family: var(--font-heading); line-height: 1.45; }
+@media (max-width: 860px) { .v-featured { grid-template-columns: 1fr; } .v-featured > .v-quote-big { grid-row: auto; } }
+.v-quote-list { display: grid; gap: 1.25rem; }
+
+/* headers/split, centered and cards: a soft hero */
+.section-headers:has(.v-hero-soft) { padding-top: 0; }
+.v-hero-soft { background: color-mix(in srgb, var(--primary) 6%, var(--bg)); padding: clamp(3rem, 2rem + 5vw, 6rem) 0; margin-top: calc(var(--space) * -1); }
+.v-hero-soft h1 { font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.2rem); }
+.v-hero-centered .section-head { max-width: 52rem; }
+.v-hero-cards { margin-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
+
+/* faq/columns and split */
+.v-faq-grid { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.v-faq-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
+.v-faq-card h3 { font-size: 1.05rem; }
+.v-faq-card .prose { color: var(--muted); }
+
+/* logo_clouds_stats/band */
+.v-stat-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1px; background: color-mix(in srgb, var(--on-primary) 25%, var(--primary)); border-radius: calc(var(--radius) * 1.5); overflow: hidden; }
+.v-stat-band .stat { background: var(--primary); color: var(--on-primary); padding: 1.75rem 1.25rem; text-align: center; }
+.v-stat-band .stat strong { color: var(--on-primary); font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); }
+.v-stat-band .v-stat-words strong { font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.35; }
+.v-stat-band .stat span { color: color-mix(in srgb, var(--on-primary) 80%, transparent); display: block; }
+.v-stat-band .logo { filter: none; opacity: 1; margin: 0 auto 0.5rem; }
+.v-logos { margin-top: 2.5rem; }
+
+/* portfolio_or_projects/rows */
+.v-project-rows { display: grid; gap: clamp(2rem, 1rem + 3vw, 3.5rem); }
+.v-project { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 1rem + 3vw, 3rem); align-items: center; }
+.v-project:nth-child(even) > img { order: 2; }
+.v-project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radius) * 1.5); }
+.v-project-solo { grid-template-columns: 1fr; max-width: 46rem; }
+@media (max-width: 860px) { .v-project { grid-template-columns: 1fr; } .v-project:nth-child(even) > img { order: 0; } }
+
+/* content/aside and note */
+.v-aside { display: grid; grid-template-columns: minmax(14rem, 1fr) 2fr; gap: clamp(2rem, 1rem + 4vw, 4rem); align-items: start; }
+.v-aside-head { position: sticky; top: 6rem; }
+.v-aside-item { margin-top: 1.75rem; }
+@media (max-width: 860px) { .v-aside { grid-template-columns: 1fr; } .v-aside-head { position: static; } }
+.v-note { background: color-mix(in srgb, var(--accent) 12%, var(--bg)); border-left: 5px solid var(--accent); border-radius: var(--radius); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.v-points { padding-left: 1.2rem; margin: 1rem 0 0; display: grid; gap: 0.5rem; }

@@ -1,0 +1,8 @@
+{{- /* Testimonials one per row, in a narrow column. */ -}}
+{{- $s := .section -}}
+<div class="container narrow">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  <div class="v-quote-list">
+    {{- range partial "parts/items.html" $s.subMenu -}}{{- partial "sections/variants/testimonials_or_reviews/quote.html" (dict "item" .) -}}{{- end -}}
+  </div>
+</div>

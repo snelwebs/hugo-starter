@@ -1,0 +1,16 @@
+{{- /* Questions beside the heading: heading, text, facts, buttons and photo on one side, the questions on the other. */ -}}
+{{- $s := .section -}}
+<div class="container v-split v-top">
+  <div>
+    {{- partial "parts/heading.html" (dict "item" $s) -}}
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- partial "parts/texts.html" $s.textGroups -}}
+    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+    {{- with partial "parts/image.html" $s }}<div class="v-photo-frame"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end -}}
+  </div>
+  <div class="accordion">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <details><summary>{{ partial "parts/text.html" .title }}</summary>{{ with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end }}{{ partial "parts/rich.html" (.fullDesc | default .shortDesc) }}</details>
+    {{- end -}}
+  </div>
+</div>

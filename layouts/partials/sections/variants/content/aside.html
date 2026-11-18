@@ -1,0 +1,11 @@
+{{- /* Text first, the heading beside it: heading and lead on one side (kept in view), the full text and items on the other. */ -}}
+{{- $s := .section -}}
+<div class="container v-aside">
+  <div class="v-aside-head">{{ partial "parts/heading.html" (dict "item" $s) }}{{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) }}</div>
+  <div>
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <div class="v-aside-item">{{ with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end }}{{ partial "parts/rich.html" (.fullDesc | default .shortDesc) }}</div>
+    {{- end -}}
+  </div>
+</div>

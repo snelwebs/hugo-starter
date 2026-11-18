@@ -1,0 +1,10 @@
+{{- /* The form centred under the heading and text; contact details below. */ -}}
+{{- $s := .section -}}
+{{- $form := dict -}}
+{{- with $s.formGroup -}}{{- $form = (partial "parts/read.html" (printf "%s/settings/form/%s.json" $.site.lang (replaceRE `[^A-Za-z0-9._-]+` "-" .))).data | default dict -}}{{- end -}}
+<div class="container narrow">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+  {{- if $form.fields }}{{ partial "form.html" (dict "form" $form "site" .site) }}{{ end -}}
+  {{- partial "parts/texts.html" $s.textGroups -}}
+</div>

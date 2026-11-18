@@ -372,6 +372,219 @@
         "links"
       ],
       "requiresAny": []
+    },
+    "sections/variants/testimonials_or_reviews/featured.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "sections/variants/testimonials_or_reviews/list.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "sections/variants/headers/split.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "links",
+        "facts"
+      ],
+      "items": [],
+      "requiresAny": []
+    },
+    "sections/variants/headers/centered.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "links",
+        "facts"
+      ],
+      "items": [],
+      "requiresAny": []
+    },
+    "sections/variants/headers/cards.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "links",
+        "facts",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description",
+        "image",
+        "links",
+        "facts"
+      ],
+      "requiresAny": []
+    },
+    "sections/variants/faq/columns.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "links",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "details|description"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "sections/variants/faq/split.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "facts",
+        "links",
+        "image",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "details|description"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "sections/variants/logo_clouds_stats/band.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "facts",
+        "items",
+        "links"
+      ],
+      "items": [
+        "title",
+        "image",
+        "subtitle|description"
+      ],
+      "requiresAny": [
+        "items",
+        "facts"
+      ]
+    },
+    "sections/variants/portfolio_or_projects/rows.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "items",
+        "facts",
+        "links"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image",
+        "facts",
+        "links"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "sections/variants/content/aside.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "links",
+        "items"
+      ],
+      "items": [
+        "title",
+        "details|description"
+      ],
+      "requiresAny": []
+    },
+    "sections/variants/content/note.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "links",
+        "items"
+      ],
+      "items": [
+        "title",
+        "description|details"
+      ],
+      "requiresAny": []
+    },
+    "sections/variants/form/centered.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "facts",
+        "form"
+      ],
+      "items": [],
+      "requiresAny": []
+    },
+    "sections/variants/form/photo.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "facts",
+        "image",
+        "form"
+      ],
+      "items": [],
+      "requiresAny": []
     }
   },
   "pages": {

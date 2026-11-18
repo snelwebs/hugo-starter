@@ -1,0 +1,23 @@
+{{- /* Figures in a coloured band (the facts: value and label; items with a title: figure and label), logos below. */ -}}
+{{- $s := .section -}}{{- $items := partial "parts/items.html" $s.subMenu -}}
+{{- $figures := slice -}}
+{{- range partial "parts/rows.html" $s.textGroups -}}
+  {{- $value := partial "parts/text.html" .value -}}
+  {{- if $value -}}{{- $figures = $figures | append (dict "value" $value "label" (partial "parts/text.html" .title)) -}}{{- end -}}
+{{- end -}}
+{{- $logos := slice -}}
+{{- range $items -}}
+  {{- $title := partial "parts/text.html" .title -}}{{- $image := partial "parts/image.html" . -}}
+  {{- if and $image (not $title) -}}{{- $logos = $logos | append $image -}}
+  {{- else -}}{{- $figures = $figures | append (dict "value" $title "label" (partial "parts/text.html" (.subTitle | default .shortDesc) | plainify) "image" $image) -}}{{- end -}}
+{{- end -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- with $figures -}}
+    <div class="v-stat-band">
+      {{- range . -}}<div class="stat{{ if gt (len .value) 14 }} v-stat-words{{ end }}">{{ with .image }}<img class="logo" src="{{ . }}" alt="" loading="lazy">{{ end }}<strong>{{ .value }}</strong>{{ with .label }}<span>{{ . }}</span>{{ end }}</div>{{- end -}}
+    </div>
+  {{- end -}}
+  {{- with $logos -}}<div class="stats v-logos">{{ range . }}<img class="logo" src="{{ . }}" alt="" loading="lazy">{{ end }}</div>{{- end -}}
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

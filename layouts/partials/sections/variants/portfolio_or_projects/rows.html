@@ -1,0 +1,23 @@
+{{- /* Projects one per row: photo and text side by side, alternating; the project's facts and buttons. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- partial "parts/rich.html" $s.fullDesc -}}
+  <div class="v-project-rows">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      {{- $image := partial "parts/image.html" . -}}
+      <article class="v-project{{ if not $image }} v-project-solo{{ end }}">
+        {{- with $image }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+        <div>
+          {{- with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+          <h3>{{ partial "parts/text.html" .title }}</h3>
+          {{- partial "parts/rich.html" (.shortDesc | default .fullDesc) -}}
+          {{- partial "parts/texts.html" .textGroups -}}
+          {{- partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") -}}
+        </div>
+      </article>
+    {{- end -}}
+  </div>
+  {{- partial "parts/texts.html" $s.textGroups -}}
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

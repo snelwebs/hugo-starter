@@ -1,0 +1,9 @@
+{{- /* One testimonial (used by the testimonial variants): the quote, the person's photo, name and role. Context: dict item big */ -}}
+{{- $i := .item -}}
+<figure class="quote{{ if .big }} v-quote-big{{ end }}">
+  <blockquote>{{ partial "parts/text.html" ($i.shortDesc | default $i.fullDesc) | plainify }}</blockquote>
+  <figcaption class="v-quote-by">
+    {{- with partial "parts/image.html" $i }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+    <div><strong>{{ partial "parts/text.html" $i.title }}</strong>{{ with partial "parts/text.html" $i.subTitle }}<span>{{ . }}</span>{{ end }}</div>
+  </figcaption>
+</figure>

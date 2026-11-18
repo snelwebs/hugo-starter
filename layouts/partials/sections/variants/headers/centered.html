@@ -1,0 +1,10 @@
+{{- /* Hero, centred: a large heading on a soft background, text, buttons, facts; no photo. */ -}}
+{{- $s := .section -}}
+<div class="v-hero-soft v-hero-centered">
+  <div class="container narrow center">
+    {{- partial "parts/heading.html" (dict "item" $s "level" 1 "center" true) -}}
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+    {{- partial "parts/texts.html" $s.textGroups -}}
+  </div>
+</div>

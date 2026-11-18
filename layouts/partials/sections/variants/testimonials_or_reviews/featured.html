@@ -1,0 +1,10 @@
+{{- /* Testimonials: the first one large, the others beside it. */ -}}
+{{- $s := .section -}}{{- $items := partial "parts/items.html" $s.subMenu -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  <div class="v-featured{{ if eq (len $items) 1 }} v-featured-solo{{ end }}">
+    {{- range $i, $item := $items -}}
+      {{- partial "sections/variants/testimonials_or_reviews/quote.html" (dict "item" $item "big" (eq $i 0)) -}}
+    {{- end -}}
+  </div>
+</div>

@@ -1,0 +1,16 @@
+{{- /* Hero with cards: the main heading, text, buttons and photo, then the items as cards. */ -}}
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="v-hero-soft">
+  <div class="container v-split{{ if not $image }} v-split-solo v-center{{ end }}">
+    <div>
+      {{- partial "parts/heading.html" (dict "item" $s "level" 1) -}}
+      {{- partial "parts/rich.html" $s.fullDesc -}}
+      {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+      {{- partial "parts/texts.html" $s.textGroups -}}
+    </div>
+    {{- with $image }}<div class="v-photo-frame"><img src="{{ . }}" alt="" fetchpriority="high"></div>{{ end -}}
+  </div>
+  {{- with partial "parts/items.html" $s.subMenu -}}
+    <div class="container"><div class="grid cards v-hero-cards">{{ range . }}{{ partial "parts/card.html" (dict "item" . "site" $.site) }}{{ end }}</div></div>
+  {{- end -}}
+</div>

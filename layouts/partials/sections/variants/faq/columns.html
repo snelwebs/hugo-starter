@@ -1,0 +1,15 @@
+{{- /* Questions in a grid, each answer shown (no opening and closing). */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  <div class="grid v-faq-grid">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <div class="v-faq-card">
+        {{- with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+        <h3>{{ partial "parts/text.html" .title }}</h3>
+        {{- partial "parts/rich.html" (.fullDesc | default .shortDesc) -}}
+      </div>
+    {{- end -}}
+  </div>
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>
