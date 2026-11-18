@@ -178,8 +178,8 @@ checklist: **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**. Instructions fo
 
 ## Where it runs
 
-Tested end to end with automatic builds: statichost.eu, Vercel and Netlify. Cloudflare Pages follows its usual setup
-(above).
+Tested end to end with automatic builds: statichost.eu, Vercel (framework preset Other), Netlify and Cloudflare Pages
+(Continue to Pages, framework preset None).
 
 ## Limits
 
