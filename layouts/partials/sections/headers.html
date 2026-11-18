@@ -1,11 +1,9 @@
+{{- /* A hero: photo behind or beside, the page's main heading, buttons. */ -}}
 {{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
 <div class="hero{{ if $image }} has-image{{ end }}"{{ with $image }} style="--hero-image: url('{{ . | safeURL }}')"{{ end }}>
   <div class="container hero-inner">
-    <div class="hero-copy">
-      {{- partial "parts/heading.html" (dict "item" $s "level" 1) -}}
-      {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
-    </div>
-    <a class="hero-scroll" href="#hero-highlights"><span aria-hidden="true">↓</span> Discover our care</a>
+    {{- partial "parts/heading.html" (dict "item" $s "level" 1) -}}
+    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+    {{- partial "parts/texts.html" $s.textGroups -}}
   </div>
 </div>
-{{- with $s.textGroups }}<div class="container hero-highlights" id="hero-highlights">{{ partial "parts/texts.html" . }}</div>{{ end -}}

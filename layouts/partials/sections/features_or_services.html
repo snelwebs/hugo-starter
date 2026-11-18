@@ -1,18 +1,8 @@
-{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+{{- /* Features or services: a grid of cards. */ -}}
+{{- $s := .section -}}
 <div class="container">
-  <div class="section-intro">
-    {{- partial "parts/heading.html" (dict "item" $s) -}}
-    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
-  </div>
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
   {{- partial "parts/rich.html" $s.fullDesc -}}
-  <div class="service-grid{{ if $image }} with-photo{{ end }}">
-    {{- with $image }}<figure class="service-photo"><img src="{{ . }}" alt="" loading="lazy"><figcaption><span aria-hidden="true">♡</span> A little gentler.<br>A lot more personal.</figcaption></figure>{{ end -}}
-    {{- range $i, $item := partial "parts/items.html" $s.subMenu }}
-      <article class="service-card">
-        <div class="service-card-top"><span class="care-icon" aria-hidden="true">{{ partial "parts/care-icon.html" .icon }}</span><span class="item-number">{{ printf "%02d" (add $i 1) }}</span></div>
-        <div>{{ with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end }}<h3>{{ partial "parts/text.html" .title }}</h3>{{ with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify }}</p>{{ end }}</div>
-        {{ partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") }}
-      </article>
-    {{- end }}
-  </div>
+  <div class="grid cards">{{ range partial "parts/items.html" $s.subMenu }}{{ partial "parts/card.html" (dict "item" . "site" $.site) }}{{ end }}</div>
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
 </div>

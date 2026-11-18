@@ -1,9 +1,10 @@
+{{- /* Quotes: the words (shortDesc), who said them (title, subTitle). */ -}}
 {{- $s := .section -}}
-<div class="container review-layout">
-  <div class="review-intro"><span class="giant-quote" aria-hidden="true">“</span>{{ partial "parts/heading.html" (dict "item" $s) }}</div>
-  <div class="review-cards">
-    {{ range $i, $item := partial "parts/items.html" $s.subMenu }}
-      <figure class="quote"><span class="review-mark" aria-hidden="true">♡</span><blockquote>{{ partial "parts/text.html" (.shortDesc | default .fullDesc) | plainify }}</blockquote><figcaption><span class="review-avatar" aria-hidden="true">{{ substr (partial "parts/text.html" (.subTitle | default .title)) 0 1 }}</span><div><strong>{{ partial "parts/text.html" .title }}</strong>{{ with partial "parts/text.html" .subTitle }}<span>{{ . }}</span>{{ end }}</div></figcaption></figure>
-    {{ end }}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  <div class="grid quotes">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <figure class="quote"><blockquote>{{ partial "parts/text.html" (.shortDesc | default .fullDesc) | plainify }}</blockquote><figcaption><strong>{{ partial "parts/text.html" .title }}</strong>{{ with partial "parts/text.html" .subTitle }}<span>{{ . }}</span>{{ end }}</figcaption></figure>
+    {{- end -}}
   </div>
 </div>

@@ -1,10 +1,11 @@
-{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
-<div class="container visit-layout{{ if not $image }} no-photo{{ end }}">
-  <div class="visit-story">
-    {{ partial "parts/heading.html" (dict "item" $s) }}
-    {{ with $image }}<div class="visit-photo"><img src="{{ . }}" alt="" loading="lazy"><span class="photo-stamp" aria-hidden="true">WITH CARE<br>♡<br>ALWAYS</span></div>{{ end }}
-  </div>
-  <div class="visit-timeline"><ol class="steps">
-    {{ range partial "parts/items.html" $s.subMenu }}<li><div><h3>{{ partial "parts/text.html" .title }}</h3>{{ with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify }}</p>{{ end }}</div></li>{{ end }}
-  </ol>{{ partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) }}</div>
+{{- /* Steps, numbered. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  <ol class="steps">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <li>{{ with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end }}{{ with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify }}</p>{{ end }}</li>
+    {{- end -}}
+  </ol>
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
 </div>

@@ -6,7 +6,6 @@
      nested in subMenu (a page's sub-pages, a collection's categories). */ -}}
 {{- $items := $site.navigation -}}
 {{- $home := $site.prefix | default "/" -}}
-<div class="utility-bar"><div class="container utility-inner"><span>Compassionate care. Clear answers.</span><div>{{ with $s.siteOpeningHours }}<span class="utility-hours">{{ . }}</span>{{ end }}{{ with $s.sitePhone }}<a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }} <span aria-hidden="true">↗</span></a>{{ end }}</div></div></div>
 <header class="site-header">
   <div class="container nav-bar">
     <a class="brand" href="{{ $home }}">
