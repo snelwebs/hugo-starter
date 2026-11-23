@@ -27,6 +27,8 @@
     {{- block "main" . }}{{ end }}
   </main>
   {{- partial "footer.html" $site }}
+  {{- /* The owner is on the free trial: "Built with Sketchfront" (settings.showBadge; goes at the next build after they choose a plan). */}}
+  {{- if $s.showBadge }}<a class="sf-badge" href="https://sketchfront.io/?ref=badge" rel="noopener">Built with Sketchfront</a>{{ end }}
   {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" defer></script>
 </body>
