@@ -6,7 +6,7 @@
  *
  * Per web address (snapshot/routes.json):
  *   page        its own text (fullDesc); every section is in the page (id="section-<id>") or left out with a reason
- *               (<template data-hidden-section="<id>" data-reason="…">, a contract's requiresAny); in each shown
+ *               (an element with data-hidden-section="<id>" data-reason="…", e.g. a <template>; a contract's requiresAny); in each shown
  *               section, every field with content (and a list section, e.g. testimonials, not shown empty): title, subtitle, description, details, buttons (their titles),
  *               facts (their values), and each item's title, subtitle, description or details, buttons and facts;
  *               the page's own entries (their titles); its sub-pages where its page-layout contract shows them
@@ -92,7 +92,7 @@ for (const [lang, list] of Object.entries(routes)) {
       for (const section of shown(await dataOf(route.sections, []))) {
         sectionsChecked++;
         const id = String(section.id);
-        const block = main.match(new RegExp(`id="section-${id}"[\\s\\S]*?(?=id="section-|<template data-hidden-section|</main>)`))?.[0];
+        const block = main.match(new RegExp(`id="section-${id}"[\\s\\S]*?(?=id="section-|<[a-z]+ [^>]*data-hidden-section|</main>)`))?.[0];
         if (!block) {
           const marker = main.match(new RegExp(`data-hidden-section="${id}"[^>]*data-reason="([^"]*)"`));
           if (marker) { hidden++; continue; }

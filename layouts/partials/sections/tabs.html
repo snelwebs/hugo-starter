@@ -5,6 +5,7 @@
   {{- range $i, $item := partial "parts/items.html" $s.subMenu -}}
     <div class="tab-panel" data-tab-title="{{ partial "parts/text.html" $item.title }}">
       <h3>{{ partial "parts/text.html" $item.title }}</h3>
+      {{- with partial "parts/text.html" $item.subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
       {{- partial "parts/rich.html" ($item.fullDesc | default $item.shortDesc) -}}
       {{- with partial "parts/image.html" $item }}<img class="section-image" src="{{ . }}" alt="" loading="lazy">{{ end -}}
     </div>
