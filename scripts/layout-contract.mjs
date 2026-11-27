@@ -9,7 +9,7 @@
  *   npm run contract -- --type testimonials_or_reviews      (every design of a section type, and the content)
  *   node scripts/layout-contract.mjs <name> [--snapshot snapshot]
  *
- * Same file in the Hugo and Next.js starters.
+ * Same file in the Hugo, Next.js and Astro starters.
  */
 import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -92,17 +92,20 @@ for (const dir of [path.join(ROOT, 'data/templates'), ...(existsSync(path.join(R
   if (!existsSync(dir)) continue;
   for (const f of await readdir(dir)) if (f.endsWith('.json')) own.push(...Object.entries((await read(path.join(dir, f)))?.sections ?? {}));
 }
-const next = await read(path.join(ROOT, 'components/sections/contracts.json'));
-if (next) own.push(...Object.entries(next).filter(([k]) => k[0] !== '$'));
+// Next.js: components/sections/contracts.json; Astro: src/components/sections/contracts.json.
+for (const dir of ['components/sections', 'src/components/sections']) {
+  const file = await read(path.join(ROOT, dir, 'contracts.json'));
+  if (file) own.push(...Object.entries(file).filter(([k]) => k[0] !== '$'));
+}
 // The design variant the layout is mapped to (Hugo: data/templates/variants.json).
 const variants = {};
-for (const dir of [path.join(ROOT, 'data/templates')]) {
+for (const dir of [path.join(ROOT, 'data/templates'), path.join(ROOT, 'components/sections'), path.join(ROOT, 'src/components/sections')]) {
   if (!existsSync(dir)) continue;
   for (const f of await readdir(dir)) if (f.endsWith('.json')) Object.assign(variants, (await read(path.join(dir, f)))?.variants ?? {});
 }
 const variant = name ? variants[name.toLowerCase()] : undefined;
-if (variant) console.log(`  mapped to the design variant "${variant}"${variant === 'default' ? ' (the type\'s own template)' : ` (sections/variants/${variant}.html)`}`);
-const mine = own.filter(([key]) => key === name || key.endsWith(`/${name}.html`) || (variant && key === `sections/variants/${variant}.html`)
+if (variant) console.log(`  mapped to the design variant "${variant}"${variant === 'default' ? ' (the type\'s own template)' : ` (Hugo: sections/variants/${variant}.html; Next.js and Astro: BY_VARIANT["${variant}"])`}`);
+const mine = own.filter(([key]) => key === name || key.endsWith(`/${name}.html`) || (variant && (key === `sections/variants/${variant}.html` || key === variant))
   || (type && (key === type || key.endsWith(`/${type}.html`) || key.startsWith(`sections/variants/${type}/`))));
 for (const [key, c] of mine) console.log(`  ${key}: shows ${words(c.section)}; items ${words(c.items)}; left out without ${words(c.requiresAny)}`);
 if (!mine.length) {

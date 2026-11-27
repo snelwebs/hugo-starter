@@ -2,7 +2,7 @@
 /**
  * Nothing the owner wrote goes missing: after a build, every page of the built site is compared with the snapshot.
  *
- *   node scripts/check-content.mjs [--snapshot snapshot] [--out public|out] [--warn-only]
+ *   node scripts/check-content.mjs [--snapshot snapshot] [--out dist|public|out] [--warn-only]
  *
  * Per web address (snapshot/routes.json):
  *   page        its own text (fullDesc); every section is in the page (id="section-<id>") or left out with a reason
@@ -19,7 +19,7 @@
  * (placeholder titles, Lorem ipsum, /placeholder.png) is not expected.
  *
  * Texts are compared by their first words, without tags, spaces or case, so a template may shorten them.
- * Exit 1 when something is missing (0 with --warn-only). Same file in the Hugo and Next.js starters.
+ * Exit 1 when something is missing (0 with --warn-only). Same file in the Hugo, Next.js and Astro starters.
  */
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, arg, i, all) => (arg.startsWith('--') ? [...pairs, [arg.slice(2), all[i + 1]?.startsWith('--') ? true : all[i + 1] ?? true]] : pairs), []));
 const snapshot = path.resolve(ROOT, typeof args.snapshot === 'string' ? args.snapshot : process.env.SKETCHFRONT_SNAPSHOT || 'snapshot');
-const site = path.resolve(ROOT, typeof args.out === 'string' ? args.out : existsSync(path.join(ROOT, 'out')) ? 'out' : 'public');
+const site = path.resolve(ROOT, typeof args.out === 'string' ? args.out : ['dist', 'out', 'public'].find((dir) => existsSync(path.join(ROOT, dir))) ?? 'dist');
 
 /** Sections that are lists: shown only with these (Sketchfront's own website leaves them out without). */
 const ITEM_SECTIONS = {
