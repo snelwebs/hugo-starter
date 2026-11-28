@@ -19,7 +19,7 @@
  * (placeholder titles, Lorem ipsum, /placeholder.png) is not expected.
  *
  * Texts are compared by their first words, without tags, spaces or case, so a template may shorten them.
- * Exit 1 when something is missing (0 with --warn-only). Same file in the Hugo, Next.js and Astro starters.
+ * Exit 1 when something is missing (0 with --warn-only). Same file in every starter.
  */
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';

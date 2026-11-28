@@ -1,21 +1,21 @@
 # Template guide: designing sections, page layouts and collection layouts
 
 For anyone (a person or an AI agent) who designs templates for a Sketchfront starter: the starter's own, a design of
-one of the website's layouts, or a whole template package. The same guide is in the Hugo, Next.js and Astro starters;
-where they differ, each is named.
+one of the website's layouts, or a whole template package. The same guide is in every starter (Hugo, Next.js, Astro,
+Nuxt, SvelteKit, Angular); where they differ, each is named.
 
-| | Hugo starter | Next.js starter | Astro starter |
-|---|---|---|---|
-| Section templates | `layouts/partials/sections/<type>.html` | `components/sections/<Name>.tsx`, registered in `components/sections/index.tsx` | `src/components/sections/<Name>.astro`, registered in `src/components/sections/index.ts` |
-| A design for one layout | `layouts/partials/sections/<type>/<LayoutName>.html` | `BY_LAYOUT` in `components/sections/index.tsx` | `BY_LAYOUT` in `src/components/sections/index.ts` |
-| Section contracts | `data/templates/starter.json` `sections` (packages: `data/templates/<package>.json`) | `components/sections/contracts.json` | `src/components/sections/contracts.json` |
-| Design variants | `layouts/partials/sections/variants/`, map `data/templates/variants.json` | `components/sections/variants/` (`BY_VARIANT`), map `components/sections/variants.json` | `src/components/sections/variants/` (`BY_VARIANT`), map `src/components/sections/variants.json` |
-| Page and collection contracts | `data/templates/starter.json` `pages`, `collections` | `components/routes/contracts.json` | `src/components/routes/contracts.json` |
-| Sketchfront's own designs | `snapshot/layout-contracts.json` (`npm run fetch`), `npm run contract -- <LayoutName>` | the same | the same |
-| Extras | `layouts/partials/parts/extras.html` | `components/sections/Extras.tsx` | `src/components/sections/Extras.astro` |
-| Page / collection / entry | `layouts/partials/routes/` | `components/routes/` | `src/components/routes/` |
-| Collection designs | `layouts/partials/collections/` | `components/collections/index.tsx` | `src/components/collections/` (`index.ts`) |
-| Styles | `assets/css/main.css` | `app/globals.css` | `src/styles/global.css` |
+| | Hugo starter | Next.js starter | Astro starter | Nuxt starter | SvelteKit starter | Angular starter |
+|---|---|---|---|---|---|---|
+| Section templates | `layouts/partials/sections/<type>.html` | `components/sections/<Name>.tsx`, registered in `components/sections/index.tsx` | `src/components/sections/<Name>.astro`, registered in `src/components/sections/index.ts` | `app/components/sections/<Name>.vue`, registered in `registry.ts` | `src/lib/components/sections/<Name>.svelte`, registered in `registry.ts` | `src/app/components/sections/<name>.ts`, registered in `registry.ts` |
+| A design for one layout | `layouts/partials/sections/<type>/<LayoutName>.html` | `BY_LAYOUT` in `components/sections/index.tsx` | `BY_LAYOUT` in `src/components/sections/index.ts` | `BY_LAYOUT` in `app/components/sections/registry.ts` | `BY_LAYOUT` in `src/lib/components/sections/registry.ts` | `BY_LAYOUT` in `src/app/components/sections/registry.ts` |
+| Section contracts | `data/templates/starter.json` `sections` (packages: `data/templates/<package>.json`) | `components/sections/contracts.json` | `src/components/sections/contracts.json` | `app/components/sections/contracts.json` | `src/lib/components/sections/contracts.json` | `src/app/components/sections/contracts.json` |
+| Design variants | `layouts/partials/sections/variants/`, map `data/templates/variants.json` | `components/sections/variants/` (`BY_VARIANT`), map `components/sections/variants.json` | `src/components/sections/variants/` (`BY_VARIANT`), map `src/components/sections/variants.json` | `app/components/sections/variants/` (`BY_VARIANT`), map `variants.json` | `src/lib/components/sections/variants/` (`BY_VARIANT`), map `variants.json` | `src/app/components/sections/variants/` (`BY_VARIANT`), map `variants.json` |
+| Page and collection contracts | `data/templates/starter.json` `pages`, `collections` | `components/routes/contracts.json` | `src/components/routes/contracts.json` | `app/components/routes/contracts.json` | `src/lib/components/routes/contracts.json` | `src/app/components/routes/contracts.json` |
+| Sketchfront's own designs | `snapshot/layout-contracts.json` (`npm run fetch`), `npm run contract -- <LayoutName>` | the same | the same | the same | the same | the same |
+| Extras | `layouts/partials/parts/extras.html` | `components/sections/Extras.tsx` | `src/components/sections/Extras.astro` | `app/components/sections/Extras.vue` | `src/lib/components/sections/Extras.svelte` | `src/app/components/sections/extras.ts` |
+| Page / collection / entry | `layouts/partials/routes/` | `components/routes/` | `src/components/routes/` | `app/components/routes/` | `src/lib/components/routes/` | `src/app/components/routes/` |
+| Collection designs | `layouts/partials/collections/` | `components/collections/index.tsx` | `src/components/collections/` (`index.ts`) | `app/components/collections/` | `src/lib/components/collections/` | `src/app/components/collections/` |
+| Styles | `assets/css/main.css` | `app/globals.css` | `src/styles/global.css` | `app/assets/css/global.css` | `src/styles/global.css` | `src/styles.css` |
 
 ## 1. The rules
 
@@ -66,10 +66,10 @@ Not content: `placeholder.png` photos, the placeholder titles "Title", "Subtitle
 
 Sketchfront has many designs per type (156 in all); a starter has a few **variants** per type and maps every design to
 the closest one (all 156 mapped). The map, the same in every starter (Hugo
-`data/templates/variants.json`, Next.js `components/sections/variants.json`, Astro `src/components/sections/variants.json`): `"ctastyle4": "cta/card"`, lower-case
+`data/templates/variants.json`, the JS starters `…/sections/variants.json` next to their section components): `"ctastyle4": "cta/card"`, lower-case
 layout names; `default` = the type's own template. Hugo: `layouts/partials/sections/variants/<type>/<variant>.html`;
-Next.js and Astro: `components/sections/variants/` (Astro: under `src/`) registered in `BY_VARIANT`. Each has its
-contract (Next.js and Astro under the key `<type>/<variant>`).
+The JS starters: `…/sections/variants/` registered in `BY_VARIANT`. Each has its contract (the JS starters under the
+key `<type>/<variant>`).
 
 | Type | Variants (besides the type's own template) |
 |---|---|
@@ -97,7 +97,7 @@ The layout name stays a class (`layout-FeaturesStyle20`) for styling only.
 
 ### The contract
 
-Every section template has one, under the same key (Hugo: its partial path; Next.js and Astro: the type, the layout
+Every section template has one, under the same key (Hugo: its partial path; the JS starters: the type, the layout
 name or `generic`):
 
 ```json
@@ -114,7 +114,7 @@ name or `generic`):
 | `items` | The item fields it shows. `a|b`: shows `a`, or `b` when `a` is empty (a quote: the description, else the details) |
 | `requiresAny` | Leave the whole section out when none of these has content (`["items"]` for a list; `["items", "facts"]` when the figures may come from either) |
 
-The build stops (Next.js, Astro) or warns (Hugo) for a template without a contract. A contract must be **true**: list only
+The build stops (the JS starters) or warns (Hugo) for a template without a contract. A contract must be **true**: list only
 what the template really shows. `check:content` finds a field that is listed but not shown.
 
 ### What each section type carries
@@ -156,7 +156,7 @@ design made for 3 items must work with 1 and with 9.
 
 ## 4. Page layouts
 
-A page is drawn by its route template (Hugo `routes/page.html`, Next.js `PageRoute.tsx`, Astro `PageRoute.astro`). Its **page-layout
+A page is drawn by its route template (Hugo `routes/page.html`, the JS starters `PageRoute` / `page-route.ts`). Its **page-layout
 contract** (by the page's `templateLayoutName`; `default` for one not listed) is data:
 
 ```json
@@ -251,8 +251,9 @@ Website settings that are content (name, contact details, menu, forms, languages
 ## 9. Checks
 
 ```bash
-npm run build                # Hugo: hugo --minify; Next.js: next build; Astro: astro build
-npm run check                # every address built, no broken links (Next.js, Astro: no secrets in out/, dist/)
+npm run build                # Hugo: hugo --minify; Next.js: next build; Astro: astro build; Nuxt: nuxt generate;
+                             # SvelteKit: vite build; Angular: ng build
+npm run check                # every address built, no broken links (the JS starters: no secrets in out/, dist/)
 npm run check:content        # nothing the owner wrote is missing; empty list sections left out
 npm run contract -- <name>   # before designing: Sketchfront's design, where it is used, this starter's template
 ```
