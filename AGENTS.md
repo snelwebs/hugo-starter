@@ -77,40 +77,44 @@ package. Read `docs/TEMPLATE_GUIDE.md` before you start; it is the rulebook. `RE
 
 ## Sketchfront template design workflow
 
-See [complete business template review](docs/TEMPLATE_GUIDE.md#11-designing-and-reviewing-a-complete-business-template).
+The rules above and [the template guide](docs/TEMPLATE_GUIDE.md) govern this starter; its
+[complete business template review](docs/TEMPLATE_GUIDE.md#11-designing-and-reviewing-a-complete-business-template)
+(section 11) is the checklist for a whole design. The [Sketchfront template guidelines](https://sketchfront.sketchfront.website/developers/template_guidelines)
+are the public copy of the same rules; when that site is unavailable, the local guide is enough. The steps work
+for any AI assistant.
 
-Use [the local template guide](docs/TEMPLATE_GUIDE.md) for this starter’s registry, contract paths,
-and build commands. The steps below apply to any AI assistant and require no agent-specific integration.
-
-1. **Find the source of truth.** Read this repo's instructions and use the
-   [Sketchfront template guidelines](https://sketchfront.sketchfront.website/developers/template_guidelines)
-   as the public reference. If the site is unavailable, continue with the local guide and repository checks.
-   Inspect the supplied preview and representative content. Trace each affected route and layout through its
-   existing selector, registry, and contract before editing.
-2. **Design the requested layouts.** For a full template, plan section composition, page layout, collection
-   and category listings, and entry details. A palette or typography change alone is a theme adjustment.
-   Reuse existing renderers and helpers where they fit. Use the website's theme tokens, copy, and imagery.
-   Preserve content order and translated links, leave empty elements out, and render rich text through
-   the repo's established safe rendering path.
-3. **Keep the CMS boundary.** A template redesign is renderer work. Keep the CMS schema, API payloads,
-   content keys, snapshots, and owner content intact. Existing layout identifiers, fallback selection,
-   contract fields, visibility rules, and entry links must continue to work. A new renderer contract should
-   describe the fields its template really renders. Reuse the repo's fallback for fields outside that contract
-   and verify that supplied content remains visible. If a distinct layout needs a new CMS-facing identifier
-   or catalog registration, treat that as a separate platform change and follow the repo's registration process.
-   **Collection entry pages default to one full-width column within the site’s content area.** Stack
-   the heading, media, fields, body, and actions vertically. Use a split layout or sidebar only when
-   explicitly requested. Preserve the collection or category back link. This default applies to
-   separately routed entry pages. Follow the existing contract for collection listings and
-   entries rendered inline.
-   For a complete business design, keep the starter reusable and put the design in versioned, selectable
-   source where supported. Preview before switching or copying source. Treat CMS colors as design inputs,
-   check the template’s light and dark styling, and respect reduced motion for any animations.
-4. **Verify rendered content.** Run the checks listed in this file. Cover populated and sparse content,
-   photos present and absent, and empty lists and categories. Check navigation, category selection and
-   entry/back links, form rendering where present, and language prefixes when a multilingual fixture is
-   available. Preview at 360 px and desktop in light and dark, including keyboard focus and horizontal
-   overflow. For shared spacing changes, audit every route and inspect the transitions from banner to
-   content, between sections, and into the footer. For theme or navigation work, test actual links and
-   the appearance switcher where present, including persistence and reset. Report the package/version,
-   sites and routes tested, content-check notes, and any checks you could not run.
+1. **Find the source of truth.** Read the content you design for in `snapshot/` (Workflow, step 1) and Sketchfront's
+   own design with `npm run contract -- <LayoutName>`. Before editing, trace each affected section through its
+   selection, the partial it resolves to (`layouts/partials/sections/<type>/<LayoutName>.html`, then a variant in
+   `sections/variants/<type>/` through `data/templates/variants.json`, then `<type>.html`), and its contract in
+   `data/templates/*.json`; pages and collections through their contracts (guide, sections 4 and 5).
+2. **Design the requested layouts.** A full template covers section designs, page layouts, collection lists with
+   their categories, and entry pages. A palette or font change alone is a theme adjustment: `[params.design]` in
+   `hugo.toml` overrides only the values it names; the rest come from the CMS. Use the parts and helpers in "Always"
+   and the CSS variables (guide, section 7); show the owner's HTML only through `parts/rich.html`. Keep the
+   content's order and the language prefix of links, leave empty fields out, and add no business text. Keep
+   decorative SVGs out of the accessibility tree (`aria-hidden="true"`) and respect `prefers-reduced-motion`.
+3. **Keep the CMS boundary.** Work in the starter or a package, never in `snapshot/` or with the content key. Use
+   the website's existing layout names, variants and section types: a new layout name the CMS offers is
+   Sketchfront's to add, not this starter's. A contract lists exactly what its component shows; check that
+   `parts/extras.html` shows the rest. A page override keeps the page's links, order and contract markers.
+   **Collection entry pages default to one full-width column within the site's content area**
+   (`layouts/partials/routes/entry.html`). Stack the heading, media, fields, body and actions, keep the collection
+   or category back link, and use a split layout or sidebar only when asked. Entries a collection shows in place
+   (`opens: inline`: FAQ, testimonials) stay in their list. A whole design for a business type goes into a versioned
+   Hugo theme in `themes/<name>/`, selected with `theme` in `hugo.toml` or `--theme` (docs/TEMPLATE_PACKAGES.md). It
+   chooses its section partials through `design/section-template.html` and gives them contracts in
+   `data/templates/<name>.json`. A component the package leaves out falls back to the starter's, and the starter's
+   default must keep working when nothing is selected.
+4. **Verify rendered content.** Run the build and checks in Workflow, step 4 (`HUGO_PARAMS_CMS_SNAPSHOT` and
+   `--snapshot` for another website) and `npm run check:template`, on at least two websites: one with every field
+   filled, one sparse, one with collections and categories, and one with two languages when you have it. For a
+   package, build the default and the package from the same snapshot, each with its own port or output folder
+   (`hugo server --theme <name> --port <port> --renderToMemory --noBuildLock`, or
+   `hugo --theme <name> -d <own folder>` for a static build), and confirm the package is the one shown. Look at 360
+   px and desktop in light and dark: keyboard focus, sideways scrolling, empty categories, entries with and without
+   photos, forms, the menu and the mobile menu. For a shared spacing change, check every route and the transitions
+   from banner to content, between sections, and into the footer. For theme or navigation work, follow real links
+   and use the appearance control (a package's `design/nav-end.html`): Site default, Light and Dark, remembered by
+   the browser and reset. Report as in "Done means", plus the package and its version, the routes and widths you
+   checked, and any check you could not run, with browser observations kept apart from the automated checks.
