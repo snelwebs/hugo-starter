@@ -1,0 +1,119 @@
+{
+  "$comment": "Contracts of the Yoga Studio package's section templates (the starter's docs/TEMPLATE_GUIDE.md): the fields each shows. What a template does not show is rendered below it by the starter's parts/extras.html; requiresAny leaves a list section without content out.",
+  "sections": {
+    "yoga-studio/sections/headers.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "links",
+        "facts"
+      ],
+      "items": [],
+      "requiresAny": []
+    },
+    "yoga-studio/sections/features_or_services.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "items",
+        "links",
+        "facts"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "links",
+        "facts"
+      ],
+      "requiresAny": []
+    },
+    "yoga-studio/sections/how_does_works.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "links",
+        "image",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image",
+        "links"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "yoga-studio/sections/testimonials_or_reviews.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items",
+        "image"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    },
+    "yoga-studio/sections/logo_clouds_stats.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "facts",
+        "items",
+        "image"
+      ],
+      "items": [
+        "title",
+        "image",
+        "subtitle|description"
+      ],
+      "requiresAny": [
+        "items",
+        "facts"
+      ]
+    },
+    "yoga-studio/sections/teams.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "items",
+        "links",
+        "image"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description|details",
+        "image",
+        "facts",
+        "links"
+      ],
+      "requiresAny": [
+        "items"
+      ]
+    }
+  }
+}

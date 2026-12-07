@@ -1,0 +1,2 @@
+{{- $partials := dict "headers" "home-services/hero.html" "features_or_services" "home-services/services.html" -}}
+{{- return (index $partials (.section.subsectionType | default "") | default "") -}}

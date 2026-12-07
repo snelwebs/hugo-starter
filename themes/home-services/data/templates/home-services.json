@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "home-services/hero.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "facts",
+        "links"
+      ],
+      "items": [],
+      "requiresAny": []
+    },
+    "home-services/services.html": {
+      "section": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "facts",
+        "links",
+        "items"
+      ],
+      "items": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "facts",
+        "links"
+      ],
+      "requiresAny": [
+        "title",
+        "subtitle",
+        "description",
+        "details",
+        "image",
+        "facts",
+        "links",
+        "items"
+      ]
+    }
+  }
+}

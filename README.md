@@ -51,8 +51,12 @@ Requirements: Hugo **0.126 or later** (content adapters; extended not needed), a
 | `[params.cms] site` | The website's Sketchfront address or custom domain, e.g. `mysite.sketchfront.website`. Used by `npm run fetch` and by the forms |
 | `[params.cms] api` | The Websites API, default `https://websites.sketchfront.io/api/websites/v1` |
 | `[params.cms] snapshot` | The snapshot folder, default `snapshot`. It must be **inside** the project: Hugo reads no files outside it |
+| `theme` | The template package to use, e.g. `"healthcare-wellness"` or `"home-services-cleaning"`. `theme = []` uses the starter's own templates. See [Templates](#templates) |
+| `[params.design]` | The local look (colours, fonts, light or dark) for **every** template: the starter and every package. See [The `params.design` settings](#the-paramsdesign-settings) |
+| `[params.homeServices.theme]` | Older colour overrides for the **Home Services** packages; still work, applied after `[params.design]`. Prefer `[params.design]` |
 
-Settings can also come from the environment, e.g. `HUGO_PARAMS_CMS_SITE=mysite.sketchfront.website hugo`.
+Settings can also come from the environment, e.g. `HUGO_PARAMS_CMS_SITE=mysite.sketchfront.website hugo` or
+`HUGO_PARAMS_DESIGN_COLORSTYLE=dark hugo server`.
 
 ## How it works
 
@@ -168,13 +172,250 @@ Vercel hook URL as a password: anyone with it can start builds (Sketchfront stor
 full). A statichost.eu hook is only the site's name: anyone who knows it can start builds unless "Enforce
 authentication" is on there, with its API token saved with the hook (stored encrypted, sent only to statichost.eu).
 
-## Templates: contracts and checks
+## Templates
 
-Every section template has a **contract** (`data/templates/starter.json`): the fields it shows. What a template does
-not show is rendered below it (`parts/extras.html`), so nothing the owner wrote goes missing; a list section without
-items (testimonials, FAQ, team…) is left out. `npm run check:content` compares every built page with the snapshot and
-fails when content is missing. Design rules, the contract format, page and collection layouts, packages and a
-checklist: **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**. Instructions for AI agents: [AGENTS.md](AGENTS.md).
+A template only decides **how** content looks. **What** is shown always comes from the snapshot. The full rulebook
+is **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**, and instructions for AI agents are in [AGENTS.md](AGENTS.md).
+This section summarises how templates work, how to make one, the rules, the checks and the `params.design` settings.
+
+### How a template is chosen
+
+Each section in the snapshot has a type (`subsectionType`, e.g. `headers`) and a Sketchfront design name (`layoutName`,
+e.g. `HeaderStyle4`). `layouts/partials/sections/choose.html` picks the first template that exists, in this order:
+
+| # | Template | Where | Used for |
+|---|---|---|---|
+| 1 | A design of its own | `layouts/partials/sections/<type>/<LayoutName>.html` | One Sketchfront design |
+| 2 | The package's choice | the selected theme's `partials/design/section-template.html` returns a partial path, or `""` | A whole template package |
+| 3 | A design variant | `layouts/partials/sections/variants/<type>/<variant>.html`, mapped in `data/templates/variants.json` | A family of similar designs |
+| 4 | The type's template | `layouts/partials/sections/<type>.html` | Every section of that type |
+| 5 | The generic template | `layouts/partials/sections/generic.html` | Anything else |
+
+Then `sections/render.html` draws the section:
+
+```
+section ──▶ choose.html ──▶ template + contract (data/templates/*.json)
+                                 │
+              contract.requiresAny has no content? ──yes──▶ section left out (<template data-hidden-section>)
+                                 │ no
+                                 ▼
+      <section class="section section-<type> layout-<LayoutName>" data-template="<partial>">
+        the template                 (the fields its contract lists)
+        parts/extras.html            (every other field with content, so nothing goes missing)
+      </section>
+```
+
+A template package is a Hugo theme in `themes/<name>/`. It plugs into the starter through optional hook partials.
+The starter calls each hook only if it exists:
+
+| Hook (in the theme's `layouts/partials/design/`) | Called from | Does |
+|---|---|---|
+| `section-template.html` | `sections/choose.html` | Returns the package partial for a section, or `""` to let the starter decide |
+| `head.html` | `_default/baseof.html`, after `main.css` and the shared design styles | Adds the package's stylesheet and refines the resolved look (it receives the settings with `.design`) |
+| `theme-settings.html` | `_default/baseof.html`, after `[params.design]` is applied | Changes the resolved settings (e.g. the older Home Services colour overrides) |
+| `nav-end.html` | `partials/nav.html` | Adds controls at the end of the menu (e.g. an appearance switch) |
+| `collection-template.html` | `routes/collection.html` | Returns the package partial for a collection family's list, or `""` |
+
+Pages, entries, navigation, footer, forms, routes and languages stay with the starter unless a hook replaces them.
+
+### Included template packages
+
+| `theme =` | Package | Default look (`themePack`, `colorStyle`, `colorScheme`) | Guide |
+|---|---|---|---|
+| `[]` | The starter's own templates | the website's (`site`) | [docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md) |
+| `"healthcare-wellness"` | Healthcare and Wellness: its own header, services, steps, testimonials and call to action | `calm`, `soft`, `sage` | [themes/healthcare-wellness/README.md](themes/healthcare-wellness/README.md) |
+| `"home-services-cleaning"`, `"home-services-plumbing"`, `"home-services-electrical"` | Home Services: hero, services and collection lists, built on the shared `home-services` theme | the website's (`site`) | [docs/TEMPLATE_PACKAGES.md](docs/TEMPLATE_PACKAGES.md) |
+| `"yoga-studio"` | Yoga Studio: arched-photo hero, alternating service rows, ruled practice steps, featured quote, figures, portrait cards, editorial blog and services index, Light/Dark control | the website's (`site`) | [themes/yoga-studio/README.md](themes/yoga-studio/README.md) |
+
+Every package takes the same `[params.design]` settings (below); the column shows the look each uses when they are left out.
+
+To compare packages without changing `hugo.toml`, run
+`hugo server --theme home-services-plumbing --port 1315 --renderToMemory --noBuildLock`.
+
+### The `params.design` settings
+
+`[params.design]` in `hugo.toml` sets the **look** of the site: brand colours, fonts, corner radius, and a light or
+dark page. It works the same with **every** template: the starter's own (`theme = []`) and every package. So you can
+switch `theme` and keep your look. Content, contact details, menu, SEO, forms and routes always come from the API.
+The API's own `themePack` and `colorStyle` settings do not choose the look here; this local block does.
+
+**How it works.** Before any template is drawn, `layouts/partials/parts/design.html` takes the website's settings
+from the snapshot and applies `[params.design]` on top. Every template, and the starter's CSS variables
+(`head/theme.html`), then use the result. One place decides colours and fonts, so `--primary` is written once.
+
+```
+website settings (API)  ──▶ parts/design.html ──▶ package theme-settings hook ──▶ head/theme.html (--primary, --font-body…)
+                              ▲                                                   head/design.html (--bg, --surface, --radius)
+   [params.design] in hugo.toml, else the package's defaults, else "site"         package design/head.html (refinements)
+   names from data/design/*.json
+```
+
+**The keys.** Every key is optional.
+
+| Key | Allowed values | Default | What it sets |
+|---|---|---|---|
+| `themePack` | `site`, `calm` | the package's, else `site` | Body and heading fonts (`--font-body`, `--font-heading`), size scale 1, `--radius`. `site` = the website's fonts |
+| `colorStyle` | `site`, `light`, `dark`, `soft` | the package's, else `site` | Light or dark page (`data-background`, `--bg`, `--surface`, `--text`, `--border`). **It replaces the website's own light/dark setting.** `site` = the website's |
+| `colorScheme` | `site`, `sage` | the package's, else `site` | `--primary`, `--secondary`, `--accent`, `--neutral`. `site` = the website's colours |
+| `primary`, `secondary`, `accent`, `neutralGray`, `success`, `warning`, `error` | a hex colour: `#2b51ab` or `#25a` | none | One colour, on top of the scheme. The other colours stay |
+| `bodyFont`, `headingFont` | a CSS font list: `"'Inter', sans-serif"` | none | One font, on top of the pack. Load web fonts yourself, e.g. in a package's `head.html` |
+| `useApiColors`, `useApiFonts` | `true` / `false` | `false` | Older names: `true` is the same as `colorScheme = "site"` / `themePack = "site"` |
+
+Order for each of `themePack`, `colorStyle`, `colorScheme`: the value in `hugo.toml` → the selected package's
+default (`data/design/<package>.json`, `defaults`) → `site`. Single colours and fonts apply last. The website's
+success, warning and error colours are kept unless you set them.
+
+**The values behind the names** (`data/design/starter.json`):
+
+| Name | Values |
+|---|---|
+| `colorStyle = "light"` | A light page (the starter's white background) |
+| `colorStyle = "dark"` | A dark page (`data-background="dark"`; the starter's dark colours) |
+| `colorStyle = "soft"` | A light page with a warm background: `--bg: #fcfbf7`, surface and border tinted with the primary colour |
+| `colorScheme = "sage"` | `primary #235749`, `secondary #864d39`, `accent #e7bc9e`, `neutralGray #708478` |
+| `themePack = "calm"` | body `system-ui, -apple-system, …, sans-serif`, headings `Georgia, 'Times New Roman', serif`, radius `1.5rem` |
+
+A package may refine a style. Healthcare and Wellness, for example, uses its own deep green for `dark` and pure
+white for `light`.
+
+**Checks.** An unknown name or a colour that is not hex stops the build, and the message lists what is allowed:
+
+```
+ERROR Design: unknown colorStyle "blue" in [params.design] (available: site, dark, light, soft)
+ERROR Design: primary in [params.design] must be a three- or six-digit hex colour, not "blue"
+```
+
+There is no switch for visitors: the look is fixed when the site is built. The Home Services packages also have a
+visitor control for light and dark, which starts from the resolved `colorStyle`.
+
+**Sample setups:**
+
+```toml
+# 1. Leave everything out: each package's own look (Healthcare: calm/soft/sage; others: the website's)
+[params.design]
+
+# 2. The same look whatever the package (theme = [], "healthcare-wellness", "home-services-cleaning"…)
+[params.design]
+  themePack = "calm"
+  colorStyle = "soft"
+  colorScheme = "sage"
+
+# 3. The website's colours and fonts, but always a dark page
+[params.design]
+  themePack = "site"
+  colorScheme = "site"
+  colorStyle = "dark"
+
+# 4. A scheme with one brand colour changed and your own heading font
+[params.design]
+  colorScheme = "sage"
+  primary = "#2b51ab"
+  headingFont = "Georgia, serif"
+```
+
+For a one-off preview, use the environment: `HUGO_PARAMS_DESIGN_COLORSTYLE=dark hugo server`, or
+`HUGO_PARAMS_DESIGN_COLORSCHEME=site hugo server --theme healthcare-wellness`.
+
+**Adding a name.** Add it to `data/design/starter.json` to make it available to every template:
+
+```json
+"schemes": { "ocean": { "primary": "#0b5c8a", "secondary": "#e07a3f", "accent": "#7fd1d8", "neutralGray": "#6b7c86" } },
+"packs":   { "modern": { "bodyFont": "system-ui, sans-serif", "headingFont": "system-ui, sans-serif", "radius": "0.5rem" } },
+"styles":  { "paper": { "background": "light", "tokens": { "bg": "#faf7f0", "surface": "#f2ede2" } } }
+```
+
+Packs may also give `fontWebUrl` / `headingFontWebUrl` (a Google Fonts CSS address) and `sizeScale`. A style's
+`tokens` become CSS variables (`bg` → `--bg`) on light pages. A package can add names of its own, and set its
+defaults, in `themes/<name>/data/design/<name>.json`:
+
+```json
+{ "defaults": { "themePack": "calm", "colorStyle": "soft", "colorScheme": "sage" } }
+```
+
+Run `npm run check:template` afterwards.
+
+### How to create a template
+
+**A. One Sketchfront design** (e.g. a new look for `FeaturesStyle20`):
+
+1. Look it up: `npm run contract -- FeaturesStyle20` shows what the design needs and shows, where the snapshot uses it, and which template draws it now.
+2. Read the content: `snapshot/<lang>/page/sections/<id>.json` (every field of the section and its items).
+3. Add `layouts/partials/sections/features_or_services/FeaturesStyle20.html`. Its context is `.section` and `.site`.
+   Use the helpers: `parts/heading.html`, `parts/text.html`, `parts/rich.html`, `parts/image.html`,
+   `parts/items.html`, `parts/buttons.html`, `parts/texts.html`, `parts/rows.html`, `parts/has.html`.
+4. Add its contract to `data/templates/starter.json`, under `sections`, keyed by its partial path:
+
+   ```json
+   "sections/features_or_services/FeaturesStyle20.html": {
+     "section": ["title", "subtitle", "description", "items", "links"],
+     "items": ["title", "description|details", "image"],
+     "requiresAny": []
+   }
+   ```
+
+**B. A variant for a family of designs.** Add `layouts/partials/sections/variants/<type>/<variant>.html` and its
+contract (key `sections/variants/<type>/<variant>.html`). Then point designs to it in `data/templates/variants.json`
+(lower-case layout name → `"<type>/<variant>"`).
+
+**C. A template package** (a whole look for a business type):
+
+```
+themes/<name>/
+  theme.toml                                    name, description, version, min_version
+  data/templates/<name>.json                    the contracts of the package's templates
+  layouts/partials/design/section-template.html returns "<name>/sections/<type>.html" or ""
+  data/design/<name>.json                       optional: default look and extra names for [params.design]
+  layouts/partials/design/head.html             stylesheet; refinements of the resolved look (.design, .colorScheme)
+  layouts/partials/<name>/sections/<type>.html  the section templates
+  assets/css/<name>.css                         the styles (using the CSS variables)
+```
+
+Select it with `theme = "<name>"`. Any section type the package does not handle falls back to the starter.
+Do not read colours or fonts from your own settings block: the
+starter has already resolved `[params.design]`, and the package uses the CSS variables (`--primary`, `--bg`…), the
+settings' `.design` (style, scheme, pack) and `.colorScheme.baseBackground`. Options that are not about the look may
+use their own `site.Params.<name>` block; fail the build with `errorf` on unknown values and document them. To start from an existing package, copy its folder under a new name and select that name.
+
+### Rules
+
+1. **Every word comes from the content.** No business text in templates: no slogans, labels, names or numbers.
+   A template adds only layout, neutral decoration and a few interface words.
+2. **Nothing goes missing.** The contract lists exactly what the template shows. `parts/extras.html` shows everything
+   else. Never hide a field with CSS.
+3. **Keep the order** of sections, items, buttons and text lists. Read buttons and text lists through `parts/rows.html`.
+4. **Empty is left out.** Empty fields render nothing. A list section without items is left out (`requiresAny`).
+5. **Use the CSS variables** (`--primary`, `--bg`, `--text`, `--font-heading`…), never fixed brand colours. Make sure
+   light and dark both work.
+6. **Structure:** one `h1` per page (the header section or banner), `h2` for sections, `h3` for items.
+7. **Accessibility:** works at 360 px without sideways scrolling, visible focus, WCAG AA contrast, `alt=""` on
+   decorative photos and `aria-hidden` on decorative shapes, and respect for reduced motion.
+8. **Handle every count:** 1, 2, 3, 4, 6 and 9 items, long and short texts, with and without photos.
+9. **Keep the CMS boundary:** never edit `snapshot/`, API settings or routes to make a template look right. Keep the
+   content key out of committed files.
+
+### Checks
+
+```bash
+npm run build            # hugo --minify → public/  (warns: "No contract for …" when a template has none)
+npm run check            # every address built, no broken internal links
+npm run check:content    # every field the owner wrote is in the built pages; empty list sections left out
+npm run check:template   # packages and [params.design]: Healthcare selected, API headings, sparse content and
+                         # fallback, soft/light/dark, "site" values, the same settings on theme = [] and Home
+                         # Services, single colours, older overrides, invalid names and colours
+npm run contract -- <LayoutName>   # before designing: Sketchfront's own design and where it is used
+```
+
+To check another package or another website without changing `hugo.toml`:
+
+```bash
+hugo --theme home-services-cleaning --noBuildLock -d /tmp/hs
+npm run check -- --public /tmp/hs
+npm run check:content -- --out /tmp/hs
+HUGO_PARAMS_CMS_SNAPSHOT=snapshot-other hugo -d /tmp/other && npm run check:content -- --snapshot snapshot-other --out /tmp/other
+```
+
+`check:content` prints `note:` lines for photos a design does not show; they are not failures, but give each one a reason.
+Before calling a template done, also look at it with `hugo server` at 360 px and desktop width, in light and dark, and with the keyboard.
 
 ## Where it runs
 
@@ -190,13 +431,3 @@ Tested end to end with automatic builds: statichost.eu, Vercel (framework preset
 - Google Fonts are loaded from Google. Self-host them if your privacy policy requires it.
 - The site is as fresh as its last build: with automatic builds a minute or two after a save; otherwise fetch or
   download again after changes. Forms depend on the Sketchfront website.
-
-## Local template packages
-
-The included **Healthcare and Wellness** package is selected with `theme = "healthcare-wellness"`
-in `hugo.toml`. Its `calm` theme pack, `sage` scheme, and `soft` / `light` / `dark` color styles are
-configured under `[params.design]`. API content and operational settings remain the source of truth;
-package selection is local. Set `theme = []` to use the original starter presentation.
-
-See [the package guide](themes/healthcare-wellness/README.md) for options, content behavior,
-installation, fallback rules, and validation. Run `npm run check:template` to check the package integration.

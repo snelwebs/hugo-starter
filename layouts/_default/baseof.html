@@ -2,7 +2,10 @@
 {{- $site := partialCached "parts/site.html" (.Params.lang | default "") (.Params.lang | default "") -}}
 {{- if .IsHome -}}{{- $route = index $site.routes "/" -}}{{- end -}}
 {{- $data := (partial "parts/read.html" $route.file).data | default dict -}}
-{{- $s := $site.settings -}}
+{{- $s := partial "parts/design.html" $site.settings -}}{{- /* [params.design]: the local look, for every template */ -}}
+{{- if templates.Exists "partials/design/theme-settings.html" -}}
+  {{- $s = partial "design/theme-settings.html" $s -}}
+{{- end -}}
 <!DOCTYPE html>
 <html lang="{{ $site.lang }}" data-background="{{ $s.colorScheme.baseBackground | default "light" }}">
 <head>
@@ -18,6 +21,7 @@
   {{- partial "head/theme.html" $s }}
   {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- partial "head/design.html" $s }}
   {{- if templates.Exists "partials/design/head.html" }}{{ partial "design/head.html" $s }}{{ end }}
 </head>
 <body>

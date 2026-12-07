@@ -1,0 +1,17 @@
+:root { --radius: .45rem; --hs-hero-bg: linear-gradient(110deg, var(--bg) 22%, var(--hs-secondary-wash)); }
+.hs-plumbing .hs-hero-media { border-radius: var(--radius); }
+.hs-plumbing .hs-hero-media:not(.has-image) {
+  background: repeating-linear-gradient(0deg, transparent 0 23px, var(--border) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, var(--border) 23px 24px), var(--hs-primary-wash);
+}
+.hs-plumbing .hs-hero-media:not(.has-image)::before {
+  inset: 17% 15% 23% 23%; border: clamp(1rem, 4vw, 3rem) solid var(--primary); border-top: 0; border-left: 0;
+  border-radius: 0 0 52% 0;
+}
+.hs-plumbing .hs-hero-media:not(.has-image)::after {
+  width: 18%; height: 8%; inset: 16% 10% auto auto; border-radius: var(--radius); background: var(--accent);
+}
+.hs-entries { gap: 0; border-top: 1px solid var(--border); }
+.hs-entry-link { border-width: 0 0 1px; border-radius: 0; background: var(--bg); }
+@media (min-width: 54rem) {
+  .hs-services-split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; }
+}

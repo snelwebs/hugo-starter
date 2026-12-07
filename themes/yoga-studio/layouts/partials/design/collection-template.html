@@ -1,0 +1,3 @@
+{{- /* The editorial index for collections whose entries open on their own page: blog, services, and a collection
+  without a design family. Others keep the starter's design. */ -}}
+{{- return (cond (in (slice "blog" "services" "") .) "yoga-studio/editorial.html" "") -}}

@@ -1,0 +1,7 @@
+{{- /* Yoga Studio: a design for each of these section types (every layout of the type; the project's own
+  sections/<type>/<LayoutName>.html still wins). Other types stay with the starter. */ -}}
+{{- $type := .section.subsectionType | default "generic" -}}
+{{- $candidate := printf "yoga-studio/sections/%s.html" $type -}}
+{{- $template := "" -}}
+{{- if templates.Exists (printf "partials/%s" $candidate) -}}{{- $template = $candidate -}}{{- end -}}
+{{- return $template -}}

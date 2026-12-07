@@ -1,9 +1,25 @@
-{{- /* Entries as questions and answers. */ -}}
+{{- /* Entries as questions and answers. The separate entry address remains available for existing links. */ -}}
 <div class="accordion">
   {{- range .entries -}}
-    <details>
-      <summary>{{ partial "parts/text.html" .title }}</summary>
-      {{- with partial "parts/text.html" .fullDesc }}{{ partial "parts/rich.html" . }}{{ else }}{{ partial "parts/rich.html" .shortDesc }}{{ end -}}
+    {{- $entry := . -}}
+    {{- $address := index $.site.byId (printf "%s-%v" $.kind $entry.id) -}}
+    {{- $route := index $.site.routes $address | default dict -}}
+    {{- $detail := (partial "parts/read.html" $route.file).data | default dict -}}
+    {{- $body := "" -}}
+    {{- range slice $detail.fullDesc $entry.fullDesc $detail.shortDesc $entry.shortDesc -}}
+      {{- if not $body -}}{{- $body = partial "parts/text.html" . -}}{{- end -}}
+    {{- end -}}
+    <details data-faq-entry="{{ $entry.id }}">
+      <summary>{{ partial "parts/text.html" ($entry.title | default $detail.title) }}</summary>
+      {{- with partial "parts/text.html" ($detail.subTitle | default $entry.subTitle) }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+      {{- $image := partial "parts/image.html" $detail | default (partial "parts/image.html" $entry) -}}
+      {{- with $image }}<img class="section-image" src="{{ . }}" alt="" loading="lazy">{{ end -}}
+      {{- partial "parts/rich.html" $body -}}
+      {{- with $detail.customFields | default $entry.customFields -}}
+        <dl class="facts">{{ range . }}{{ if ne (printf "%v" (.value | default "")) "" }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}{{ end }}</dl>
+      {{- end -}}
+      {{- partial "parts/texts.html" ($detail.textGroups | default $entry.textGroups) -}}
+      {{- partial "parts/buttons.html" (dict "groups" ($detail.linkGroups | default $entry.linkGroups) "site" $.site) -}}
     </details>
   {{- end -}}
 </div>

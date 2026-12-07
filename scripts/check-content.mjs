@@ -131,7 +131,15 @@ for (const [lang, list] of Object.entries(routes)) {
       if (route.entries) {
         for (const entry of (await dataOf(route.entries, {})).results ?? []) {
           expect('page entries', 'entry title', entry.title);
-          expectLink('page entries', 'entry', byId[`page-entry-${entry.id}`], entry.title);
+          if (main.includes('data-entries="inline"')) {
+            const answer = [...main.matchAll(/<details\b[^>]*data-faq-entry="([^"]*)"[^>]*>([\s\S]*?)<\/details>/g)]
+              .find(([, id]) => id === String(entry.id));
+            if (!answer) problems.push(`${address} page entries: no inline answer for ${entry.id}`);
+            else {
+              const detail = await dataOf(list[byId[`page-entry-${entry.id}`]]?.file, {});
+              expect('page entries', 'inline answer', [detail.fullDesc, entry.fullDesc, detail.shortDesc, entry.shortDesc].find(textOf), norm(answer[2]));
+            }
+          } else expectLink('page entries', 'entry', byId[`page-entry-${entry.id}`], entry.title);
         }
       }
       // The page layout's section navigation (data-section-nav): every shown section with a title, linked.

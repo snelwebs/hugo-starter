@@ -19,9 +19,11 @@
 {{- end -}}
 {{- $entries := slice -}}
 {{- with .route.entries }}{{ $entries = (partial "parts/read.html" .).data.results | default slice }}{{ end -}}
+{{- $primary := index (where $sections "subsectionType" "not in" (slice "headers" "cta")) 0 | default dict -}}
+{{- $inlineFaq := and $entries (eq $primary.subsectionType "faq") -}}
 {{- $asCards := eq $contract.entries "cards" -}}
-<template data-page-contract="{{ $layout | default "default" }}" data-entries="{{ $contract.entries }}" data-sub-pages="{{ $contract.subPages }}" data-section-nav="{{ $contract.sectionNav | default "none" }}"></template>
-{{- if and $entries (not $asCards) -}}
+<template data-page-contract="{{ $layout | default "default" }}" data-entries="{{ if $inlineFaq }}inline{{ else }}{{ $contract.entries }}{{ end }}" data-sub-pages="{{ $contract.subPages }}" data-section-nav="{{ $contract.sectionNav | default "none" }}"></template>
+{{- if and $entries (not $asCards) (not $inlineFaq) -}}
   <section class="section entry-nav-section"><div class="container">
     <nav class="entry-nav" aria-label="{{ partial "parts/text.html" $page.title }}"><ul>
       {{- range $entries }}<li><a href="{{ index $site.byId (printf "page-entry-%v" .id) }}">{{ partial "parts/text.html" .title }}</a></li>{{ end -}}
@@ -53,7 +55,11 @@
   {{- partial "sections/render.html" (dict "section" . "site" $site) -}}
 {{- end -}}
 {{- end -}}
-{{- if and $entries $asCards -}}
+{{- if $inlineFaq -}}
+  <section class="section"><div class="container narrow">
+    {{- partial "collections/faq.html" (dict "entries" $entries "site" $site "kind" "page-entry") -}}
+  </div></section>
+{{- else if and $entries $asCards -}}
   <section class="section"><div class="container">
     {{- partial "collections/cards.html" (dict "entries" $entries "site" $site "kind" "page-entry") -}}
   </div></section>

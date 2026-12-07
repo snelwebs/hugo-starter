@@ -1,0 +1,17 @@
+{{- $ink := "#ffffff" -}}
+{{- $hex := strings.TrimPrefix "#" . -}}
+{{- if findRE `(?i)^([0-9a-f]{3}|[0-9a-f]{6})$` $hex -}}
+  {{- if eq (len $hex) 3 -}}
+    {{- $hex = replaceRE `(.)` "${1}${1}" $hex -}}
+  {{- end -}}
+  {{- $channels := slice -}}
+  {{- range findRE `..` $hex -}}
+    {{- $channel := div (float (int (printf "0x%s" .))) 255.0 -}}
+    {{- $linear := div $channel 12.92 -}}
+    {{- if gt $channel 0.04045 -}}{{- $linear = math.Pow (div (add $channel 0.055) 1.055) 2.4 -}}{{- end -}}
+    {{- $channels = $channels | append $linear -}}
+  {{- end -}}
+  {{- $luminance := add (mul (index $channels 0) 0.2126) (mul (index $channels 1) 0.7152) (mul (index $channels 2) 0.0722) -}}
+  {{- if gt $luminance 0.17913 -}}{{- $ink = "#000000" -}}{{- end -}}
+{{- end -}}
+{{- return $ink -}}

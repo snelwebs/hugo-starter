@@ -1,0 +1,58 @@
+{{- /*
+  The local look: [params.design] in hugo.toml, applied over the website's settings (the API) for every template:
+  the starter's own and every package. Takes the settings, returns them with colorScheme, fontTheme and
+  headingFontTheme resolved, plus .design (style, scheme, pack, tokens, radius) for packages and head/design.html.
+
+  Names come from data/design/*.json (the starter's catalog, merged with any package's). Each of themePack,
+  colorStyle and colorScheme is: the value in hugo.toml, else the selected package's default, else "site" (the
+  website's own). Single colours and fonts in hugo.toml override on top. Unknown names and bad colours stop the build.
+  Legacy: useApiColors = true means colorScheme = "site"; useApiFonts = true means themePack = "site".
+*/ -}}
+{{- $s := . -}}
+{{- $p := site.Params.design | default dict -}}
+{{- $styles := dict -}}{{- $schemes := dict -}}{{- $packs := dict -}}{{- $defaults := dict -}}
+{{- range site.Data.design -}}
+  {{- $styles = merge $styles (.styles | default dict) -}}
+  {{- $schemes = merge $schemes (.schemes | default dict) -}}
+  {{- $packs = merge $packs (.packs | default dict) -}}
+  {{- $defaults = merge $defaults (.defaults | default dict) -}}
+{{- end -}}
+
+{{- $chosen := dict -}}
+{{- range $key, $catalog := dict "themePack" $packs "colorStyle" $styles "colorScheme" $schemes -}}
+  {{- $name := index $p (lower $key) | default (index $defaults $key) | default "site" -}}
+  {{- if and (eq $key "colorScheme") $p.useapicolors -}}{{- $name = "site" -}}{{- end -}}
+  {{- if and (eq $key "themePack") $p.useapifonts -}}{{- $name = "site" -}}{{- end -}}
+  {{- if and (ne $name "site") (not (index $catalog $name)) -}}
+    {{- $names := slice "site" -}}{{- range $n, $_ := $catalog -}}{{- $names = $names | append $n -}}{{- end -}}
+    {{- errorf "Design: unknown %s %q in [params.design] (available: %s)" $key $name (delimit $names ", ") -}}
+  {{- end -}}
+  {{- $chosen = merge $chosen (dict $key $name) -}}
+{{- end -}}
+{{- $style := index $styles $chosen.colorStyle | default dict -}}
+{{- $scheme := index $schemes $chosen.colorScheme | default dict -}}
+{{- $pack := index $packs $chosen.themePack | default dict -}}
+
+{{- /* Colours: the website's, then the scheme's, then single colours from hugo.toml; the style sets light or dark. */ -}}
+{{- $colors := merge ($s.colorScheme | default dict) $scheme -}}
+{{- $names := dict "primary" "primary" "secondary" "secondary" "accent" "accent" "neutralgray" "neutralGray" "success" "success" "warning" "warning" "error" "error" -}}
+{{- range $key, $name := $names -}}
+  {{- with index $p $key -}}
+    {{- if not (findRE `(?i)^#([0-9a-f]{3}|[0-9a-f]{6})$` (string .)) -}}{{- errorf "Design: %s in [params.design] must be a three- or six-digit hex colour, not %q" $name . -}}{{- end -}}
+    {{- $colors = merge $colors (dict $name .) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $style.background -}}{{- $colors = merge $colors (dict "baseBackground" .) -}}{{- end -}}
+
+{{- /* Fonts: the website's unless a pack is chosen; then bodyFont / headingFont from hugo.toml on top. */ -}}
+{{- $font := $s.fontTheme | default dict -}}
+{{- $heading := $s.headingFontTheme -}}
+{{- if $pack -}}
+  {{- $font = dict "family" $pack.bodyFont "sizeScale" ($pack.sizeScale | default "1") "fontWebUrl" ($pack.fontWebUrl | default "") -}}
+  {{- $heading = dict "family" ($pack.headingFont | default $pack.bodyFont) "fontWebUrl" ($pack.headingFontWebUrl | default "") -}}
+{{- end -}}
+{{- with $p.bodyfont -}}{{- $font = merge $font (dict "family" . "fontWebUrl" "") -}}{{- end -}}
+{{- with $p.headingfont -}}{{- $heading = dict "family" . "fontWebUrl" "" -}}{{- end -}}
+
+{{- $design := dict "style" $chosen.colorStyle "scheme" $chosen.colorScheme "pack" $chosen.themePack "tokens" ($style.tokens | default dict) "radius" ($pack.radius | default "") -}}
+{{- return merge $s (dict "colorScheme" $colors "fontTheme" $font "headingFontTheme" $heading "design" $design) -}}

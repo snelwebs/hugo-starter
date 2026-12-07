@@ -1,0 +1,20 @@
+{{- /* logo_clouds_stats: the section photo, then the section's own figures (facts: value and label), logos (items
+  with a photo and no title) and figures (items with a title, e.g. "500+", and a label), in the content's order. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- with partial "parts/image.html" $s }}<img class="studio-section-photo" src="{{ . }}" alt="" loading="lazy">{{ end }}
+  <div class="stats">
+    {{- range $row := partial "parts/rows.html" $s.textGroups -}}
+      {{- with partial "parts/text.html" $row.value -}}
+      <div class="stat"><strong>{{ . }}</strong>{{ with partial "parts/text.html" $row.title }}<span>{{ . }}</span>{{ end }}</div>
+      {{- end -}}
+    {{- end -}}
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      {{- $title := partial "parts/text.html" .title -}}{{- $photo := partial "parts/image.html" . -}}
+      {{- $label := partial "parts/text.html" (.subTitle | default .shortDesc) | plainify -}}
+      {{- if and $photo (not $title) -}}<img class="logo" src="{{ $photo }}" alt="" loading="lazy">
+      {{- else -}}<div class="stat"><strong>{{ $title }}</strong>{{ with $label }}<span>{{ . }}</span>{{ end }}</div>{{- end -}}
+    {{- end -}}
+  </div>
+</div>

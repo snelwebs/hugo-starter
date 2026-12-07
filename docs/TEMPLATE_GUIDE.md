@@ -186,6 +186,9 @@ The page marks its contract (`<template data-page-contract …>`), so `check:con
 A new page layout states which of these parts it shows and where; it may change their look and place, not leave one
 out.
 
+A dedicated FAQ page uses expandable questions for its entries when the first content section after
+headers or calls to action is a FAQ. Existing entry routes remain available to incoming links.
+
 ## 5. Collection layouts
 
 A collection is shown by its design **family** (`templateLayoutName` without `StyleN`: `blogStyle3` → `blog`). The
@@ -237,11 +240,17 @@ featured), the text (`fullDesc`, else `shortDesc`), facts and buttons.
 
 ## 8. Template packages (Hugo)
 
+See the [home services package guide](TEMPLATE_PACKAGES.md) for selections, local previews, CMS palette inheritance, partial overrides, and review steps.
+
 A package is a Hugo theme in `themes/<name>/` selected with `theme = "<name>"`. It adds:
 
 - `layouts/partials/design/section-template.html`: returns the package's partial for a section (or "" to leave it to
   the starter);
-- `layouts/partials/design/head.html`: its stylesheet and options;
+- `layouts/partials/design/head.html`: its stylesheet and refinements of the resolved look;
+- optionally `data/design/<name>.json`: its default look (`defaults`) and extra names for the shared `[params.design]`
+  settings (colour schemes, font packs, styles). The starter resolves `[params.design]` for every template
+  (`parts/design.html`), so a package reads the result (CSS variables, the settings' `.design`) instead of its own
+  colour options;
 - `data/templates/<name>.json`: **the contracts of its templates**, in the same format;
 - its own section partials, styles and options.
 
@@ -271,3 +280,53 @@ or buttons), one with collections and categories, one with two languages.
 - [ ] Works with 1, 2, 3, 4, 6 and 9 items, long and short texts, with and without photos.
 - [ ] Light and dark, phone and desktop, keyboard and screen reader.
 - [ ] `npm run build`, `npm run check` and `npm run check:content` pass on several websites.
+
+## 11. Designing and reviewing a complete business template
+
+### Keep the starter reusable
+
+Treat the starter as the foundation a customer can extend. Keep business-specific components, layouts,
+styles, assets, and their contracts in a selectable template where the starter supports packages. Give each
+package an independent source and version. Group variants by business type so a customer can compare two
+designs on the same website, switch or return to the default, and copy a version’s source for deeper
+customization. When package selection is introduced, use the framework’s native distribution mechanism.
+The same design can have separate implementations for different frameworks.
+
+Preview the default and each candidate from the same unmodified snapshot, with separate build outputs or
+local preview URLs. Confirm the selected package is actually active in the preview. Document how dev and
+static previews pick up selection changes, and test changes to both the selection and the selected package
+source wherever watch mode is supported. A design switch preserves CMS schema, content, identifiers, routes,
+localized links, and forms. A package that omits an override falls back to the starter renderer.
+
+### Give the design its own appearance
+
+Use the CMS theme as input. A complete template can choose its own background surfaces, typography scale,
+section composition, SVG decoration, and motion. It should produce a different layout as well as a different
+visual treatment. Apply local palette overrides as a partial layer over CMS settings when the starter supports
+them. Omitted values inherit from the CMS. A visitor’s appearance choice can override light or dark mode and
+should keep the resolved palette. Where a header control is provided, support the site default, Light, and
+Dark, and verify that the browser remembers the choice and can reset it.
+
+Make decorative SVGs inaccessible to assistive technology and keep essential information available without
+animation. Respect reduced motion, keep keyboard focus visible, and check contrast on tinted surfaces,
+photos, active links, and buttons in both modes.
+
+### Check the whole site, including the transitions between sections
+
+- Give each section deliberate top and bottom padding. Use a small set of responsive spacing values across
+  routes. Check banner-to-content, adjacent sections, sidebar frames, calls to action, and footer transitions.
+  Avoid stacking a wrapper’s outer gap on top of a section’s own padding. Check internal spacing separately,
+  particularly between a service introduction, its items, and the next section.
+- Keep CMS navigation in order with real links. Give top-entry links breathing room and adequate tap targets.
+  Verify desktop links, dropdowns, and active states, plus the mobile menu and its appearance control.
+  Check narrow desktop widths where links may wrap and 360 px where menus must remain usable without overflow.
+- Default to one column across the content area for separately routed collection details. Stack heading,
+  media, fields, body and actions, preserve the back link, and use a split layout only when requested.
+  Apply the same approach to standalone page-entry details when the design calls for it. Keep inline
+  FAQ answers and testimonials in their existing list when the snapshot supplies them as inline content.
+- For a site-wide change, check all available routes for overflow and spacing outliers. Inspect representative
+  home, inner, collection, empty category, entry, and form pages visually at desktop and 360 px in light
+  and dark. Verify real link destinations and keyboard interaction as well as appearance.
+- Run the starter’s build, route and content checks on the selected template and on the default when changing
+  shared behavior. Record the site, package and version, routes or counts, widths, and any remaining notes.
+  Separate browser observations from automated route and content checks in the handoff.

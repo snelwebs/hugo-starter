@@ -1,0 +1,34 @@
+{{- $section := .section -}}
+{{- $items := partial "parts/items.html" $section.subMenu -}}
+{{- $intro := false -}}
+{{- range slice "title" "subtitle" "description" "details" "image" "facts" "links" -}}
+  {{- if partial "parts/has.html" (dict "item" $section "field" .) -}}{{- $intro = true -}}{{- end -}}
+{{- end -}}
+<div class="container hs-services{{ if and $items $intro }} hs-services-split{{ end }}">
+  {{ if $intro }}
+    <div class="hs-service-intro">
+      {{ partial "parts/heading.html" (dict "item" $section) }}
+      {{ partial "parts/rich.html" $section.fullDesc }}
+      {{ with partial "parts/image.html" $section }}<img class="section-image" src="{{ . }}" alt="" loading="lazy">{{ end }}
+      {{ partial "parts/texts.html" $section.textGroups }}
+      {{ partial "parts/buttons.html" (dict "groups" $section.linkGroups "site" .site) }}
+    </div>
+  {{ end }}
+  {{ with $items }}
+    <div class="hs-service-items">
+      {{ range . }}
+        <article class="card hs-service">
+          {{ with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+          <div class="card-body">
+            {{ with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end }}
+            {{ with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end }}
+            {{ partial "parts/rich.html" .shortDesc }}
+            {{ partial "parts/rich.html" .fullDesc }}
+            {{ partial "parts/texts.html" .textGroups }}
+            {{ partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") }}
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  {{ end }}
+</div>

@@ -1,31 +1,13 @@
-{{- $design := site.Params.design | default dict -}}
-{{- $catalog := site.Data.healthcare_wellness -}}
-{{- $packName := $design.themepack | default "calm" -}}
-{{- $schemeName := $design.colorscheme | default "sage" -}}
-{{- $style := $design.colorstyle | default "soft" -}}
-{{- $pack := index $catalog.packs $packName -}}
-{{- $scheme := index $catalog.schemes $schemeName -}}
-{{- if not $pack }}{{ errorf "Healthcare and Wellness: unknown themePack %q (available: calm)" $packName }}{{ end -}}
-{{- if not $scheme }}{{ errorf "Healthcare and Wellness: unknown colorScheme %q (available: sage)" $schemeName }}{{ end -}}
-{{- if not (in $catalog.styles $style) }}{{ errorf "Healthcare and Wellness: unknown colorStyle %q (available: soft, light, dark)" $style }}{{ end -}}
+{{- /* Healthcare and Wellness presentation. Colours, fonts and light/dark are resolved by the starter from
+  [params.design] (parts/design.html; this package's defaults: data/design/healthcare-wellness.json).
+  Here only the package's own refinements of the resolved style. */ -}}
+{{- $design := .design | default dict -}}
+{{- $background := .colorScheme.baseBackground | default "light" -}}
 {{- $css := resources.Get "css/healthcare-wellness.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <style>
-:root {
-{{ if not $design.useapicolors }}
-  --primary: {{ $scheme.primary | safeCSS }};
-  --secondary: {{ $scheme.secondary | safeCSS }};
-  --accent: {{ $scheme.accent | safeCSS }};
-  --neutral: {{ $scheme.neutral | safeCSS }};
-{{ end }}
-{{ if not $design.useapifonts }}
-  --font-body: {{ $pack.bodyFont | safeCSS }};
-  --font-heading: {{ $pack.headingFont | safeCSS }};
-  --size-scale: 1;
-{{ end }}
-  --radius: {{ $pack.radius | safeCSS }};
-}
-{{ if eq $style "dark" }}
+:root { --radius: {{ $design.radius | default "1.5rem" | safeCSS }}; }
+{{ if eq $background "dark" }}
 :root, [data-background] {
   --bg: #132d26; --surface: #1e3b32; --text: #f5f5e9;
   --muted: #c4d1c7; --border: #426052; --on-primary: #ffffff;
@@ -34,7 +16,7 @@
 }
 [data-background] a:not(.btn):not(.brand) { color: #d4e8dc;
 }
-{{ else if eq $style "light" }}
+{{ else if eq $design.style "light" }}
 :root, [data-background] { --bg: #ffffff; --surface: color-mix(in srgb, var(--primary) 4%, #fff); color-scheme: light; }
 {{ end }}
 </style>

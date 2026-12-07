@@ -1,0 +1,13 @@
+{{- /* The style's surface tokens and the pack's corner radius ([params.design], parts/design.html). After main.css,
+  before a package's own head, so packages can still refine them. Light-only tokens skip a visitor's dark choice. */ -}}
+{{- $d := .design | default dict -}}
+{{- if or $d.tokens $d.radius -}}
+<style>
+{{- with $d.tokens }}
+:root[data-background="light"]:not([data-appearance="dark"]) { {{ range $k, $v := . }}--{{ $k }}: {{ $v | safeCSS }}; {{ end }}}
+{{- end }}
+{{- with $d.radius }}
+:root { --radius: {{ . | safeCSS }}; }
+{{- end }}
+</style>
+{{- end -}}

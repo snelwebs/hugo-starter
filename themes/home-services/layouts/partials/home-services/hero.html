@@ -1,0 +1,14 @@
+{{- $section := .section -}}
+{{- $variant := partial "home-services/variant.html" . -}}
+{{- $image := partial "parts/image.html" $section -}}
+<div class="container hs-hero hs-{{ $variant }}">
+  <div class="hs-hero-copy">
+    {{ partial "parts/heading.html" (dict "item" $section "level" 1) }}
+    {{ partial "parts/rich.html" $section.fullDesc }}
+    {{ partial "parts/buttons.html" (dict "groups" $section.linkGroups "site" .site) }}
+    {{ partial "parts/texts.html" $section.textGroups }}
+  </div>
+  <div class="hs-hero-media{{ with $image }} has-image{{ end }}" aria-hidden="true">
+    {{ with $image }}<img src="{{ . }}" alt="" fetchpriority="high">{{ end }}
+  </div>
+</div>

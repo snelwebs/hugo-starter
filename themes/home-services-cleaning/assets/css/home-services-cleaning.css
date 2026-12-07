@@ -1,0 +1,15 @@
+:root { --radius: 1.1rem; --hs-hero-bg: linear-gradient(125deg, var(--hs-primary-wash), var(--bg) 62%, var(--hs-accent-wash)); }
+.hs-cleaning .hs-hero-media { border-radius: 48% 48% var(--radius) var(--radius) / 55% 55% var(--radius) var(--radius); }
+.hs-cleaning .hs-hero-media:not(.has-image)::before {
+  width: 66%; aspect-ratio: 1; inset: 16% auto auto 15%; border: 2px solid var(--secondary); border-radius: 50%;
+  box-shadow: 0 0 0 1.2rem color-mix(in srgb, var(--secondary) 16%, transparent), 0 0 0 2.4rem color-mix(in srgb, var(--secondary) 8%, transparent);
+}
+.hs-cleaning .hs-hero-media:not(.has-image)::after {
+  width: 24%; aspect-ratio: 1; inset: 43% auto auto 43%; border-radius: 50%; background: var(--accent);
+}
+.hs-service { background: var(--bg); }
+@media (min-width: 49rem) {
+  .hs-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hs-entry-link:has(img) { grid-template-columns: minmax(0, 1fr) auto; }
+  .hs-entry-link img { grid-column: 1 / -1; }
+}

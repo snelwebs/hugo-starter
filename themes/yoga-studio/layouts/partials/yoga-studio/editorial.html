@@ -1,0 +1,17 @@
+{{- /* The editorial collection index (blog, services): every entry in the collection's order, linking to its page.
+  The first card is wide; each shows its photo, category, subtitle, title and a line. Context: dict entries site kind */ -}}
+<div class="studio-editorial">
+  {{- range .entries -}}
+    {{- $photo := partial "parts/image.html" . }}
+    <a class="studio-editorial-card{{ if $photo }} studio-editorial-photo{{ end }}" href="{{ index $.site.byId (printf "%s-%v" $.kind .id) }}">
+      {{- with $photo }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+      <div class="studio-editorial-copy">
+        {{- with partial "parts/text.html" .catTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+        {{- with partial "parts/text.html" .subTitle }}<p class="studio-editorial-subtitle">{{ . }}</p>{{ end -}}
+        <h2>{{ partial "parts/text.html" .title }}</h2>
+        {{- with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify | truncate 180 }}</p>{{ end -}}
+        <span class="studio-arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+  {{- end -}}
+</div>

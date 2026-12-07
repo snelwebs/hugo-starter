@@ -14,7 +14,10 @@
 {{- $families := dict -}}
 {{- range site.Data.templates -}}{{- $families = merge $families (.collections | default dict) -}}{{- end -}}
 {{- $familyContract := index $families $family | default (index $families "default") | default (dict "template" "cards" "opens" "page") -}}
-{{- $partial := $familyContract.template -}}
+{{- $partial := printf "collections/%s.html" $familyContract.template -}}
+{{- if and (eq $familyContract.opens "page") (templates.Exists "partials/design/collection-template.html") -}}
+  {{- with partial "design/collection-template.html" $family -}}{{- $partial = . -}}{{- end -}}
+{{- end -}}
 {{- $entries := (partial "parts/read.html" .route.entries).data.results | default slice -}}
 {{- partial "parts/banner.html" (dict "item" $c "site" $site) -}}
 <section class="section collection collection-{{ $family | default "default" }}" data-opens="{{ $familyContract.opens | default "page" }}">
@@ -32,9 +35,8 @@
       </nav>
     {{- end -}}
     {{- if $entries -}}
-      {{- partial (printf "collections/%s.html" $partial) (dict "entries" $entries "site" $site "kind" "entry") -}}
-    {{- else -}}
-      <p class="muted">Nothing here yet.</p>
+      {{- partial $partial (dict "entries" $entries "site" $site "kind" "entry") -}}
+
     {{- end -}}
   </div>
 </section>
