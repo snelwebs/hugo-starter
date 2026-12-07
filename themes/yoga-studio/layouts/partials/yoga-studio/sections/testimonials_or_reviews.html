@@ -1,0 +1,11 @@
+{{- /* testimonials_or_reviews: a wide section photo, then the first quote large and the others beside it. */ -}}
+{{- $s := .section -}}
+<div class="container studio-testimonials">
+  {{- partial "parts/heading.html" (dict "item" $s) -}}
+  {{- with partial "parts/image.html" $s }}<img class="studio-section-photo" src="{{ . }}" alt="" loading="lazy">{{ end }}
+  <div class="studio-testimonial-grid">
+    {{- range $i, $item := partial "parts/items.html" $s.subMenu -}}
+      {{- partial "sections/variants/testimonials_or_reviews/quote.html" (dict "item" $item "big" (eq $i 0)) -}}
+    {{- end -}}
+  </div>
+</div>

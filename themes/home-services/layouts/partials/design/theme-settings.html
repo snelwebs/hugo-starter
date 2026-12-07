@@ -1,0 +1,20 @@
+{{- /* Older [params.homeServices.theme] overrides, kept for existing sites. The settings arrive with the shared [params.design] already applied (the starter's parts/design.html); these apply on top. */ -}}
+{{- $settings := . -}}
+{{- $colors := $settings.colorScheme | default dict -}}
+{{- $overrides := site.Params.homeservices.theme | default dict -}}
+{{- $keys := dict "primary" "primary" "secondary" "secondary" "accent" "accent" "neutralgray" "neutralGray" "success" "success" "warning" "warning" "error" "error" "basebackground" "baseBackground" -}}
+{{- $resolved := dict -}}
+{{- range $key, $value := $colors -}}
+  {{- $resolved = merge $resolved (dict $key $value) -}}
+{{- end -}}
+{{- range $key, $value := $overrides -}}
+  {{- $name := index $keys $key -}}
+  {{- if not $name -}}{{- errorf "Home Services: unknown theme setting %q" $key -}}
+  {{- else if eq $name "baseBackground" -}}
+    {{- if not (in (slice "light" "dark") $value) -}}{{- errorf "Home Services: baseBackground must be light or dark" -}}{{- end -}}
+  {{- else if not (findRE `(?i)^#([0-9a-f]{3}|[0-9a-f]{6})$` (string $value)) -}}
+    {{- errorf "Home Services: %s must be a three- or six-digit hex color" $name -}}
+  {{- end -}}
+  {{- $resolved = merge $resolved (dict $name $value) -}}
+{{- end -}}
+{{- return merge $settings (dict "colorScheme" $resolved) -}}

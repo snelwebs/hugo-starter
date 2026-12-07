@@ -1,0 +1,17 @@
+{{- $variant := partial "home-services/variant.html" . -}}
+{{- $style := resources.Get "css/home-services.css" | minify | fingerprint -}}
+
+<style>:root { --hs-on-primary: {{ partial "home-services/contrast.html" (.colorScheme.primary | default "#0f172a") | safeCSS }}; }</style>
+<script>
+try {
+  const appearance = localStorage.getItem('sketchfront-appearance')
+  if (appearance === 'light' || appearance === 'dark') document.documentElement.dataset.appearance = appearance
+} catch {}
+</script>
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+{{- with resources.Get (printf "css/home-services-%s.css" $variant) -}}
+  {{- $variantStyle := . | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $variantStyle.RelPermalink }}" integrity="{{ $variantStyle.Data.Integrity }}">
+{{- end -}}
+{{- $script := resources.Get "js/home-services.js" | minify | fingerprint -}}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>

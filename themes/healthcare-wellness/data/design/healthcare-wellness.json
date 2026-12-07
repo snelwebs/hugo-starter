@@ -1,0 +1,4 @@
+{
+  "$comment": "Healthcare and Wellness: its look when [params.design] in hugo.toml does not choose one. The names are in the starter's shared catalog (data/design/starter.json); a package may also add styles, schemes and packs here.",
+  "defaults": { "themePack": "calm", "colorStyle": "soft", "colorScheme": "sage" }
+}

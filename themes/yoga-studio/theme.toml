@@ -1,0 +1,4 @@
+name = "Yoga Studio"
+description = "Editorial yoga and wellness presentation package for the Sketchfront Hugo starter (the Hugo version of the JS starters' Yoga Studio)."
+tags = ["yoga", "wellness", "editorial", "responsive"]
+min_version = "0.145.0"

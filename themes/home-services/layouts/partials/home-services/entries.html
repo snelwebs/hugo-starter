@@ -1,0 +1,16 @@
+<ul class="hs-entries">
+  {{- range .entries -}}
+    {{- $address := index $.site.byId (printf "%s-%v" $.kind .id) -}}
+    <li>
+      <a class="hs-entry-link" href="{{ $address }}">
+        {{ with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+        <div>
+          {{ with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end }}
+          {{ with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end }}
+          {{ with partial "parts/text.html" .shortDesc }}<p>{{ . | plainify | truncate 180 }}</p>{{ end }}
+        </div>
+        <span class="hs-entry-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  {{- end -}}
+</ul>

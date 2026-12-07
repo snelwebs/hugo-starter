@@ -52,6 +52,7 @@
           {{- end -}}
         </ul>
       {{- end -}}
+      {{- if templates.Exists "partials/design/nav-end.html" -}}{{ partial "design/nav-end.html" . }}{{- end -}}
     </nav>
   </div>
 </header>

@@ -1,0 +1,11 @@
+{{- /* how_does_works: the introduction and photo on one side, the numbered steps as ruled rows on the other. */ -}}
+{{- $s := .section -}}
+<div class="container studio-practice">
+  <div class="studio-practice-copy">
+    {{- partial "parts/heading.html" (dict "item" $s) -}}
+    {{- partial "parts/rich.html" $s.fullDesc -}}
+    {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+    {{- with partial "parts/image.html" $s }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+  </div>
+  {{- if partial "parts/items.html" $s.subMenu }}{{ partial "sections/variants/how_does_works/steps.html" (dict "section" $s "site" .site) }}{{ end -}}
+</div>

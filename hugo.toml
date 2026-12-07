@@ -3,7 +3,7 @@
 # download (Profile > Download your websites), copied here, or fetched from the live Websites API with `npm run fetch`.
 baseURL = "https://www.example.com/"
 title = "Website"
-theme = "healthcare-wellness"
+theme = "home-services-plumbing"
 disablePathToLower = true   # keep the website's addresses exactly (slugs)
 disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = true
@@ -11,7 +11,7 @@ enableRobotsTXT = true
 [params.cms]
   # The website's Sketchfront address (or custom domain), as its frontend sends it to the API. Used by `npm run fetch`
   # and by the forms (they post to the Websites API, which stores the messages as before).
-  site = ""
+  site = "dgtestsdfg.sketchfront.online"
   api = "https://websites.sketchfront.io/api/websites/v1"
   snapshot = "snapshot"
 
@@ -22,10 +22,13 @@ enableRobotsTXT = true
   [build.buildStats]
     enable = false
 
-# Presentation is selected locally, independently of API theme/layout settings.
+# The local look, shared by every template (the starter and every package); see README "The params.design settings".
+# Chosen locally, independently of the API's themePack / colorStyle. Leave a key out to use the selected package's
+# default (Healthcare and Wellness: calm, soft, sage; the others: "site"). "site" = the website's own setting.
+# Names: data/design/*.json. Unknown names or bad colours stop the build.
 [params.design]
-  themePack = "calm"
-  colorStyle = "light"       # soft, light, or dark
-  colorScheme = "sage"     # sage or API colors when useApiColors = true
-  useApiColors = false
-  useApiFonts = false
+  # themePack = "calm"        # fonts and corner radius: site, calm
+  # colorStyle = "dark"       # light or dark page: site, light, dark, soft
+  # colorScheme = "sage"      # brand colours: site, sage
+  # primary = "#2b51ab"       # single colours on top (hex): primary, secondary, accent, neutralGray, success, warning, error
+  # bodyFont = "'Inter', sans-serif"   # single fonts on top: bodyFont, headingFont

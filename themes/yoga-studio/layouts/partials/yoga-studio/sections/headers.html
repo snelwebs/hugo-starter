@@ -1,0 +1,13 @@
+{{- /* headers: the main heading beside an arched photo, the formatted text and buttons; the facts in a row below. */ -}}
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="studio-hero">
+  <div class="container studio-hero-grid{{ if $image }} studio-hero-with-photo{{ end }}">
+    <div class="studio-hero-copy">
+      {{- partial "parts/heading.html" (dict "item" $s "level" 1) -}}
+      {{- partial "parts/rich.html" $s.fullDesc -}}
+      {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+    </div>
+    {{- with $image }}<div class="studio-hero-photo"><img src="{{ . }}" alt="" fetchpriority="high"></div>{{ end -}}
+  </div>
+  {{- if partial "parts/has.html" (dict "item" $s "field" "facts") }}<div class="container studio-hero-facts">{{ partial "parts/texts.html" $s.textGroups }}</div>{{ end -}}
+</div>

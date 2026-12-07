@@ -1,0 +1,25 @@
+{
+  "$comment": "The shared look catalog for [params.design] in hugo.toml (layouts/partials/parts/design.html). Every template can use every name here. A template package may add its own names and defaults in its data/design/<package>.json; the files are merged. The name \"site\" always means: keep the website's own setting from the API.",
+  "styles": {
+    "light": { "background": "light" },
+    "dark": { "background": "dark" },
+    "soft": {
+      "background": "light",
+      "tokens": {
+        "bg": "#fcfbf7",
+        "surface": "color-mix(in srgb, var(--primary) 6%, #fcfbf7)",
+        "border": "color-mix(in srgb, var(--primary) 17%, #ffffff)"
+      }
+    }
+  },
+  "schemes": {
+    "sage": { "primary": "#235749", "secondary": "#864d39", "accent": "#e7bc9e", "neutralGray": "#708478" }
+  },
+  "packs": {
+    "calm": {
+      "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "headingFont": "Georgia, 'Times New Roman', serif",
+      "radius": "1.5rem"
+    }
+  }
+}

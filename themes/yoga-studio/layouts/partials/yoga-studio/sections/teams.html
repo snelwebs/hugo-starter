@@ -1,0 +1,21 @@
+{{- /* teams: the section photo, then a card per person: portrait, name, role, a few words, facts, buttons. */ -}}
+{{- $s := .section -}}
+<div class="container">
+  {{- partial "parts/heading.html" (dict "item" $s "center" true) -}}
+  {{- with partial "parts/image.html" $s }}<img class="studio-section-photo" src="{{ . }}" alt="" loading="lazy">{{ end }}
+  <div class="grid v-people">
+    {{- range partial "parts/items.html" $s.subMenu -}}
+      <article class="v-person">
+        {{- with partial "parts/image.html" . }}<img src="{{ . }}" alt="" loading="lazy">{{ end -}}
+        <div class="v-person-body">
+          {{- with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end -}}
+          {{- with partial "parts/text.html" .subTitle }}<p class="v-role">{{ . }}</p>{{ end -}}
+          {{- with partial "parts/text.html" (.shortDesc | default .fullDesc) }}<p>{{ . | plainify }}</p>{{ end -}}
+          {{- partial "parts/texts.html" .textGroups -}}
+          {{- partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") -}}
+        </div>
+      </article>
+    {{- end -}}
+  </div>
+  {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site "class" "center") -}}
+</div>

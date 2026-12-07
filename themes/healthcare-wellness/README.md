@@ -12,22 +12,21 @@ In the starter's `hugo.toml`:
 ```toml
 theme = "healthcare-wellness"
 
-[params.design]
-  themePack = "calm"
-  colorStyle = "soft"
-  colorScheme = "sage"
-  useApiColors = false
-  useApiFonts = false
+[params.design]            # optional: every key falls back to this package's defaults
+  # themePack = "calm"
+  # colorStyle = "soft"    # site, light, dark, soft
+  # colorScheme = "sage"
 ```
 
-This first package includes **one** pack (`calm`) and **one** scheme (`sage`). Color styles are
-`soft`, `light`, and `dark`. Unknown pack, style, or scheme names fail the build rather than silently
-selecting a different appearance. Theme selection and design options belong to the local project;
-API `themePack`, `colorStyle`, and `layoutName` values do not choose package layouts.
+The look is set by the starter's **shared** `[params.design]` settings (the starter's README, "The `params.design`
+settings"). The same keys work with every template. This package only sets its defaults in
+`data/design/healthcare-wellness.json`: `themePack = "calm"`, `colorStyle = "soft"`, `colorScheme = "sage"`. The names come
+from the starter's shared catalog (`data/design/starter.json`). Unknown names fail the build rather than silently
+selecting a different appearance. API `themePack`, `colorStyle` and `layoutName` values do not choose package layouts.
 
-Set `useApiColors = true` to inherit the API's primary, secondary, accent, and neutral colors.
-Set `useApiFonts = true` to inherit its body and heading fonts. API success/error colors remain in use.
-The local color style controls light/dark appearance even when the API specifies another background.
+Use `colorScheme = "site"` (or the older `useApiColors = true`) for the website's primary, secondary, accent and
+neutral colours. Use `themePack = "site"` (or `useApiFonts = true`) for its fonts. Use `colorStyle = "site"` for its
+light/dark setting, or add single colours such as `primary = "#2b51ab"`. API success/error colours remain in use.
 Contact details, site identity, navigation, SEO, forms, routes, and language settings continue to use the API.
 
 Run `hugo server` to preview or `npm run build` to rebuild. There is no runtime switcher.
@@ -35,9 +34,9 @@ Set `theme = []` to return to the starter's original templates and styling; desi
 
 ## Contents and fallback
 
-- `data/healthcare_wellness.json`: pack typography and scheme tokens.
+- `data/design/healthcare-wellness.json`: the package's default look for `[params.design]`.
 - `assets/css/healthcare-wellness.css`: package presentation, responsive behavior, and shared-component styling.
-- `layouts/partials/design/head.html`: validated local options and fingerprinted stylesheet.
+- `layouts/partials/design/head.html`: fingerprinted stylesheet and the package's refinements of the resolved style (its own dark and light surfaces).
 - `layouts/partials/design/section-template.html`: selects package section templates by section type.
 - `layouts/partials/healthcare-wellness/sections/`: header, services, visit steps, testimonials, and CTA layouts.
 

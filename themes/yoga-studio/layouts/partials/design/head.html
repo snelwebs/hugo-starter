@@ -1,0 +1,12 @@
+{{- /* Yoga Studio's stylesheet and the appearance control. Colours, fonts and light/dark come from the website and
+  [params.design] (the starter's parts/design.html); a visitor's Light/Dark choice is applied before the page paints. */ -}}
+<script>
+try {
+  const appearance = localStorage.getItem('sketchfront-appearance')
+  if (appearance === 'light' || appearance === 'dark') document.documentElement.dataset.appearance = appearance
+} catch {}
+</script>
+{{- $css := resources.Get "css/yoga-studio.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $js := resources.Get "js/yoga-studio.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

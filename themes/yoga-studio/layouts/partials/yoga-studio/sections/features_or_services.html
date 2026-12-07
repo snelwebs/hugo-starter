@@ -1,0 +1,38 @@
+{{- /* features_or_services: an introduction (beside the section photo, or a decorative orbit without one), then one
+  wide row per service, its photo alternating sides. */ -}}
+{{- $s := .section -}}{{- $image := partial "parts/image.html" $s -}}
+<div class="container studio-services">
+  <div class="studio-section-intro{{ if $image }} studio-section-intro-photo{{ end }}">
+    <div>
+      {{- partial "parts/heading.html" (dict "item" $s) -}}
+      {{- partial "parts/rich.html" $s.fullDesc -}}
+      {{- partial "parts/texts.html" $s.textGroups -}}
+      {{- partial "parts/buttons.html" (dict "groups" $s.linkGroups "site" .site) -}}
+    </div>
+    {{- with $image }}<img src="{{ . }}" alt="" loading="lazy">{{ else -}}
+    <svg class="studio-service-orbit" viewBox="0 0 200 140" fill="none" aria-hidden="true" focusable="false">
+      <ellipse cx="100" cy="70" rx="93" ry="33" transform="rotate(-27 100 70)" />
+      <ellipse cx="100" cy="70" rx="73" ry="26" transform="rotate(-27 100 70)" />
+      <ellipse cx="100" cy="70" rx="52" ry="19" transform="rotate(-27 100 70)" />
+    </svg>
+    {{- end }}
+  </div>
+  {{- with partial "parts/items.html" $s.subMenu }}
+  <div class="studio-service-list">
+    {{- range . -}}
+    {{- $photo := partial "parts/image.html" . }}
+    <article class="studio-service{{ if $photo }} studio-service-photo{{ end }}">
+      {{- with $photo }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+      <div class="studio-service-copy">
+        {{- with partial "parts/text.html" .subTitle }}<p class="eyebrow">{{ . }}</p>{{ end -}}
+        {{- with partial "parts/text.html" .title }}<h3>{{ . }}</h3>{{ end -}}
+        {{- partial "parts/rich.html" .shortDesc -}}
+        {{- partial "parts/rich.html" .fullDesc -}}
+        {{- partial "parts/texts.html" .textGroups -}}
+        {{- partial "parts/buttons.html" (dict "groups" .linkGroups "site" $.site "class" "small") -}}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
