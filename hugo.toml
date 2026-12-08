@@ -3,7 +3,7 @@
 # download (Profile > Download your websites), copied here, or fetched from the live Websites API with `npm run fetch`.
 baseURL = "https://www.example.com/"
 title = "Website"
-theme = "home-services-plumbing"
+theme = []
 disablePathToLower = true   # keep the website's addresses exactly (slugs)
 disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = true
