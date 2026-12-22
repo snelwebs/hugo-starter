@@ -1,5 +1,6 @@
 {
   "name": "sketchfront-hugo-starter",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

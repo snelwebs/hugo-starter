@@ -11,7 +11,7 @@ enableRobotsTXT = true
 [params.cms]
   # The website's Sketchfront address (or custom domain), as its frontend sends it to the API. Used by `npm run fetch`
   # and by the forms (they post to the Websites API, which stores the messages as before).
-  site = "dgtestsdfg.sketchfront.online"
+  site = "mysite.sketchfront.website"   # your website's address; on a host, HUGO_PARAMS_CMS_SITE
   api = "https://websites.sketchfront.io/api/websites/v1"
   snapshot = "snapshot"
 

@@ -431,3 +431,7 @@ Tested end to end with automatic builds: statichost.eu, Vercel (framework preset
 - Google Fonts are loaded from Google. Self-host them if your privacy policy requires it.
 - The site is as fresh as its last build: with automatic builds a minute or two after a save; otherwise fetch or
   download again after changes. Forms depend on the Sketchfront website.
+
+## Licence
+
+MIT: you may use, change and share your copy, also for client websites. See [LICENSE](LICENSE).
