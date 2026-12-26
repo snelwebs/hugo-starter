@@ -4,6 +4,18 @@ This project builds a Sketchfront website as a static Hugo site from its content
 You will most often be asked to **design templates**: a section design, a page or collection layout, or a template
 package. Read `docs/TEMPLATE_GUIDE.md` before you start; it is the rulebook. `README.md` explains the project.
 
+## Skills
+
+Step-by-step skills for AI assistants are in `.agents/skills/` (`.claude/skills/` links to the same files). If your tool
+does not load them by itself, open the `SKILL.md` that fits the task:
+
+- `sketchfront-design`: the look; direction, spacing, colour, type, motion.
+- `design-section`: one section, page layout or collection layout.
+- `create-template-package`: a whole design for a type of business.
+- `review-template`: the checks before a design is done.
+
+The rules in this file and in `docs/TEMPLATE_GUIDE.md` win over any skill, including skills added later.
+
 ## Never
 
 - Never write business text into a template: no slogans, headings, labels, names, numbers, claims or sample
